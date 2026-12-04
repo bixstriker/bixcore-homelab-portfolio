@@ -32,7 +32,7 @@
 <p class="breadcrumb"><a href="/de/">Startseite</a> / <a href="/de/pages/work-index.html">Projekte</a> / TACACS+</p>
 <p class="kicker">SWITCH-ADMINISTRATION / ACTIVE DIRECTORY / AAA</p>
 <h1>TACACS+ für die Switch-Administration</h1>
-<p class="lede">Ich wollte Verzeichniskonten für die Switch-Verwaltung nutzen und zugleich administrative Rechte und Recovery-Zugang kontrollieren. Besonders interessant wurde das Verhalten bei nicht verfügbarem TACACS+-Dienst.</p>
+<p class="lede">Ich wollte Verzeichniskonten für die Switch-Verwaltung nutzen und zugleich administrative Rechte und Notfallzugang kontrollieren. Besonders interessant wurde das Verhalten bei nicht verfügbarem TACACS+-Dienst.</p>
 <div class="article">
 <h2>Wie ich den Aufbau umgesetzt habe</h2>
 <p>Für Netzwerkclients nutze ich bereits RADIUS und Zertifikate. Switch-Administratoranmeldungen sind jedoch ein anderer Zugriffstyp. Ich stellte <strong>tac_plus-ng</strong> über TACACS-NG-UI auf meinem NAS bereit. Das Backend nutzt validierte LDAPS-Verbindungen zu zwei Active-Directory-Controllern mit separatem Web-Frontend und PostgreSQL-Datenbank. Der bestehende Reverse Proxy blieb für die UI erhalten.</p>

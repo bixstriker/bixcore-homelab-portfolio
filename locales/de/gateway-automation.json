@@ -3,7 +3,7 @@
   "source_blob": "4d51cbda87dfb18c2e283e8dac61413dd5711236",
   "translations": {
     "Automating gateway recovery and VPS connectivity · BiXCore": "Automatisierte Gateway-Wiederherstellung und VPS-Anbindung · BiXCore",
-    "A tested WireGuard recovery controller, version-aware OPNsense maintenance and persistent CPU power limits on my home gateway.": "Ein getesteter WireGuard-Wiederherstellungscontroller, versionsabhängige OPNsense-Wartung und dauerhaft gesetzte CPU-Leistungsgrenzen am Heim-Gateway.",
+    "A tested WireGuard recovery controller, version-aware OPNsense maintenance and persistent CPU power limits on my home gateway.": "Eine getestete automatische WireGuard-Wiederherstellung, versionsabhängige Wartung von OPNsense und dauerhaft gesetzte CPU-Leistungsgrenzen am Heimnetz-Gateway.",
     "OPNSENSE / WIREGUARD / RECOVERY": "OPNSENSE / WIREGUARD / WIEDERHERSTELLUNG",
     "Automating gateway recovery and VPS connectivity": "Automatisierte Gateway-Wiederherstellung und VPS-Anbindung",
     "I want my home gateway to recover from a restart or software update without having to reconstruct every local change by hand. The new VPS connection gave me a concrete reason to improve that process.": "Mein Heim-Gateway soll nach einem Neustart oder Softwareupdate wieder funktionieren, ohne dass ich jede lokale Anpassung von Hand rekonstruieren muss. Die neue VPS-Anbindung war ein konkreter Anlass, diesen Ablauf zu verbessern.",

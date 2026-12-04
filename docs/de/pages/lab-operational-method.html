@@ -56,7 +56,7 @@
 <tr><td>Leistung</td><td>Durchsatz, CPU-Auslastung pro Kern, Latenz und Paketverluste bei vergleichbarem Verkehr</td></tr>
 <tr><td>Wiederherstellung</td><td>Neustartverhalten, Konfigurationsbackup und wiederhergestellte Funktion</td></tr>
 </tbody></table></div>
-<h2>Tests mit einem realen Ethernet-Laptop</h2>
+<h2>Tests mit einem per Ethernet angeschlossenen Laptop</h2>
 <p>Ich verwende inzwischen einen <a href="/de/pages/phylan1.html">dedizierten physischen Laborport</a> für den Anschluss eines externen Laptops an das virtuelle LAN der ausgewählten Firewall. Das Proxmox-Hookscript trennt die Verbindung, wenn mindestens zwei Firewall-VMs laufen; getestet wurde dies mit zwei und drei Gästen. Internetzugang und RDP-Weiterleitung prüfte ich für alle elf Plattformen mit verfügbarem Laptop-Pfad. Das ersetzt keine Negativtests der Isolation.</p>
 <h2>Künftige Testumgebung</h2>
 <p>Ich habe inzwischen einen <a href="/de/pages/ipv6-only-lab.html">reinen IPv6-Upstream</a> mit physischen Windows- und Android-WLAN-Clients in Betrieb. Präfixdelegation an eine virtuelle Firewall steht noch aus. Außerdem möchte ich einen separaten physischen Test-AP für PacketFence, EAP-TLS und weitere NAC-Experimente, ohne mein normales Enterprise-WLAN zu verändern. Auch kommerzielle Firewall-Evaluierungen stehen im <a href="/de/pages/roadmap.html">Ausblick</a>, abhängig von Test- und Lizenzbedingungen.</p>

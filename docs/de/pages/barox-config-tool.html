@@ -39,7 +39,7 @@
 <p class="breadcrumb"><a href="/de/">Startseite</a> / <a href="/de/pages/work-index.html">Projekte</a> / Barox Config Tool</p>
 <p class="kicker">EIGENES SOFTWAREPROJEKT / INDUSTRIELLES SWITCHING</p>
 <h1>BiX Barox Config Tool</h1>
-<p class="lede">Die Arbeit mit Managed Switches weckte den Wunsch nach etwas Nützlicherem als einer Sammlung kopierter CLI-Befehle. Ich begann mit einem Werkzeug, das Konfigurationsexporte liest, die Einstellungen verständlich macht und dokumentierte Recovery-Schritte vorbereitet. Daraus entstanden ein Parser, eine Analyse-Engine, eine Windows-GUI und ein eigener CLI-Forschungsbereich.</p>
+<p class="lede">Die Arbeit mit Managed Switches weckte den Wunsch nach etwas Nützlicherem als einer Sammlung kopierter CLI-Befehle. Ich begann mit einem Werkzeug, das Konfigurationsexporte liest, die Einstellungen verständlich macht und dokumentierte Schritte zur Wiederherstellung vorbereitet. Daraus entstanden ein Parser, eine Analyse-Engine, eine Windows-GUI und ein eigener CLI-Forschungsbereich.</p>
 <div class="article">
 <h2>Woher die Idee kam</h2>
 <p>In Projekten der elektronischen Sicherheitstechnik und Videoüberwachung kann ein Switch ein kritischer Anlagenteil sein. VLANs, Uplinks, Multicast, Managementzugang und andere Einstellungen beeinflussen das Gesamtsystem. Eine Konfiguration aus einem Export manuell wieder aufzubauen, möchte ich nicht dem Raten überlassen.</p>
@@ -64,20 +64,20 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Datentabelle 1"><table class="status-table">
 <thead><tr><th scope="col">Komponente</th><th scope="col">Status</th><th scope="col">Was ich belegen kann</th></tr></thead>
 <tbody>
-<tr><td><strong>Ziel 1</strong></td><td>Für dokumentierte Testdaten umgesetzt</td><td>Offline-Export-zu-CLI-Konvertierung, erzeugte Erläuterungen und Recovery-Plan. Vor Anwendung müssen die Ergebnisse manuell geprüft werden.</td></tr>
+<tr><td><strong>Ziel 1</strong></td><td>Für dokumentierte Testdaten umgesetzt</td><td>Offline-Export-zu-CLI-Konvertierung, erzeugte Erläuterungen und Wiederherstellungsplan. Vor Anwendung müssen die Ergebnisse manuell geprüft werden.</td></tr>
 <tr><td><strong>Ziel 2</strong></td><td>Umgesetzt, eingefrorene Analyse-Baseline</td><td>Einzelgeräteprüfungen und Mehrgerätevergleiche von Konfigurationen eines realen Systems sowie mehrsprachige verständliche Berichte.</td></tr>
 <tr><td><strong>Ziel 3</strong></td><td>Teilweise umgesetzt</td><td>Ausgewählte serielle Konsolentests und ein Offline-Capability-Preflight sind durch Hardwarebefunde gestützt. Ein allgemeiner automatischer Recovery-Executor ist nicht fertig.</td></tr>
 <tr><td><strong>Ziel 4</strong></td><td>Nur Konzept</td><td>Möglicher künftiger Planner, der Korrekturen anhand von Analysebefunden vorschlägt. Noch keine Implementierung oder abgenommene Spezifikation.</td></tr>
 </tbody></table></div>
 
 <h2>Die interessanteren technischen Probleme</h2>
-<p><strong>CLI-Grammatik ist nicht dasselbe wie ein getesteter Befehl.</strong> Für das wichtigste Barox-Referenzmodell enthält mein Forschungskatalog 6.644 Kontext- und Syntaxdatensätze in acht CLI-Kontexten. Einige stammen aus Live-Hilfe, andere nur aus Firmware- oder kombinierten Befunden. Diese Zahl bedeutet <em>nicht</em> , dass 6.644 Befehle erfolgreich auf einem physischen Switch ausgeführt wurden.</p>
+<p><strong>CLI-Grammatik ist nicht dasselbe wie ein getesteter Befehl.</strong> Für das wichtigste Barox-Referenzmodell enthält mein Forschungskatalog 6.644 Kontext- und Syntaxdatensätze in acht CLI-Kontexten. Einige stammen aus Live-Hilfe, andere nur aus Firmware- oder kombinierten Befunden. Die Zahl bedeutet nicht, dass 6.644 Befehle erfolgreich auf einem physischen Switch ausgeführt wurden.</p>
 <p><strong>Switch-Vergleiche benötigen Kontext.</strong> Identische IP-Adressen bedeuten beispielsweise in verschiedenen VLANs nicht dasselbe. Ein unbekannter Uplink beweist nicht, dass kein Kabel existiert. Beobachtete Tatsachen, konfigurierte Zustände, abgeleitete Beziehungen und anlagenspezifische Richtlinien müssen getrennt werden.</p>
 <p><strong>Sichere Wiederherstellung erfordert mehr als Befehlsgenerierung.</strong> Eine serielle Sitzung hat Prompts, Modi, fragmentierte Antworten und mögliche Befehlsfehler. Ausgewählte Übergänge, Timeouts und Prompt-Verarbeitung habe ich auf Hardware getestet; automatische Anwendung, Verifizierung und Fehler-Recovery sind separate offene Arbeiten.</p>
 
 <h2>Tests und Grenzen</h2>
 <p>Das Repository dokumentiert 515 ermittelte Regressionstestfälle sowie einen früheren erfolgreichen vollständigen Lauf während der Entwicklung. Diesen historischen Bericht behandle ich weder als neuen Lauf noch als Nachweis vollständiger Hardwarekompatibilität. Für ausgewählte Konsolentests sind Hardwarebefunde vorhanden; die neuere Dokumentationsarbeit umfasste keine weitere physische Gerätesitzung.</p>
-<p>Die Anwendung bleibt ein privates Ingenieurprojekt. Firmware-Syntax ist keine automatische Freigabe zur Befehlsanwendung. Ich setze weder identisches Verhalten aller Barox-Modelle voraus noch behaupte ich, dass alle generierten Recovery-Schritte ohne Prüfung sicher ausführbar sind. Allgemeine automatische Wiederherstellung und Remediation bleiben Zukunftsaufgaben.</p>
+<p>Die Anwendung bleibt ein privates Ingenieurprojekt. Firmware-Syntax ist keine automatische Freigabe zur Befehlsanwendung. Ich setze weder identisches Verhalten aller Barox-Modelle voraus noch behaupte ich, dass alle generierten Schritte zur Wiederherstellung ohne Prüfung sicher ausführbar sind. Allgemeine automatische Wiederherstellung und Remediation bleiben Zukunftsaufgaben.</p>
 
 <h2>Warum der Quellcode hier nicht öffentlich ist</h2>
 <p>Das Entwicklungsrepository enthält auch Forschungsartefakte, Geräteaufzeichnungen und generierte Konfigurations- und Recovery-Materialien. Manche spiegeln reale Anlagen wider oder enthalten sensible Einstellungen. Statt das gesamte Archiv zu veröffentlichen, halte ich es privat und beschreibe das Projekt hier in bereinigter Form. Kundenkonfigurationen, Geräteadressen, Zugangsdaten und rohe Management-Transkripte sind nicht enthalten.</p>

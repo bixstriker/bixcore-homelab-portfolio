@@ -49,7 +49,7 @@
     "Next checks": "Nächste Prüfungen",
     "I still want to observe NPTv6 and the refreshed local-network aliases during a real ISP prefix change. The current Guest/Core isolation passed functional tests, but broader negative-path tests, alias cleanup after renumbering and some client reconnect cases remain open. The": "Ich möchte NPTv6 und die aktualisierten lokalen Netzaliase bei einem realen Provider-Präfixwechsel beobachten. Guest-/Core-Isolation bestand funktionale Tests, doch umfassendere Negativtests, Alias-Bereinigung nach Neunummerierung und einige Client-Neuverbindungen bleiben offen. Die",
     "Zenarmor multi-core tests": "Zenarmor-Multi-Core-Tests",
-    "exposed Netmap stability problems; the 10GbE links are not an inspection-throughput measurement. I separately verified": "zeigten Netmap-Stabilitätsprobleme; die 10GbE-Links sind keine Messung des Inspection-Durchsatzes. Separat verifizierte ich",
+    "exposed Netmap stability problems; the 10GbE links are not an inspection-throughput measurement. I separately verified": "zeigten Netmap-Stabilitätsprobleme; die 10GbE-Links sind keine Messung des Durchsatz bei aktiver Verkehrsinspektiones. Separat verifizierte ich",
     "physical WAN failover and automatic VPN recovery": "physischen WAN-Failover und automatische VPN-Wiederherstellung",
     "Read the troubleshooting notes →": "Fehleranalysen lesen →",
     "Updates and gateway operations →": "Updates und Gateway-Betrieb →",

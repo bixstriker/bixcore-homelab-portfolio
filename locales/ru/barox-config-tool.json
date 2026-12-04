@@ -1,6 +1,6 @@
 {
   "page": "pages/barox-config-tool.html",
-  "source_blob": "9369d00afbfb8548293b2e8c0f29ae177c73dcd2",
+  "source_blob": "05a9ef88c9ad5bfa0f63981397f61aa6e5afe546",
   "translations": {
     "How I built BiX Barox Config Tool to study industrial switch CLI, convert configuration exports and compare network settings, with careful hardware validation.": "Как я создал BiX Barox Config Tool для изучения CLI промышленных коммутаторов, преобразования экспортов конфигураций и сравнения сетевых настроек с тщательной проверкой на оборудовании.",
     "BiX Barox Config Tool · BiXCore": "BiX Barox Config Tool · BiXCore",
@@ -42,9 +42,6 @@
     "A possible future planner to suggest corrections from analysis findings. No implementation or accepted specification yet.": "Возможный будущий планировщик исправлений по результатам анализа. Реализации и согласованной спецификации пока нет.",
     "The more interesting engineering problems": "Более интересные инженерные задачи",
     "CLI grammar is not the same as a tested command.": "Грамматика CLI — не то же самое, что испытанная команда.",
-    "For the main Barox reference model, my research catalog contains 6,644 context-and-syntax records across eight CLI contexts. Some records come from live help, while others have only firmware or combined evidence. That count is": "Для основного референсного Barox каталог исследования содержит 6 644 записей контекста и синтаксиса в восьми CLI-контекстах. Часть получена из встроенной справки, часть только из прошивки или сочетания источников. Это",
-    "not": "не",
-    "a claim that 6,644 commands were executed successfully on a physical switch.": "означает, что 6 644 команд успешно выполнены на физическом коммутаторе.",
     "Comparing switches requires context.": "Сравнение коммутаторов требует контекста.",
     "For example, identical IP addresses do not mean the same thing across different VLANs, and an unknown uplink is not proof that no cable exists. I had to distinguish observed facts, configured state, inferred relationships and policies that belong to a specific installation.": "Например, одинаковые IP-адреса имеют разный смысл в разных VLAN, а неизвестный uplink не доказывает отсутствия кабеля. Пришлось разделить наблюдаемые факты, настроенное состояние, предполагаемые связи и политики конкретной установки.",
     "A safe restore needs more than command generation.": "Безопасное восстановление требует большего, чем генерация команд.",
@@ -56,6 +53,7 @@
     "The development repository also contains research artifacts, device captures and generated configuration/restore material. Some of those can reflect real installations or contain sensitive settings. Rather than publishing the complete archive, I've kept it private and written this public, sanitized project overview. It includes no customer configurations, device addresses, credentials, or raw management transcripts.": "Репозиторий разработки также содержит материалы исследований, захваты данных устройств и созданные конфигурации и процедуры восстановления. Они могут отражать реальные установки или содержать чувствительные настройки. Поэтому вместо публикации всего архива сохранил его приватным и подготовил очищенный публичный обзор без клиентских конфигураций, адресов устройств, учётных данных и необработанных записей управления.",
     "Read the public project notes on GitHub →": "Публичные заметки проекта на GitHub →",
     "Other BiXCore projects →": "Другие проекты BiXCore →",
-    "Independent personal development work; not an official Barox product or a statement of vendor certification.": "Независимая личная разработка, не официальный продукт Barox и не подтверждение сертификации производителя."
+    "Independent personal development work; not an official Barox product or a statement of vendor certification.": "Независимая личная разработка, не официальный продукт Barox и не подтверждение сертификации производителя.",
+    "For the main Barox reference model, my research catalog contains 6,644 context-and-syntax records across eight CLI contexts. Some records come from live help, while others have only firmware or combined evidence. That figure does not mean that 6,644 commands were successfully executed on a physical switch.": "Для основного референсного Barox каталог исследования содержит 6 644 записей контекста и синтаксиса в восьми CLI-контекстах. Часть получена из встроенной справки, часть только из прошивки или сочетания источников. Это не означает, что 6 644 команды были успешно выполнены на физическом коммутаторе."
   }
 }

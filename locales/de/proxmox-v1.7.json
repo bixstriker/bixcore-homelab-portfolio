@@ -1,6 +1,6 @@
 {
   "page": "pages/proxmox-v1.7.html",
-  "source_blob": "9adfa6feaf374949f1be5339d05e7d7585aef4d7",
+  "source_blob": "d797b5e2bd36020e075b12d096bc1a28fe67799c",
   "translations": {
     "10": "10",
     "11": "11",
@@ -41,7 +41,6 @@
     "/ Project index": "/ Projektindex",
     "WORKING NOTES / PROJECT INDEX": "ARBEITSNOTIZEN / PROJEKTINDEX",
     "My working notes follow the lab from its first installation to the current 18-machine setup. I've kept the original installation and hardware problems alongside the later firewall, storage and GPU experiments.": "Meine Arbeitsnotizen begleiten das Labor von der ersten Installation bis zum aktuellen Bestand von 18 Maschinen. Die ursprünglichen Installations- und Hardwareprobleme bleiben neben späteren Firewall-, Speicher- und GPU-Experimenten dokumentiert.",
-    "Updated 26 November 2026: the 18-VM lab now runs Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.": "Stand 26. November 2026: Das Labor mit 18 VMs läuft nun mit Proxmox VE 9.3.1 auf Debian 13.8. Ich prüfte Host-Neustart, Speicher, KDE-/MikroTik-Clientpfad und Taranac-Wartung. Der reine IPv6-WAN- und DHCPv6-PD-Test des unabhängigen OPNsense-Klons bleibt offen. Ältere Kapitel dokumentieren ihre datierten Beobachtungen; der Index behält seine ursprüngliche URL.",
     "Section": "Abschnitt",
     "Work": "Arbeit",
     "Status": "Status",
@@ -171,17 +170,18 @@
     "I don't run all 18 VMs at once; a typical session uses a firewall and one or two clients, or the separate PacketFence NAC setup.": "Ich betreibe nicht alle 18 VMs gleichzeitig. Typischerweise läuft eine Firewall mit einem oder zwei Clients oder die separate PacketFence-NAC-Umgebung.",
     "A previous storage arrangement was replaced by a": "Ein früherer Speicheraufbau wurde durch einen",
     "single-disk": "Einzelfestplatten-",
-    "ZFS pool after documented health observations. Storage migration and snapshots are not high availability or a proved external recovery plan.": "ZFS-Pool nach dokumentierten Zustandsbefunden ersetzt. Speichermigration und Snapshots sind weder Hochverfügbarkeit noch ein nachgewiesener externer Recovery-Plan.",
+    "ZFS pool after documented health observations. Storage migration and snapshots are not high availability or a proved external recovery plan.": "ZFS-Pool nach dokumentierten Zustandsbefunden ersetzt. Speichermigration und Snapshots sind weder Hochverfügbarkeit noch ein nachgewiesener externer Wiederherstellungsplan.",
     "Earlier virtual graphics paths are superseded by a later passthrough/EDID/KRDP solution. The final result does not prove all remote frames are hardware-encoded.": "Frühere virtuelle Grafikpfade wurden durch die spätere Passthrough-/EDID-/KRDP-Lösung ersetzt. Das Endergebnis belegt nicht, dass alle Remote-Frames hardwarekodiert werden.",
     "The physical Wi-Fi clients now use the new IPv6-only VLAN; the eleven original firewall VMs have passed external Ethernet tests. PacketFence's guest access works with a tested backport. The virtual-router IPv6 WAN/PD experiment, physical PacketFence clients, 802.1X and broader isolation/recovery tests remain open.": "Physische WLAN-Clients nutzen nun das neue reine IPv6-VLAN; die elf ursprünglichen Firewall-VMs bestanden externe Ethernet-Tests. PacketFence-Gastzugang funktioniert mit einem getesteten Backport. Virtueller IPv6-Router-WAN-/PD-Test, physische PacketFence-Clients, 802.1X und umfassendere Isolations-/Wiederherstellungstests bleiben offen.",
     "← Complete work index": "← Vollständige Projektübersicht",
     "Current Proxmox project index: host operations, virtual firewall testing, storage recovery and Intel GPU experiments.": "Aktueller Proxmox-Projektindex: Hostbetrieb, Tests virtueller Firewalls, Speicherwiederherstellung und Versuche mit der Intel-GPU.",
     "Proxmox Master v1.16: Project Index · BiXCore": "Proxmox Master v1.16: Projektindex · BiXCore",
     "Proxmox Master v1.16: Project Index": "Proxmox Master v1.16: Projektindex",
-    "The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.": "Das Labor umfasst weiterhin 18 VMs und 12 verschiedene Router-/Firewall-Plattformen. Im aktuellen Versionsregister stehen RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, die virtuelle OPNsense 26.7.10_3, OpenFW 4.6.0 und OpenWISP 26.09.5. Einige Versionsstände habe ich als Betreiber bestätigt, ohne die Funktionstests erneut auszuführen.",
     "44": "44",
     "4 December: VM versions, VyOS and OpenWISP maintenance": "4. Dezember: VM-Versionen, Wartung von VyOS und OpenWISP",
     "Selected runtime checks; full client tests open": "Ausgewählte Laufzeitprüfungen; vollständige Clienttests offen",
-    "Related project": "Zum Projekt"
+    "Related project": "Zum Projekt",
+    "At the 26 November 2026 checkpoint, the 18-VM lab ran Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.": "Beim dokumentierten Stand vom 26. November 2026 lief das Labor mit 18 VMs unter Proxmox VE 9.3.1 auf Debian 13.8. Ich prüfte den Neustart des Hosts, den Speicher, die Verbindung zwischen KDE und MikroTik sowie die Taranac-Wartung. Der WAN-Test mit reinem IPv6 und DHCPv6-PD am unabhängigen OPNsense-Klon steht noch aus. Die älteren Kapitel behalten ihre Datumsangaben; die URL dieses Index bleibt unverändert.",
+    "Updated 4 December 2026: the lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.": "Aktualisiert am 4. Dezember 2026: Das Labor umfasst weiterhin 18 VMs und 12 verschiedene Router-/Firewall-Plattformen. Das aktuelle Versionsverzeichnis enthält RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, die virtuelle OPNsense 26.7.10_3, OpenFW 4.6.0 und OpenWISP 26.09.5. Einige Versionsstände habe ich als Betreiber bestätigt, ohne einen neuen Funktionstest durchzuführen."
   }
 }

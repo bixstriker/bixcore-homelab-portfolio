@@ -1,6 +1,6 @@
 {
   "page": "pages/proxmox-v1.7.html",
-  "source_blob": "9adfa6feaf374949f1be5339d05e7d7585aef4d7",
+  "source_blob": "d797b5e2bd36020e075b12d096bc1a28fe67799c",
   "translations": {
     "10": "10",
     "11": "11",
@@ -41,7 +41,6 @@
     "/ Project index": "/ Указатель проектов",
     "WORKING NOTES / PROJECT INDEX": "РАБОЧИЕ ЗАМЕТКИ / УКАЗАТЕЛЬ ПРОЕКТОВ",
     "My working notes follow the lab from its first installation to the current 18-machine setup. I've kept the original installation and hardware problems alongside the later firewall, storage and GPU experiments.": "Мои рабочие заметки охватывают лабораторию от первой установки до текущего набора из 18 машин. Первоначальные проблемы установки и оборудования сохранены наряду с последующими экспериментами firewall, хранилища и GPU.",
-    "Updated 26 November 2026: the 18-VM lab now runs Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.": "Обновлено 26 ноября 2026 года: лаборатория из 18 VM работает на Proxmox VE 9.3.1 и Debian 13.8. Проверены перезагрузка хоста, хранилище, путь KDE/MikroTik и обслуживание Taranac. Тест IPv6-only WAN и DHCPv6-PD независимого клона OPNsense остаётся открытым. Ранние главы сохраняют собственные датированные наблюдения, а указатель — прежний URL.",
     "Section": "Раздел",
     "Work": "Работа",
     "Status": "Статус",
@@ -178,10 +177,11 @@
     "Current Proxmox project index: host operations, virtual firewall testing, storage recovery and Intel GPU experiments.": "Актуальный указатель проектов Proxmox: эксплуатация хоста, испытания виртуальных межсетевых экранов, восстановление хранилища и эксперименты с Intel GPU.",
     "Proxmox Master v1.16: Project Index · BiXCore": "Proxmox Master v1.16: указатель проектов · BiXCore",
     "Proxmox Master v1.16: Project Index": "Proxmox Master v1.16: указатель проектов",
-    "The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.": "Лаборатория по-прежнему включает 18 виртуальных машин и 12 различных платформ маршрутизаторов и межсетевых экранов. В актуальном реестре зафиксированы RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, виртуальные OPNsense 26.7.10_3, OpenFW 4.6.0 и OpenWISP 26.09.5. Часть версий подтверждена мной как владельцем без повторного функционального тестирования.",
     "44": "44",
     "4 December: VM versions, VyOS and OpenWISP maintenance": "4 декабря: версии VM, обслуживание VyOS и OpenWISP",
     "Selected runtime checks; full client tests open": "Отдельные проверки в работе; полные клиентские тесты открыты",
-    "Related project": "К проекту"
+    "Related project": "К проекту",
+    "At the 26 November 2026 checkpoint, the 18-VM lab ran Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.": "По состоянию на 26 ноября 2026 года лаборатория из 18 виртуальных машин работала на Proxmox VE 9.3.1 и Debian 13.8. Я проверил перезагрузку хоста, хранилище, соединение KDE с MikroTik и обслуживание Taranac. Испытание WAN только с IPv6 и DHCPv6-PD независимого клона OPNsense ещё предстоит. В ранних главах сохранены даты наблюдений; адрес указателя не меняется.",
+    "Updated 4 December 2026: the lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.": "Обновлено 4 декабря 2026 года: в лаборатории по-прежнему 18 виртуальных машин и 12 различных платформ маршрутизаторов и межсетевых экранов. В актуальном перечне версий указаны RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, виртуальная OPNsense 26.7.10_3, OpenFW 4.6.0 и OpenWISP 26.09.5. Некоторые версии я подтвердил как оператор, не проводя новых функциональных испытаний."
   }
 }

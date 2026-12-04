@@ -1,8 +1,7 @@
 {
   "page": "pages/notes.html",
-  "source_blob": "61d38a1359160bbc50f8334d265915ab8421cae5",
+  "source_blob": "d0ffcb4622a448c48ffba6a4e722c0cc89e216b9",
   "translations": {
-    "Forty-three troubleshooting cases from OPNsense, IPv6, Windows identity, switching, NAS and Proxmox.": "Сорок три диагностических случая OPNsense, IPv6, идентификации Windows, коммутации, NAS и Proxmox.",
     "Problems and Fixes · BiXCore": "Проблемы и исправления · BiXCore",
     "/ Troubleshooting": "/ Диагностика",
     "WHAT I LEARNED WHILE BUILDING BIXCORE": "ЧЕМУ Я НАУЧИЛСЯ ПРИ СОЗДАНИИ BIXCORE",
@@ -198,8 +197,9 @@
     "VyOS image download failed because DNS was missing": "Загрузка нового образа VyOS не работала из-за DNS",
     "The VM had a route and working external IP connectivity, but no configured resolver. I corrected the persistent system name-server setting and installed the signed 2026.11 image while retaining 2026.03 for rollback. DNS and SSH worked after reboot; client forwarding tests were not repeated.": "У виртуальной машины был маршрут и работала связь с внешними IP-адресами, но не был настроен DNS-резолвер. Я исправил постоянную настройку системного DNS и установил подписанный образ 2026.11, сохранив 2026.03 для отката. После перезагрузки DNS и SSH работали; тесты пересылки клиентского трафика не повторялись.",
     "Receive misses under duplex load": "RX Misses при дуплексной нагрузке",
-    "I separated software queue drops from hardware receive misses and enabled Flow Control only on the gateway uplink. Repeat tests showed no new misses or queue drops; this did not fix the separate Zenarmor worker-stall problem.": "Я отделил потери в программных очередях от пропусков при приёме на сетевой карте и включил Flow Control только на восходящем соединении шлюза. Повторные тесты не показали новых RX Misses и потерь в очередях, но отдельная проблема зависаний Zenarmor осталась открытой.",
+    "I separated software queue drops from hardware receive misses and enabled Flow Control only on the gateway uplink. Repeat tests showed no new misses or queue drops; this did not fix the separate Zenarmor worker-stall problem.": "Я отделил потери в программных очередях от пропусков при приёме на сетевой карте и включил Flow Control только на uplink-порту шлюза. Повторные тесты не показали новых RX Misses и потерь в очередях, но отдельная проблема зависаний Zenarmor осталась открытой.",
     "WireGuard stayed on LTE after startup": "WireGuard после загрузки оставался на LTE",
-    "The new VPS tunnel retained its LTE source address after the primary IPv6 route returned. Removing the specific PF state was not enough; restarting the affected tunnel restored the path. I tested a dedicated recovery controller through a real reboot. The separate physical WAN-switch test remains open.": "Новый туннель к VPS сохранял адрес источника LTE после возвращения основного IPv6-маршрута. Удаления конкретного состояния PF оказалось недостаточно, а перезапуск экземпляра туннеля восстановил путь. Собственный контроллер восстановления проверен при реальной перезагрузке. Отдельный физический тест переключения WAN ещё предстоит."
+    "The new VPS tunnel retained its LTE source address after the primary IPv6 route returned. Removing the specific PF state was not enough; restarting the affected tunnel restored the path. I tested a dedicated recovery controller through a real reboot. The separate physical WAN-switch test remains open.": "Новый туннель к VPS сохранял адрес источника LTE после возвращения основного IPv6-маршрута. Удаления конкретного состояния PF оказалось недостаточно, а перезапуск экземпляра туннеля восстановил путь. Собственный контроллер восстановления проверен при реальной перезагрузке. Отдельный физический тест переключения WAN ещё предстоит.",
+    "47 troubleshooting cases from OPNsense, IPv6, Windows identity, switching, NAS and Proxmox.": "47 случаев диагностики OPNsense, IPv6, Windows, сетевого оборудования, NAS и Proxmox."
   }
 }
