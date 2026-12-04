@@ -25,3 +25,9 @@ This established the effect of the policy option, not the reason Zenarmor lacked
 The N305 gateway has 10GbE interfaces, but that says nothing about inspection throughput. My multi-core and Netmap experiments on 27 November exposed serious stability problems, so I returned to routed Emulated Netmap without multi-core. The two-domain TLS pilot succeeded with that fallback. I have no reliable comparative throughput numbers or long-running stress-test result after the final changes.
 
 [The multi-core investigation →](../docs/pages/zenarmor-multicore.html) · [DNS enrichment case →](../docs/pages/notes.html#zenarmor-dns-enrichment) · [My next tests →](../docs/pages/roadmap.html#zenarmor-plans)
+
+## Measurements after the November experiments
+
+In December I measured the normal single-core inspection mode and routing with the inspection engine stopped. The new results do not resolve the earlier multi-core comparison or the cause of the worker stalls. Further disruptive tests are deferred pending vendor engineering feedback.
+
+[Related article](../docs/pages/network-performance.html)

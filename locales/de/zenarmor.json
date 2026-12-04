@@ -1,6 +1,6 @@
 {
   "page": "pages/zenarmor.html",
-  "source_blob": "c82f43cf97f1a0f0fea30bb729f7e118ff78423c",
+  "source_blob": "2516bc21664bd8709ad054bc0ecffc516bddde89",
   "translations": {
     "My Zenarmor TLS inspection pilot, AD CS inspection CA and the unresolved DNS enrichment bypass.": "Mein Zenarmor-TLS-Inspection-Pilotversuch, die AD-CS-Inspection-CA und der ungeklärte Bypass bei DNS Enrichment.",
     "Working with Zenarmor on OPNsense · BiXCore": "Arbeit mit Zenarmor auf OPNsense · BiXCore",
@@ -22,6 +22,9 @@
     "The N305 gateway has 10GbE interfaces, but that says nothing about inspection throughput. My multi-core and Netmap experiments on 27 November exposed serious stability problems, so I returned to routed Emulated Netmap without multi-core. The two-domain TLS pilot succeeded with that fallback. I have no reliable comparative throughput numbers or long-running stress-test result after the final changes.": "Das N305-Gateway hat 10GbE-Schnittstellen, was aber nichts über den Inspection-Durchsatz aussagt. Die Multi-Core- und Netmap-Experimente am 27. November zeigten erhebliche Stabilitätsprobleme. Daher kehrte ich zu Routed Mode mit Emulated Netmap ohne Multi-Core zurück. In diesem Fallback-Modus war der TLS-Pilotversuch für zwei Domains erfolgreich. Belastbare vergleichende Durchsatzwerte oder Ergebnisse längerer Stresstests nach den letzten Änderungen liegen nicht vor.",
     "The multi-core investigation →": "Zur Multi-Core-Untersuchung →",
     "DNS enrichment case →": "Fall zu DNS Enrichment →",
-    "My next tests →": "Meine nächsten Tests →"
+    "My next tests →": "Meine nächsten Tests →",
+    "Measurements after the November experiments": "Messungen nach den November-Versuchen",
+    "In December I measured the normal single-core inspection mode and routing with the inspection engine stopped. The new results do not resolve the earlier multi-core comparison or the cause of the worker stalls. Further disruptive tests are deferred pending vendor engineering feedback.": "Im Dezember habe ich den normalen Single-Core-Inspektionsmodus und das Routing bei gestoppter Inspektions-Engine gemessen. Die neuen Ergebnisse klären weder den früheren Multi-Core-Vergleich noch die Ursache der Worker-Stillstände. Weitere störende Tests bleiben bis zur Rückmeldung der Herstellerentwicklung zurückgestellt.",
+    "Measured 10GbE results →": "Gemessene 10GbE-Werte →"
   }
 }

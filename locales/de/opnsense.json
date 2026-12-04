@@ -1,6 +1,6 @@
 {
   "page": "pages/opnsense.html",
-  "source_blob": "f073d101beb43bc22df70b4cb01da0861706a3f4",
+  "source_blob": "fa5a6f3fc7a1cabf73eb8fbe41c3ee69e0cd86e5",
   "translations": {
     "My OPNsense gateway: network design, IPv6 routing, firewall tests and WireGuard remote access.": "Mein OPNsense-Gateway: Netzaufbau, IPv6-Routing, Firewall-Tests und WireGuard-Fernzugriff.",
     "OPNsense and IPv6 · BiXCore": "OPNsense und IPv6 · BiXCore",
@@ -30,6 +30,9 @@
     "Zenarmor multi-core experiments": "Zenarmor-Multi-Core-Experimente",
     "exposed stability problems instead of a reliable throughput comparison.": "zeigten Stabilitätsprobleme statt eines belastbaren Durchsatzvergleichs.",
     "Read the Zenarmor test plan →": "Zenarmor-Testplan ansehen →",
-    "More about the network setup →": "Mehr zum Netzwerkaufbau →"
+    "More about the network setup →": "Mehr zum Netzwerkaufbau →",
+    "December maintenance and the new VPS tunnel": "Dezember-Wartung und der neue VPS-Tunnel",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Das physische Gateway läuft jetzt mit OPNsense 26.7.10p2. Ich habe lokale Patches, den Erhalt der Einstellungen beim Start und die automatische Wiederherstellung des separaten WireGuard-Tunnels zum VPS nach einem Neustart geprüft. Das ist von den physischen WAN-Ausfalltests im November zu unterscheiden; der physische Wechsel des neuen Tunnels steht noch aus.",
+    "The recovery controller and upgrade checks →": "Wiederherstellungscontroller und Update-Prüfungen →"
   }
 }

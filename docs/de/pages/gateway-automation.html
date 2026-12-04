@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="Ein getesteter WireGuard-Wiederherstellungscontroller, versionsabhängige OPNsense-Wartung und dauerhaft gesetzte CPU-Leistungsgrenzen am Heim-Gateway.">
+  <title>Automatisierte Gateway-Wiederherstellung und VPS-Anbindung · BiXCore</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://lab.bixcore.de/de/pages/gateway-automation.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BiXCore">
+  <meta property="og:title" content="Automatisierte Gateway-Wiederherstellung und VPS-Anbindung · BiXCore">
+  <meta property="og:description" content="Ein getesteter WireGuard-Wiederherstellungscontroller, versionsabhängige OPNsense-Wartung und dauerhaft gesetzte CPU-Leistungsgrenzen am Heim-Gateway.">
+  <meta property="og:url" content="https://lab.bixcore.de/de/pages/gateway-automation.html">
+  <meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/gateway-automation.html">
+<link rel="alternate" hreflang="en" href="https://lab.bixcore.de/pages/gateway-automation.html">
+<link rel="alternate" hreflang="ru" href="https://lab.bixcore.de/ru/pages/gateway-automation.html">
+<link rel="alternate" hreflang="x-default" href="https://lab.bixcore.de/pages/gateway-automation.html">
+<script src="/language.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/de/" aria-label="BiXCore Lab, Startseite"><span class="brand-mark">BiX</span><span>BiXCore <span class="brand-sub">TECHNIKLABOR</span></span></a>
+    <nav class="top-nav" aria-label="Hauptnavigation"><a href="/de/pages/work-index.html">Projekte</a><a href="/de/pages/notes.html">Fehleranalyse</a><a href="/de/pages/hardware.html">Hardware</a><a href="/de/pages/roadmap.html">Ausblick</a><a href="/de/pages/about.html">Über mich</a><a href="https://github.com/bixstriker/bixcore-homelab-portfolio" class="nav-cta" rel="noopener noreferrer">GitHub ↗</a></nav><nav class="language-switch" aria-label="Sprachauswahl"><a href="/de/pages/gateway-automation.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/pages/gateway-automation.html" hreflang="en" lang="en">English</a><a href="/ru/pages/gateway-automation.html" hreflang="ru" lang="ru">Русский</a></nav>
+  </div></header><main id="main" class="wrap subpage">
+<p class="breadcrumb"><a href="/de/">Startseite</a> / <a href="/de/pages/work-index.html">Projekte</a></p>
+<p class="kicker">OPNSENSE / WIREGUARD / WIEDERHERSTELLUNG</p><h1>Automatisierte Gateway-Wiederherstellung und VPS-Anbindung</h1><p class="lede">Mein Heim-Gateway soll nach einem Neustart oder Softwareupdate wieder funktionieren, ohne dass ich jede lokale Anpassung von Hand rekonstruieren muss. Die neue VPS-Anbindung war ein konkreter Anlass, diesen Ablauf zu verbessern.</p>
+<div class="article">
+<section id="tunnel"><h2>Ein Tunnel, der am Reserveanschluss hängen blieb</h2>
+<p>Ein separater Dual-Stack-WireGuard-Tunnel verbindet den VPS mit Monitoring und Sicherungsdiensten zu Hause. Beim Gateway-Start konnte der Tunnel seine Transportverbindung über LTE aufbauen, bevor die primäre IPv6-Route bereit war. Nach der Rückkehr der Routingtabelle zum primären WAN behielt der Tunnel die bisherige lokale Quelladresse und nutzte weiterhin den Reserveanschluss.</p>
+<p>Das Löschen des betroffenen PF-States beseitigte den gespeicherten WireGuard-Quellkontext nicht. Ein Neustart ausschließlich der betroffenen WireGuard-Instanz stellte den vorgesehenen Pfad wieder her. Ich nutzte diesen beobachteten Wiederherstellungsweg, statt andere VPN-Dienste neu zu starten oder die Firewall-Zustandstabelle zu leeren.</p></section>
+<section id="controller"><h2>Von der Beobachtung zur automatischen Wiederherstellung</h2>
+<p>Ich habe einen Controller geschrieben, der das erwartete aktive WAN mit dem tatsächlichen Tunnelpfad vergleicht. Er läuft separat über die Zeitplanung des Gateways, wartet auf den Systemstart und eine stabile Route, erkennt bleibende Abweichungen und begrenzt Neustartversuche. Zunächst prüfte ich die Erkennung im Dry-Run-Modus; nach den Unit-Tests aktivierte ich die Wiederherstellung im Live-Betrieb.</p>
+<p>WireGuard Failover v2.0 stellte den Tunnel bei einem Live-Test am 4. Dezember 2026 wieder her. Ein anschließender echter Gateway-Neustart erhielt Zustand und Verlauf des Controllers; auf den automatischen Neustart folgte nach 7 Sekunden die erfolgreiche Wiederherstellung, bei der die IPv4- und IPv6-Prüfungen keinen Paketverlust zeigten. Damit ist das beobachtete Start- und Rückschaltszenario geprüft. Ein separater physischer Wechsel vom primären WAN auf LTE und zurück steht für den neuen Tunnel noch aus.</p></section>
+<section id="maintenance"><h2>Lokale Anpassungen bei Updates erhalten</h2>
+<p>Nach dem Update des physischen Gateways auf OPNsense 26.7.10p2 habe ich zwei lokale PHP-Anpassungen an die neuen Originaldateien des Hauptprojekts angeglichen: die IPv6-Router-Advertisement-Option für das Captive Portal und die Fehlerbehandlung der FreeRADIUS-API. Dabei blieben die Korrekturen des Hauptprojekts erhalten; Syntax, erzeugte Konfiguration sowie EAP-TLS- und RadSec-Anmeldung wurden geprüft. Der versionsabhängige Patch-Mechanismus lehnt unbekannte Versionen oder Prüfsummen ab, statt fremde Dateien zu überschreiben.</p>
+<p>Außerdem habe ich die Leistungsgrenzen des Intel N305 nach einem Neustart kontrolliert. Ein hardwarespezifisches Startskript stellt PL1 auf 20 W zurück und belässt PL2 bei 35 W; beide Registerwerte stimmten überein. Das belegt die dauerhafte Einstellung auf dieser Hardware, nicht eine allgemeingültige Anleitung für andere Systeme.</p></section>
+<section id="recovery"><h2>Wiederherstellung nachvollziehbar machen</h2>
+<p>Das aktualisierte Archiv für eigene Anpassungen und separate Änderungspakete wurden auf das NAS kopiert und anhand von Prüfsummen kontrolliert. Nach den Kontrollneustarts stimmten 45 von 45 ausgewählten ursprünglichen Dateien mit ihrer erwarteten Wiederherstellungsreferenz überein; neue Hilfsskripte und aktualisierte Hooks habe ich separat geprüft. Außerdem kontrollierte ich Dienste, Gateway-Zustand, SQLite-Integrität und den Authentifizierungsweg.</p>
+<p>Das Archiv der eigenen Anpassungen ist kein vollständiges Datenträgerabbild; die Integritätsprüfung belegt keine vollständige Wiederherstellung im Katastrophenfall. Das frühere Clonezilla-Abbild bleibt erhalten. Der frühe Start-Hook wurde bei echten Systemstarts geprüft, der Update-Hook dagegen noch nicht bei einem weiteren Upgrade. Diese Grenzen halte ich neben den erfolgreichen Tests ausdrücklich fest.</p></section>
+<p><a href="/de/pages/wan-failover-recovery.html">Frühere physische WAN-Ausfalltests →</a> · <a href="/de/pages/bixssenger.html">BiXssenger-Dienst →</a></p>
+</div><hr class="rule"><p><a class="button secondary" href="/de/pages/work-index.html">← Alle Projekte</a></p></main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Privates Netzwerk- und IT-Sicherheitslabor</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

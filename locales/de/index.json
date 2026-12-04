@@ -1,11 +1,9 @@
 {
   "page": "index.html",
-  "source_blob": "34f8c8feff691db33e602c910d92f341903e436c",
+  "source_blob": "7dd084c19ad634ed92605037da7e55a397614294",
   "translations": {
-    "My BiXCore homelab: OPNsense, Windows Server, PKI, Proxmox, troubleshooting and the projects I want to try next.": "Mein BiXCore-Homelab: OPNsense, Windows Server, PKI, Proxmox, Fehleranalyse und geplante Projekte.",
     "BiXCore · Felix Bistriker's Network & Security Lab": "BiXCore · Netzwerk- und IT-Sicherheitslabor von Felix Bistriker",
     "Felix Bistriker · Personal homelab": "Felix Bistriker · Privates Homelab",
-    "BiXCore is the network I built at home, both for the services I use every day and for experimenting with technologies I want to understand better. It has grown into an OPNsense gateway, managed switching and Wi-Fi, Windows Server and PKI, NAS services, and a separate Proxmox firewall lab.": "BiXCore ist das Netzwerk, das ich zu Hause aufgebaut habe – für die Dienste, die ich täglich nutze, und für Experimente mit Technologien, die ich besser verstehen möchte. Dazu gehören inzwischen ein OPNsense-Gateway, verwaltbare Switches und WLAN, Windows Server mit PKI, NAS-Dienste und ein separates Firewall-Labor auf Proxmox.",
     "I document what I set up, the problems I ran into and how I worked through them.": "Ich dokumentiere, was ich eingerichtet habe, welche Probleme dabei auftraten und wie ich sie untersucht und gelöst habe.",
     "Full project list →": "Alle Projekte im Überblick →",
     "Simplified diagram of the home network": "Vereinfachte Darstellung des Heimnetzwerks",
@@ -75,8 +73,6 @@
     "Operations and troubleshooting →": "Betrieb und Fehleranalyse →",
     "TROUBLESHOOTING": "FEHLERANALYSE",
     "Problems I ran into": "Aufgetretene Probleme",
-    "Some of the most useful work came out of things that stopped working: an IPv6 address that couldn’t reach the internet, a switch blocking a domain controller, a failed storage pool. I’ve written up 43 cases, grouped by the part of the lab they affected.": "Einige der aufschlussreichsten Arbeiten entstanden, als etwas nicht mehr funktionierte: eine IPv6-Adresse ohne Internetzugang, ein Switch, der einen Domänencontroller blockierte, oder ein ausgefallener Speicherpool. Ich habe 43 Fälle dokumentiert und nach den betroffenen Bereichen des Labors gegliedert.",
-    "Browse all 43 troubleshooting cases →": "Alle 43 Fehlerfälle ansehen →",
     "OPNsense and IPv6": "OPNsense und IPv6",
     "WAN source selection, dynamic IPv6 aliases, DNS, PF states, WireGuard/NPTv6 and guest isolation.": "WAN-Quelladresswahl, dynamische IPv6-Aliase, DNS, PF-States, WireGuard/NPTv6 und Isolation des Gastnetzes.",
     "Read network troubleshooting →": "Netzwerkfehler ansehen →",
@@ -90,7 +86,6 @@
     "VM networking, storage and GPU problems, DD-WRT recovery, and the recent PacketFence IPSet and DNS failures.": "Probleme mit VM-Netzwerken, Speicher und GPU, DD-WRT-Wiederherstellung sowie die jüngsten PacketFence-IPSet- und DNS-Fehler.",
     "Read virtualization cases →": "Virtualisierungsfälle ansehen →",
     "Each case has the symptoms, the checks I made and the fix or follow-up.": "Jeder Fall enthält die Symptome, meine Prüfungen und die Lösung oder die noch ausstehenden Schritte.",
-    "See all 43 cases →": "Alle 43 Fälle ansehen →",
     "WHAT'S NEXT": "WIE ES WEITERGEHT",
     "What I’d like to try next": "Was ich als Nächstes ausprobieren möchte",
     "There are several directions I want to take BiXCore: finishing recovery and IPv6 tests, learning other firewall platforms, and trying new security and networking features with real clients.": "BiXCore möchte ich in mehreren Richtungen weiterentwickeln: Wiederherstellungs- und IPv6-Tests abschließen, weitere Firewall-Plattformen kennenlernen und neue Sicherheits- und Netzwerkfunktionen mit realen Clients erproben.",
@@ -107,6 +102,20 @@
     "The person behind BiXCore": "Die Person hinter BiXCore",
     "I'm Felix Bistriker. My work in electronic security includes fire detection, access control and video surveillance — along with AD integration, managed switches, routers, firewalls and GSM connectivity for IP cameras and video servers. BiXCore grew out of my interest in understanding those networks more deeply.": "Ich bin Felix Bistriker. Meine Arbeit in der elektronischen Sicherheitstechnik umfasst Brandmeldetechnik, Zutrittskontrolle und Videoüberwachung – ebenso AD-Integration, verwaltbare Switches, Router, Firewalls und GSM-Anbindungen für IP-Kameras und Videoserver. BiXCore entstand aus meinem Interesse, diese Netzwerke tiefer zu verstehen.",
     "Background, education and experience →": "Werdegang, Ausbildung und Erfahrung →",
-    "GitHub profile →": "GitHub-Profil →"
+    "GitHub profile →": "GitHub-Profil →",
+    "BiXssenger: private messaging": "BiXssenger: privater Messenger",
+    "I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.": "Ich habe einen privaten Matrix-Dienst aufgebaut, den Android-Client angepasst und QR-Aktivierung, verschlüsselte Wiederherstellung, Anrufe, Push-Nachrichten und Sicherungsintegrität geprüft.",
+    "The BiXssenger project →": "Zum BiXssenger-Projekt →",
+    "10GbE performance and diagnostics": "10GbE-Leistung und Diagnose",
+    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.": "Bei Routingtests ohne Inspektions-Engine erreichte ich 9,34 Gbit/s unter IPv4 und 9,25 Gbit/s unter IPv6. Ich untersuchte Warteschlangenverluste, Receive Misses und die Grenzen der Verkehrsinspektion.",
+    "Performance results →": "Zu den Messwerten →",
+    "Gateway automation and VPS recovery": "Gateway-Automatisierung und VPS-Anbindung",
+    "A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.": "Ein separater Dual-Stack-Tunnel, automatische WireGuard-Wiederherstellung nach Neustarts, versionsabhängige Patches und dauerhafte CPU-Leistungsgrenzen.",
+    "Gateway recovery →": "Zur Gateway-Wiederherstellung →",
+    "My BiXCore homelab: networking, Windows Server, PKI, Proxmox, private messaging and hands-on troubleshooting.": "Mein BiXCore-Heimlabor: Netzwerktechnik, Windows Server, PKI, Proxmox, privater Messenger und praktische Fehleranalyse.",
+    "BiXCore is my home network and engineering lab. Alongside the OPNsense gateway, managed switching and Wi-Fi, Windows Server, PKI and Proxmox, I now run a private Matrix messaging service on a VPS and maintain its Android client.": "BiXCore ist mein Heimnetz und Techniklabor. Neben dem OPNsense-Gateway, verwaltbaren Switches, WLAN, Windows Server, PKI und Proxmox betreibe ich inzwischen einen privaten Matrix-Dienst auf einem VPS und pflege dessen Android-Client.",
+    "Some of the most useful work came out of things that stopped working: an IPv6 address that couldn’t reach the internet, a switch blocking a domain controller, a failed storage pool. I’ve written up 47 cases, grouped by the part of the lab they affected.": "Einige der aufschlussreichsten Arbeiten entstanden, als etwas nicht mehr funktionierte: eine IPv6-Adresse ohne Internetzugang, ein Switch, der einen Domänencontroller blockierte, oder ein ausgefallener Speicherpool. Ich habe 47 Fälle dokumentiert und nach den betroffenen Bereichen des Labors gegliedert.",
+    "Browse all 47 troubleshooting cases →": "Alle 47 Fehlerfälle ansehen →",
+    "See all 47 cases →": "Alle 47 Fälle ansehen →"
   }
 }

@@ -1,6 +1,6 @@
 {
   "page": "pages/about.html",
-  "source_blob": "a95bb362ae45dc7168cc521e735ced75f142e966",
+  "source_blob": "c87007467164dca68b9d86363f0f26e21f8f5656",
   "translations": {
     "I'm Felix Bistriker. My work with security systems, IP video surveillance and networking, and the personal projects behind BiXCore.": "Я Феликс Бистрикер. Моя работа с системами безопасности, IP-видеонаблюдением и сетями, а также личные проекты BiXCore.",
     "About Felix Bistriker · BiXCore": "О Феликсе Бистрикере · BiXCore",
@@ -43,6 +43,7 @@
     "I speak Ukrainian and Russian natively and use German professionally. I'm still improving my English, but I wanted to write about BiXCore in a language that more people in the networking community can read.": "Украинский и русский — мои родные языки, немецкий я использую в профессиональной деятельности. Продолжаю совершенствовать английский, но хотел рассказывать о BiXCore и на языке, доступном большему числу участников сетевого сообщества.",
     "Where I want to take the lab": "Как я хочу развивать лабораторию",
     "I'd like to make BiXCore a useful record of how my networking skills develop. I want to explore more commercial firewall platforms, build an isolated Wi-Fi and NAC test environment, go further with IPv6 and recovery testing, and measure how traffic inspection tools such as Zenarmor perform under load.": "Я хочу, чтобы BiXCore отражал развитие моих знаний о сетевых технологиях. Планирую изучать другие коммерческие firewall-платформы, создать изолированную среду для испытаний Wi-Fi и NAC, продолжать тесты IPv6 и восстановления, а также измерить производительность средств инспекции трафика, таких как Zenarmor, под нагрузкой.",
-    "See what's next →": "Посмотреть планы →"
+    "See what's next →": "Посмотреть планы →",
+    "The recent BiXssenger project extends this lab into cloud operations and Android development. I adapted an existing open-source client, maintained signed updates and tested recovery of encrypted messages.": "Новый проект BiXssenger расширил лабораторию в сторону облачной инфраструктуры и Android-разработки. Я адаптировал существующий клиент с открытым исходным кодом, организовал подписанные обновления и проверил восстановление зашифрованных сообщений."
   }
 }

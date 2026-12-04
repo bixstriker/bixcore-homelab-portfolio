@@ -1,6 +1,6 @@
 {
   "page": "pages/zenarmor.html",
-  "source_blob": "c82f43cf97f1a0f0fea30bb729f7e118ff78423c",
+  "source_blob": "2516bc21664bd8709ad054bc0ecffc516bddde89",
   "translations": {
     "My Zenarmor TLS inspection pilot, AD CS inspection CA and the unresolved DNS enrichment bypass.": "Мой пилот TLS Inspection Zenarmor, CA инспекции на AD CS и нерешённая проблема обхода при DNS enrichment.",
     "Working with Zenarmor on OPNsense · BiXCore": "Работа с Zenarmor на OPNsense · BiXCore",
@@ -22,6 +22,9 @@
     "The N305 gateway has 10GbE interfaces, but that says nothing about inspection throughput. My multi-core and Netmap experiments on 27 November exposed serious stability problems, so I returned to routed Emulated Netmap without multi-core. The two-domain TLS pilot succeeded with that fallback. I have no reliable comparative throughput numbers or long-running stress-test result after the final changes.": "У шлюза N305 есть интерфейсы 10GbE, но это ничего не говорит о пропускной способности инспекции. Эксперименты с Multi-Core и Netmap 27 ноября выявили серьёзные проблемы стабильности, поэтому я вернулся к Routed Mode с Emulated Netmap без Multi-Core. Пилот TLS на двух доменах в этом режиме прошёл успешно. Достоверного сравнения пропускной способности или результатов длительного стресс-теста после последних изменений пока нет.",
     "The multi-core investigation →": "Исследование Multi-Core →",
     "DNS enrichment case →": "Случай DNS enrichment →",
-    "My next tests →": "Следующие тесты →"
+    "My next tests →": "Следующие тесты →",
+    "Measurements after the November experiments": "Измерения после ноябрьских испытаний",
+    "In December I measured the normal single-core inspection mode and routing with the inspection engine stopped. The new results do not resolve the earlier multi-core comparison or the cause of the worker stalls. Further disruptive tests are deferred pending vendor engineering feedback.": "В декабре я измерил штатный одноядерный режим инспекции и маршрутизацию с остановленным движком инспекции. Новые результаты не решают вопрос прежнего сравнения многоядерного режима и причины зависаний рабочего процесса. Дальнейшие испытания, способные нарушить работу шлюза, отложены до ответа разработчиков производителя.",
+    "Measured 10GbE results →": "Измерения 10GbE →"
   }
 }

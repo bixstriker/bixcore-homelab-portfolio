@@ -1,6 +1,6 @@
 {
   "page": "pages/roadmap.html",
-  "source_blob": "1f2abb9d8df88b1d789c33fa25ce1e38018a36b2",
+  "source_blob": "6fd369fc0cf801a3328bced846e92460060659bc",
   "translations": {
     "What's next in BiXCore: firewall platforms, TLS inspection, IPv6-only networking, Wi-Fi, RADIUS and recovery tests.": "Что дальше в BiXCore: платформы firewall, TLS Inspection, IPv6-only, Wi-Fi, RADIUS и восстановление.",
     "What's Next · BiXCore": "Что дальше · BiXCore",
@@ -60,6 +60,9 @@
     "Inspection performance": "Производительность инспекции",
     "Multi-core and native Netmap experiments caused crashes, so I returned to routed Emulated Netmap without multi-core. Further comparisons need a safe test environment and a stable engine; I do not have a valid comparative throughput result yet.": "Эксперименты multi-core и Native Netmap вызвали сбои, поэтому вернулся к Routed Emulated Netmap без multi-core. Дальнейшее сравнение требует безопасной среды и стабильной системы; достоверных сравнительных результатов пока нет.",
     "Zenarmor work and test ideas →": "Работы и идеи испытаний Zenarmor →",
-    "The Netmap investigation →": "Исследование Netmap →"
+    "The Netmap investigation →": "Исследование Netmap →",
+    "Next checks for the messaging service and gateway": "Следующие проверки мессенджера и шлюза",
+    "I want to verify scheduled Restic backups, restore the expanded messaging stack in isolation, test real relay-only and mobile-call behavior and check recovery on more clients. For the new VPS tunnel, the physical WAN/LTE transition and complete clean-host cutover still need separate tests. I will not repeat disruptive Zenarmor stress tests until vendor engineering asks for more evidence.": "Я хочу проверить плановые копии Restic, изолированно восстановить расширенный стек мессенджера, испытать реальную принудительную ретрансляцию и мобильные звонки, а также восстановление на других клиентах. Для нового туннеля VPS ещё нужны отдельные испытания физического переключения WAN/LTE и полного восстановления на чистом хосте. Стресс-тесты Zenarmor, нарушающие работу шлюза, повторю только по запросу разработчиков производителя.",
+    "BiXssenger test boundaries →": "Границы проверок BiXssenger →"
   }
 }

@@ -33,3 +33,9 @@ I still want to observe the NPTv6 setup during a real ISP prefix change, repeat 
 [Read the troubleshooting notes →](../docs/pages/notes.html)   [Updates and gateway operations →](../docs/pages/security-operations.html)   [DNS and guest services →](../docs/pages/network-services.html)
 
 ---
+
+## December maintenance and the new VPS tunnel
+
+The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.
+
+[Related article](../docs/pages/gateway-automation.html)

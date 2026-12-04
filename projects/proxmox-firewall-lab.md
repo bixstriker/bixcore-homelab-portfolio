@@ -65,3 +65,9 @@ Before comparing products, I want to check unwanted access paths, management exp
 [What I tested on each firewall →](../docs/pages/virtual-firewall-platforms.html)   [Physical Ethernet tests →](../docs/pages/phylan1.html)   [Full list of planned experiments →](../docs/pages/roadmap.html)
 
 ---
+
+## The 4 December 2026 maintenance checkpoint
+
+The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
+
+[Related article](../docs/pages/virtual-firewall-platforms.html)

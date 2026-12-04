@@ -1,6 +1,6 @@
 {
   "page": "pages/working-notes.html",
-  "source_blob": "479b4d9e7523ef2d98f49eb3e94a30ad20a5433c",
+  "source_blob": "297251ccdec236a84f7728186e3deb4ab28fb52e",
   "translations": {
     "How I record tests, track configuration changes and use longer working notes while developing BiXCore.": "Wie ich Tests dokumentiere, Konfigurationsänderungen verfolge und ausführliche Arbeitsnotizen bei der Entwicklung von BiXCore nutze.",
     "Working Notes and Testing · BiXCore": "Arbeitsnotizen und Tests · BiXCore",
@@ -23,7 +23,7 @@
     "I maintain the original documentation and recovery files separately and review anything new before adding it to the portfolio. The public articles link related work together without exposing the management side of the network.": "Originaldokumentation und Recovery-Dateien pflege ich getrennt und überprüfe neue Inhalte vor Aufnahme ins Portfolio. Öffentliche Artikel verknüpfen die Arbeiten, ohne die administrative Seite des Netzes offenzulegen.",
     "Network working notes →": "Netzwerk-Arbeitsnotizen →",
     "Windows Server working notes →": "Windows-Server-Arbeitsnotizen →",
-    "Proxmox Master v1.15 notes →": "Proxmox Master v1.15 – Notizen →",
-    "Barox tooling project →": "Barox-Werkzeugprojekt →"
+    "Barox tooling project →": "Barox-Werkzeugprojekt →",
+    "Proxmox Master v1.16 notes →": "Proxmox Master v1.16 – Notizen →"
   }
 }

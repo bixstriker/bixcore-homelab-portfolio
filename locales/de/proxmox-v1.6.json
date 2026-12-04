@@ -1,6 +1,6 @@
 {
   "page": "pages/proxmox-v1.6.html",
-  "source_blob": "6dd03cec33eca5a75c5f579928add72188ed1494",
+  "source_blob": "fdeac8494ec0b29c82e351e58dae10f38238b41e",
   "translations": {
     "10": "10",
     "11": "11",
@@ -33,7 +33,6 @@
     "Proxmox: Project Index (earlier link)": "Proxmox: Projektindex (früherer Link)",
     "Historical snapshot:": "Historischer Stand:",
     "this page retains my 4 November 2026 Proxmox notes for older links. For the later 18-VM inventory and current index of published chapters, see": "Diese Seite bewahrt meine Proxmox-Notizen vom 4. November 2026 für ältere Links. Den späteren Bestand von 18 VMs und aktuellen Kapitelindex finden Sie unter",
-    "Proxmox Master v1.15": "Proxmox Master v1.15",
     "These are the main tasks and experiments from building the Proxmox lab. Earlier installation notes are included alongside the later storage migration, firewall tests and GPU work.": "Dies sind die wichtigsten Aufgaben und Experimente beim Aufbau des Proxmox-Labors. Frühere Installationsnotizen stehen neben späterer Speichermigration, Firewall-Tests und GPU-Arbeiten.",
     "Updated 4 November 2026 (source documentation v1.7):": "Stand 4. November 2026 (Quelldokumentation v1.7):",
     "The lab had 13 VMs at that time (eleven firewall/router instances and two clients). NethSecurity, FreeSense, DD-WRT and a separate OPNsense VM were added; DD-WRT boot and reboot were repaired, while normal shutdown remains an open issue. Earlier rows are retained as history.": "Damals umfasste das Labor 13 VMs (elf Firewall-/Router-Instanzen und zwei Clients). NethSecurity, FreeSense, DD-WRT und eine separate OPNsense-VM kamen hinzu; DD-WRT-Boot und -Neustart wurden repariert, normales Herunterfahren bleibt offen. Frühere Zeilen bleiben als Historie erhalten.",
@@ -132,6 +131,7 @@
     ", not installed/finished merely because the source describes their intended architecture.": ", nicht bereits installiert oder abgeschlossen, nur weil die Quelle die beabsichtigte Architektur beschreibt.",
     "← Complete work index": "← Vollständige Projektübersicht",
     "Historical Proxmox project index: earlier host and firewall tests, storage recovery and Intel GPU experiments.": "Historischer Proxmox-Projektindex: frühere Host- und Firewall-Tests, Speicherwiederherstellung und Versuche mit der Intel-GPU.",
-    "The virtual-machine test inventory is not a list of concurrently running guests.": "Die Liste der virtuellen Testmaschinen ist keine Liste gleichzeitig laufender Gastsysteme."
+    "The virtual-machine test inventory is not a list of concurrently running guests.": "Die Liste der virtuellen Testmaschinen ist keine Liste gleichzeitig laufender Gastsysteme.",
+    "Proxmox Master v1.16": "Proxmox Master v1.16"
   }
 }

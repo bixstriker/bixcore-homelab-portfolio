@@ -1,6 +1,6 @@
 {
   "page": "pages/nas-services-operations.html",
-  "source_blob": "593792dcec148cd9eb384281c611ef7ba0168ce9",
+  "source_blob": "db9b8d745c73f0d5131d50cbafdbf7fa0cee6229",
   "translations": {
     "What runs on my NAS and how I fixed IPv6 recovery, Docker routing and service restarts.": "Что работает на моём NAS и как я исправлял восстановление IPv6, Docker-маршрутизацию и перезапуск сервисов.",
     "NAS Services, Docker and Recovery · BiXCore": "Сервисы NAS, Docker и восстановление · BiXCore",
@@ -46,6 +46,9 @@
     "What I want to check next": "Что я хочу проверить дальше",
     "The services have been brought back after maintenance, but I still want to restore selected applications from independent backups rather than only verify that their containers start. I also want to keep testing the NAS's IPv6 recovery after network changes and verify a real restore of the TACACS+ database and configuration. A consistent backup was checked before PostgreSQL 18.7, but restoring it is still untested.": "Сервисы восстанавливались после обслуживания, но хочу восстановить отдельные приложения из независимых бэкапов, а не только убедиться, что контейнеры стартуют. Также продолжить проверку IPv6 recovery NAS при изменениях сети и реально восстановить базу TACACS+ и конфигурацию. Перед PostgreSQL 18.7 проверен согласованный бэкап, его восстановление ещё не испытывалось.",
     "The disappearing IPv6 address →": "Исчезающий IPv6-адрес →",
-    "The Docker gateway issue →": "Проблема шлюза Docker →"
+    "The Docker gateway issue →": "Проблема шлюза Docker →",
+    "A new backup client: the VPS": "Новый источник резервных копий — VPS",
+    "The NAS now also pulls encrypted Restic archives from the private messaging VPS through a dedicated WireGuard tunnel. An earlier isolated restore and an integrity check of the expanded archive passed. The first scheduled archive with the current Android release and a full isolated start of the expanded stack remain open.": "NAS теперь также забирает зашифрованные архивы Restic с VPS частного мессенджера через выделенный туннель WireGuard. Более раннее изолированное восстановление и проверка целостности расширенного архива прошли успешно. Первая плановая копия с текущим Android-релизом и полный изолированный запуск расширенного стека ещё предстоят.",
+    "Messaging service and recovery →": "Мессенджер и восстановление →"
   }
 }

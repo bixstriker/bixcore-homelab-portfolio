@@ -1,6 +1,6 @@
 {
   "page": "pages/notes.html",
-  "source_blob": "a2b323f5f31b54a6ef8dfbd50806f8bfe5da21f5",
+  "source_blob": "61d38a1359160bbc50f8334d265915ab8421cae5",
   "translations": {
     "Forty-three troubleshooting cases from OPNsense, IPv6, Windows identity, switching, NAS and Proxmox.": "Сорок три диагностических случая OPNsense, IPv6, идентификации Windows, коммутации, NAS и Proxmox.",
     "Problems and Fixes · BiXCore": "Проблемы и исправления · BiXCore",
@@ -191,6 +191,15 @@
     "DD-WRT management vanished after failed SSH attempts": "Управление DD-WRT исчезло после неудачных SSH-попыток",
     "During setup, SSH and the web interface became unreachable from the administrator's workstation. Instead of blaming the virtual bridge, I checked the appliance's blocklist and packet-filter rules. Two failed SSH attempts had triggered its brute-force protection and blocked that management source.": "При настройке SSH и веб-интерфейс стали недоступны с административной рабочей станции. Вместо обвинения виртуального bridge проверил blocklist и packet filter. Две неудачные попытки SSH вызвали защиту от brute force и блокировку источника управления.",
     "Removing the corresponding runtime block restored access in the lab. A blocklist entry could be re-applied after reboot until it expires, so this was not a reason to disable brute-force protection globally. I kept access-recovery and management hardening as separate follow-ups.": "Удаление соответствующей runtime-блокировки восстановило доступ в лаборатории. Запись blocklist может повторно применяться при перезагрузке до истечения срока; это не причина отключать brute-force protection глобально. Восстановление доступа и усиление безопасности управления остаются раздельными задачами.",
-    "The DD-WRT guest →": "Гость DD-WRT →"
+    "The DD-WRT guest →": "Гость DD-WRT →",
+    "OpenWISP update required a newer container runtime": "Обновление OpenWISP потребовало новой контейнерной среды",
+    "The new Compose configuration required features missing from the installed runtime. I preserved the environment and a database dump, resolved package conflicts during the Docker upgrade and updated OpenWISP to 26.09.5 while keeping existing volumes. All 13 containers ran afterward; dashboard reachability was checked, not the full device-management workflow.": "Новая конфигурация Compose требовала функций, отсутствовавших в установленной среде. Я сохранил окружение и дамп базы данных, устранил конфликты пакетов при обновлении Docker и обновил OpenWISP до 26.09.5 с сохранением томов. После этого работали все 13 контейнеров; проверена доступность панели, но не весь процесс управления устройствами.",
+    "Related project →": "К проекту →",
+    "VyOS image download failed because DNS was missing": "Загрузка нового образа VyOS не работала из-за DNS",
+    "The VM had a route and working external IP connectivity, but no configured resolver. I corrected the persistent system name-server setting and installed the signed 2026.11 image while retaining 2026.03 for rollback. DNS and SSH worked after reboot; client forwarding tests were not repeated.": "У виртуальной машины был маршрут и работала связь с внешними IP-адресами, но не был настроен DNS-резолвер. Я исправил постоянную настройку системного DNS и установил подписанный образ 2026.11, сохранив 2026.03 для отката. После перезагрузки DNS и SSH работали; тесты пересылки клиентского трафика не повторялись.",
+    "Receive misses under duplex load": "RX Misses при дуплексной нагрузке",
+    "I separated software queue drops from hardware receive misses and enabled Flow Control only on the gateway uplink. Repeat tests showed no new misses or queue drops; this did not fix the separate Zenarmor worker-stall problem.": "Я отделил потери в программных очередях от пропусков при приёме на сетевой карте и включил Flow Control только на восходящем соединении шлюза. Повторные тесты не показали новых RX Misses и потерь в очередях, но отдельная проблема зависаний Zenarmor осталась открытой.",
+    "WireGuard stayed on LTE after startup": "WireGuard после загрузки оставался на LTE",
+    "The new VPS tunnel retained its LTE source address after the primary IPv6 route returned. Removing the specific PF state was not enough; restarting the affected tunnel restored the path. I tested a dedicated recovery controller through a real reboot. The separate physical WAN-switch test remains open.": "Новый туннель к VPS сохранял адрес источника LTE после возвращения основного IPv6-маршрута. Удаления конкретного состояния PF оказалось недостаточно, а перезапуск экземпляра туннеля восстановил путь. Собственный контроллер восстановления проверен при реальной перезагрузке. Отдельный физический тест переключения WAN ещё предстоит."
   }
 }

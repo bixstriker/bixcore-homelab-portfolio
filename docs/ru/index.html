@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07101b">
-  <meta name="description" content="Моя домашняя лаборатория BiXCore: OPNsense, Windows Server, PKI, Proxmox, диагностика и будущие проекты.">
+  <meta name="description" content="Моя лаборатория BiXCore: сети, Windows Server, PKI, Proxmox, частный мессенджер и практическая диагностика.">
   <title>BiXCore · Лаборатория сетей и IT-безопасности Феликса Бистрикера</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://lab.bixcore.de/ru/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BiXCore">
   <meta property="og:title" content="BiXCore · Лаборатория сетей и IT-безопасности Феликса Бистрикера">
-  <meta property="og:description" content="Моя домашняя лаборатория BiXCore: OPNsense, Windows Server, PKI, Proxmox, диагностика и будущие проекты.">
+  <meta property="og:description" content="Моя лаборатория BiXCore: сети, Windows Server, PKI, Proxmox, частный мессенджер и практическая диагностика.">
   <meta property="og:url" content="https://lab.bixcore.de/ru/">
   <meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/">
@@ -34,7 +34,7 @@
  <div>
   <p class="eyebrow">Феликс Бистрикер · Личная домашняя лаборатория</p>
   <h1>BiXCore</h1>
-  <p class="hero-lead">BiXCore — сеть, которую я создал у себя дома для повседневных сервисов и экспериментов с технологиями, в которых хочу лучше разобраться. Сейчас она включает шлюз OPNsense, управляемые коммутаторы и Wi-Fi, Windows Server и PKI, сервисы NAS и отдельную лабораторию межсетевых экранов на Proxmox.</p>
+  <p class="hero-lead">BiXCore — моя домашняя сеть и инженерная лаборатория. Помимо шлюза OPNsense, управляемых свитчей, Wi-Fi, Windows Server, PKI и Proxmox, я теперь поддерживаю частный сервис Matrix на VPS и его Android-клиент.</p>
   <p class="hero-secondary">Я документирую, что настроил, с какими проблемами столкнулся и как их исследовал и решал.</p>
   <div class="button-row"><a class="button primary" href="#work">Посмотреть проекты →</a><a class="button secondary" href="/ru/pages/work-index.html">Полный список проектов →</a></div>
  </div>
@@ -61,6 +61,10 @@
  <div class="section-heading"><p class="kicker">ПРОЕКТЫ</p><h2>Что я создал</h2>
  <p class="section-intro">Проекты связаны между собой: сети необходимы рабочие службы идентификации и DNS, а виртуальная лаборатория позволяет проверять изменения, не нарушая работу систем, от которых я завишу.</p></div>
  <div class="cards home-projects">
+<article class="card"><h3>BiXssenger: частный мессенджер</h3><p>Я развернул частный сервис Matrix, адаптировал Android-клиент и проверил QR-активацию, восстановление зашифрованной переписки, звонки, push-уведомления и целостность резервных копий.</p><div class="card-end"><a href="/ru/pages/bixssenger.html">Проект BiXssenger →</a></div></article>
+<article class="card"><h3>Производительность 10GbE и диагностика</h3><p>В тестах маршрутизации без движка инспекции получено 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Я исследовал потери в очередях, RX Misses и пределы инспекции трафика.</p><div class="card-end"><a href="/ru/pages/network-performance.html">Результаты измерений →</a></div></article>
+<article class="card"><h3>Автоматизация шлюза и восстановление VPS-связи</h3><p>Отдельный двухстековый туннель, автоматическое восстановление WireGuard после перезагрузки, версионные патчи и постоянные лимиты мощности CPU.</p><div class="card-end"><a href="/ru/pages/gateway-automation.html">Восстановление шлюза →</a></div></article>
+
   <article class="card"><h3>Шлюз, маршрутизация и IPv6</h3><p>OPNsense обеспечивает сегментацию сети, WireGuard, Suricata и Zenarmor. Я также исследовал проблемы выбора исходного IPv6-адреса и трансляции префиксов.</p><p><a href="/ru/pages/wan-failover-recovery.html">Физическое переключение WAN и восстановление →</a></p><div class="card-end"><a href="/ru/pages/opnsense-ipv6.html">OPNsense и IPv6 →</a></div></article>
   <article class="card"><h3>Active Directory и сертификаты</h3><p>Два контроллера домена Windows Server, корпоративный CA, NDES и FreeRADIUS обеспечивают доступ через EAP-TLS. Теперь RADIUS-трафик между точками UniFi, коммутатором Omada и шлюзом передаётся по RadSec с взаимной TLS-аутентификацией.</p><div class="card-end"><a href="/ru/pages/windows-ad-pki.html">Windows, PKI и EAP-TLS →</a></div></article>
   <article class="card"><h3>Коммутация и Wi-Fi</h3><p>Управляемые коммутаторы, VLAN, UniFi Wi-Fi 7 и проводной 802.1X. Я также испытал RadSec с TLS 1.3, решил проблему с сертификатом Omada и сохранил отдельное администрирование через TACACS+.</p><p><a href="/ru/pages/radsec-mtls.html">Как я перевёл эти соединения на RadSec →</a></p><div class="card-end"><a href="/ru/pages/switching-wireless.html">Коммутация и Wi-Fi →</a></div></article>
@@ -83,14 +87,14 @@
  </div>
 </div></section>
 <section class="section wrap" id="notes">
- <div class="section-heading"><p class="kicker">ДИАГНОСТИКА</p><h2>Проблемы, с которыми я столкнулся</h2><p class="section-intro">Некоторые из самых полезных исследований начались с отказов: IPv6-адрес без доступа в интернет, коммутатор, блокирующий контроллер домена, неисправный пул хранения. Я описал 43 случая, сгруппировав их по затронутым частям лаборатории. <a href="/ru/pages/notes.html">Все 43 случая диагностики →</a></p></div>
+ <div class="section-heading"><p class="kicker">ДИАГНОСТИКА</p><h2>Проблемы, с которыми я столкнулся</h2><p class="section-intro">Некоторые из самых полезных исследований начались с отказов: IPv6-адрес без доступа в интернет, коммутатор, блокирующий контроллер домена, неисправный пул хранения. Я описал 47 случая, сгруппировав их по затронутым частям лаборатории. <a href="/ru/pages/notes.html">Все 47 случая диагностики →</a></p></div>
  <div class="two-col home-topic-grid">
   <article class="mini-card"><h3>OPNsense и IPv6</h3><p>Выбор исходного WAN-адреса, динамические IPv6-алиасы, DNS, PF states, WireGuard/NPTv6 и изоляция гостей.</p><p><a href="/ru/pages/notes.html#network-incidents">Диагностика сети →</a></p></article>
   <article class="mini-card"><h3>Коммутация и идентификация клиентов</h3><p>Omada Neighbor Discovery, EAP-TLS контроллера домена, LDAPS failover, регистрация Android SCEP и проблемы управления Windows.</p><p><a href="/ru/pages/notes.html#client-incidents">Случаи по коммутации и идентификации →</a></p></article>
   <article class="mini-card"><h3>NAS и инфраструктурные сервисы</h3><p>Восстановление отсутствующего IPv6 ULA, исправление Docker-маршрутов и настройка мониторинга ИБП.</p><p><a href="/ru/pages/notes.html#services-incidents">Диагностика сервисов →</a></p></article>
   <article class="mini-card"><h3>Proxmox и виртуальные машины</h3><p>Проблемы сетей VM, хранилища и GPU, восстановление DD-WRT, а также недавние сбои PacketFence IPSet и DNS.</p><p><a href="/ru/pages/notes.html#virtualization-incidents">Диагностика виртуализации →</a></p></article>
  </div>
- <p class="home-section-end">В каждом случае описаны симптомы, выполненные проверки, решение или дальнейшие задачи. <a href="/ru/pages/notes.html">Все 43 случая →</a></p>
+ <p class="home-section-end">В каждом случае описаны симптомы, выполненные проверки, решение или дальнейшие задачи. <a href="/ru/pages/notes.html">Все 47 случая →</a></p>
 </section>
 <section class="section architecture" id="roadmap"><div class="wrap">
  <div class="section-heading"><p class="kicker">ЧТО ДАЛЬШЕ</p><h2>Что я хочу попробовать дальше</h2><p class="section-intro">У BiXCore есть несколько направлений развития: завершить тесты восстановления и IPv6, изучить другие платформы межсетевых экранов и испытать новые сетевые функции и функции безопасности с реальными клиентами.</p></div>

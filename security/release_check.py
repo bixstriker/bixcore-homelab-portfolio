@@ -47,6 +47,8 @@ def check():
       content=p.read_text('utf-8')
       if 'github.com/bixstriker/bixcore-homelab"' in content or 'github.com/bixstriker/bixcore-homelab/' in content:
         problems.append(f'Old private repository link: {p.relative_to(ROOT)}')
+      if re.search(r'(?:github\.com/bixstriker/bixcore_messenger|(?:chat|matrix|rtc|turn|download|push|ad)\.bixcore\.de)',content,re.I):
+        problems.append(f'Private messaging or infrastructure endpoint: {p.relative_to(ROOT)}')
       for label,pat in PATTERNS.items():
         if pat.search(content): problems.append(f'{label}: {p.relative_to(ROOT)}')
   pages={}
@@ -69,8 +71,8 @@ def check():
   # Guard against old snapshot figures and publication metadata drifting apart.
   versions = {
     'pages/windows-server-v2.6.html': 'Windows Server Master v2.12',
-    'pages/proxmox-v1.7.html': 'Proxmox Master v1.15',
-    'pages/network-v3.8.html': 'Network Master v3.37',
+    'pages/proxmox-v1.7.html': 'Proxmox Master v1.16',
+    'pages/network-v3.8.html': 'Network Master v3.46',
   }
   for relative, version in versions.items():
     page=(SITE/relative).read_text('utf-8')
@@ -79,19 +81,22 @@ def check():
   required = {
     'pages/hardware.html': ['Barox', 'failover', 'VPN recovery', 'RadSecProxy', 'Debian 13.8 and Proxmox VE 9.3.1'],
     'pages/lab.html': ['18 virtual machines', 'twelve platforms', 'Debian 13.8 and Proxmox VE 9.3.1'],
-    'pages/work-index.html': ['12 router/firewall platforms', 'Network Infrastructure v3.37', 'radsec-mtls.html'],
-    'pages/proxmox-firewall-lab.html': ['All 43 Proxmox chapters'],
-    'pages/working-notes.html': ['Proxmox Master v1.15 notes'],
-    'pages/proxmox-v1.6.html': ['Historical snapshot', 'Proxmox Master v1.15'],
+    'pages/work-index.html': ['12 router/firewall platforms', 'Network Infrastructure v3.46', 'radsec-mtls.html'],
+    'pages/proxmox-firewall-lab.html': ['All 44 Proxmox chapters'],
+    'pages/working-notes.html': ['Proxmox Master v1.16 notes'],
+    'pages/proxmox-v1.6.html': ['Historical snapshot', 'Proxmox Master v1.16'],
     'pages/radius-control.html': ['v1.0.2', 'v1.0.1', 'Omada', 'radsec-mtls.html'],
     'pages/radsec-mtls.html': ['TLS 1.3', 'Let\'s Encrypt', 'ACME', 'exported PEM', 'certificate verification enabled'],
     'pages/notes.html': ['radsec-omada-certificate', 'radsec-unifi-das', 'zenarmor-netmap', 'zenarmor-dns-enrichment', 'pf-bootzero', 'nas-egress'],
     'pages/wan-failover-recovery.html': ['297 in total', '25 of 25 invalid states', 'Clonezilla', 'SHA-256', 'not yet restored'],
-    'pages/virtual-firewall-platforms.html': ['OpenFW UTM Community 4.5.1', 'original tests: 4.2.1'],
+    'pages/virtual-firewall-platforms.html': ['OpenFW UTM Community 4.6.0', 'original tests: 4.2.1'],
     'pages/nas-services-operations.html': ['On 25 November I checked the permanent routing setup again'],
     'pages/zenarmor.html': ['TLS-Inspected', 'DNS enrichment', 'not on all traffic'],
     'pages/zenarmor-multicore.html': ['seven crash dumps', 'Emulated Netmap', 'no defensible'],
-    'index.html': ['43 troubleshooting cases', 'wan-failover-recovery.html'],
+    'index.html': ['47 troubleshooting cases', 'wan-failover-recovery.html', 'bixssenger.html', 'network-performance.html', 'gateway-automation.html'],
+    'pages/bixssenger.html': ['0.2.51', 'AES-256-GCM', '74 elements', '17 dedicated alert rules', 'forced TURN relay'],
+    'pages/network-performance.html': ['9.34 Gbit/s', '9.25 Gbit/s', '17.71 Gbit/s', '21-second worker stalls'],
+    'pages/gateway-automation.html': ['26.7.10p2', 'WireGuard Failover v2.0', '45 of 45', 'PL1 to 20 W'],
   }
   for relative, phrases in required.items():
     page=(SITE/relative).read_text('utf-8')
@@ -156,10 +161,10 @@ def check():
 
   # Check the corresponding Markdown reading surface and common drift points.
   paired = {
-    'inventory/network-v3.8.md': ['# Network Master v3.37: Project Index'],
+    'inventory/network-v3.8.md': ['# Network Master v3.46: Project Index'],
     'inventory/windows-server-v2.6.md': ['# Windows Server Master v2.12: Project Index'],
-    'inventory/proxmox-v1.7.md': ['# Proxmox Master v1.15: Project Index', '43 chapters', 'OpenFW 4.5.1'],
-    'projects/virtual-firewall-platforms.md': ['OpenFW UTM Community 4.5.1', 'original tests: 4.2.1'],
+    'inventory/proxmox-v1.7.md': ['# Proxmox Master v1.16: Project Index', '44 chapters', 'OpenFW 4.6.0'],
+    'projects/virtual-firewall-platforms.md': ['OpenFW UTM Community 4.6.0', 'original tests: 4.2.1'],
     'projects/nas-services-operations.md': ['On 25 November I checked the permanent routing setup again'],
     'diagrams/architecture.md': ['O2 LTE', 'RadSecProxy', 'mTLS'],
     'diagrams/eap-tls-flow.md': ['RadSecProxy', 'TLS 1.3 mTLS'],
@@ -176,8 +181,8 @@ def check():
   headings=re.findall(r'^## (.+)$',notes,re.M)
   if len(headings)!=len(set(headings)):
     problems.append('Duplicate troubleshooting section headings in Markdown')
-  if len(re.findall(r'^### ',notes,re.M))!=43:
-    problems.append('Expected 43 Markdown troubleshooting cases')
+  if len(re.findall(r'^### ',notes,re.M))!=47:
+    problems.append('Expected 47 Markdown troubleshooting cases')
   for relative in ('pages/hardware.html','pages/lab.html'):
     if 'Proxmox VE 9.2' in (SITE/relative).read_text('utf-8'):
       problems.append(f'Stale current hypervisor version: {relative}')
@@ -186,9 +191,9 @@ def check():
     if len(ids)!=len(set(ids)):
       problems.append(f'Duplicate HTML IDs: {p.relative_to(ROOT)}')
 
-  if len(pages)!=39: problems.append(f'Expected 39 site pages; found {len(pages)}')
-  if (SITE/'pages'/'notes.html').read_text('utf-8').count('<article class="mini-card" id=') != 43:
-    problems.append('Expected 43 troubleshooting cases')
+  if len(pages)!=42: problems.append(f'Expected 42 site pages; found {len(pages)}')
+  if (SITE/'pages'/'notes.html').read_text('utf-8').count('<article class="mini-card" id=') != 47:
+    problems.append('Expected 47 troubleshooting cases')
   try:
     commit_count=int(subprocess.check_output(['git','rev-list','--count','HEAD'],cwd=ROOT,text=True).strip())
     authors=subprocess.check_output(['git','log','--format=%ae%n%ce'],cwd=ROOT,text=True).splitlines()
@@ -199,7 +204,7 @@ def check():
   if problems:
     print('\n'.join('BLOCK: '+p for p in problems))
     return 1
-  print(f'PASS: {len(pages)} HTML pages, 43 cases, valid local links and noreply-only Git history')
+  print(f'PASS: {len(pages)} HTML pages, 47 cases, valid local links and noreply-only Git history')
   return 0
 if __name__=='__main__':
   sys.exit(check())

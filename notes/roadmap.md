@@ -99,3 +99,7 @@ Multi-core and native Netmap experiments caused crashes, so I returned to routed
 [Zenarmor work and test ideas →](../docs/pages/zenarmor.html)   [The Netmap investigation →](../docs/pages/zenarmor-multicore.html)
 
 ---
+
+## Next checks for the messaging service and gateway
+
+I want to verify scheduled Restic backups, restore the expanded messaging stack in isolation, test real relay-only and mobile-call behavior and check recovery on more clients. For the new VPS tunnel, the physical WAN/LTE transition and complete clean-host cutover still need separate tests. I will not repeat disruptive Zenarmor stress tests until vendor engineering asks for more evidence.

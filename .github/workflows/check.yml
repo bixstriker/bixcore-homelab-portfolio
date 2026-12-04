@@ -21,7 +21,7 @@ jobs:
       - name: Require complete localization and identical published output
         run: |
           python3 tools/localize.py --require-complete --output "$RUNNER_TEMP/bixcore-release"
-          test "$(find "$RUNNER_TEMP/bixcore-release" -name '*.html' | wc -l)" -eq 117
+          test "$(find "$RUNNER_TEMP/bixcore-release" -name '*.html' | wc -l)" -eq 126
           test "$(cat "$RUNNER_TEMP/bixcore-release/CNAME")" = lab.bixcore.de
           diff -qr "$RUNNER_TEMP/bixcore-release" docs
       - name: Install browser test dependencies

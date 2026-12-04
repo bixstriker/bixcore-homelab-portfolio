@@ -1,8 +1,7 @@
 {
   "page": "pages/work-index.html",
-  "source_blob": "65d3fac294aaa453705abf160cea10c992424d26",
+  "source_blob": "ea78439c48e6865d614f6963289e68773292931f",
   "translations": {
-    "Explore my networking, Windows Server, certificate, Proxmox and troubleshooting projects in BiXCore.": "Мои проекты BiXCore: сети, Windows Server, сертификаты, Proxmox и диагностика.",
     "Projects and Technical Notes · BiXCore": "Проекты и технические заметки · BiXCore",
     "BiXCore Lab": "BiXCore Lab",
     "/ Work index": "/ Указатель проектов",
@@ -77,12 +76,20 @@
     "page explains the experience and training behind BiXCore.": "страница рассказывает об опыте и образовании, стоящих за BiXCore.",
     "Earlier work and technical notes": "Предыдущие работы и технические заметки",
     "I've kept detailed working notes while building BiXCore, including the first installations, the fixes that followed and configurations I've since replaced. These indexes help connect that history to the projects above.": "Во время создания BiXCore я вёл подробные рабочие заметки: первые установки, последующие исправления и уже заменённые конфигурации. Эти индексы связывают историю с проектами выше.",
-    "Network Infrastructure v3.37": "Network Infrastructure v3.37",
     "Network and service configuration, troubleshooting and operations.": "Конфигурация сети и сервисов, диагностика и эксплуатация.",
     "Windows Server Master v2.12": "Windows Server Master v2.12",
     "Directory services, certificates, Group Policy and endpoint management.": "Службы каталогов, сертификаты, групповые политики и управление устройствами.",
-    "Proxmox Master v1.15 index": "Указатель Proxmox Master v1.15",
-    "Updated 26 November 2026: 18 VMs, Proxmox 9.3.1, checked host and client paths, Taranac hotfixes and the open IPv6-only router test.": "Обновлено 26 ноября 2026: 18 VM, Proxmox 9.3.1, проверенные пути хоста и клиентов, hotfix Taranac и открытый тест маршрутизатора IPv6-only.",
-    "The public software-project overview, implementation status and lessons from CLI and configuration research.": "Публичный обзор программного проекта, состояние реализации и результаты исследований CLI и конфигураций."
+    "The public software-project overview, implementation status and lessons from CLI and configuration research.": "Публичный обзор программного проекта, состояние реализации и результаты исследований CLI и конфигураций.",
+    "Messaging, performance and infrastructure automation": "Мессенджер, производительность и автоматизация инфраструктуры",
+    "BiXssenger: private messaging": "BiXssenger: частный мессенджер",
+    "I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.": "Я развернул частный сервис Matrix, адаптировал Android-клиент и проверил QR-активацию, восстановление зашифрованной переписки, звонки, push-уведомления и целостность резервных копий.",
+    "10GbE performance and diagnostics": "Производительность 10GbE и диагностика",
+    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.": "В тестах маршрутизации без движка инспекции получено 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Я исследовал потери в очередях, RX Misses и пределы инспекции трафика.",
+    "Gateway automation and VPS recovery": "Автоматизация шлюза и восстановление VPS-связи",
+    "A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.": "Отдельный двухстековый туннель, автоматическое восстановление WireGuard после перезагрузки, версионные патчи и постоянные лимиты мощности CPU.",
+    "Explore my networking, identity, Proxmox, private messaging, performance and infrastructure projects in BiXCore.": "Проекты BiXCore по сетям, управлению идентификацией, Proxmox, частному мессенджеру, производительности и инфраструктуре.",
+    "Network Infrastructure v3.46": "Network Infrastructure v3.46",
+    "Proxmox Master v1.16 index": "Указатель Proxmox Master v1.16",
+    "Updated 4 December 2026: 18 VMs, Proxmox 9.3.1, current version register, VyOS and OpenWISP maintenance, and the open IPv6-only router test.": "Обновлено 4 декабря 2026 года: 18 VM, Proxmox 9.3.1, актуальный реестр версий, обслуживание VyOS и OpenWISP, незавершённый тест маршрутизатора в IPv6-only сети."
   }
 }

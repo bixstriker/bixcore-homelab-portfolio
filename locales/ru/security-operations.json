@@ -1,6 +1,6 @@
 {
   "page": "pages/security-operations.html",
-  "source_blob": "917d0bdc37595a2d267119ecff98d82001c7c983",
+  "source_blob": "ce79e7fd39d92a7e4e360ffabc9ae62afd1aafa9",
   "translations": {
     "Keeping OPNsense running: updates, custom hooks, firewall-state problems, monitoring and UPS troubleshooting.": "Эксплуатация OPNsense: обновления, собственные hooks, проблемы firewall states, мониторинг и диагностика ИБП.",
     "Keeping OPNsense Running · BiXCore": "Эксплуатация OPNsense · BiXCore",
@@ -53,6 +53,9 @@
     "What remains open": "Что остаётся открытым",
     "The startup cause of the invalid PF states is still unresolved. I also want more complete tests following WAN reconnects, prefix changes, UPS events and gateway restarts, with the resulting observations added to the working notes.": "Причина недопустимых PF states при запуске не установлена. Хочу также выполнить более полные тесты после переподключений WAN, смены префиксов, событий ИБП и перезапусков шлюза и дополнить рабочие заметки результатами.",
     "All troubleshooting cases →": "Все диагностические случаи →",
-    "Current test plans →": "Текущие планы испытаний →"
+    "Current test plans →": "Текущие планы испытаний →",
+    "December maintenance and the new VPS tunnel": "Декабрьское обслуживание и новый туннель VPS",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение настроек при загрузке и автоматическое восстановление отдельного туннеля WireGuard к VPS после перезагрузки. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит.",
+    "The recovery controller and upgrade checks →": "Контроллер восстановления и проверки обновления →"
   }
 }

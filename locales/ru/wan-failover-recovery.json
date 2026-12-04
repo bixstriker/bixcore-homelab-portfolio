@@ -1,6 +1,6 @@
 {
   "page": "pages/wan-failover-recovery.html",
-  "source_blob": "19907ee6dbf2813993b1805e4718ca25c518dbd4",
+  "source_blob": "01bd09bfdfe619ba9bb00ff8efde9904c1a183ef",
   "translations": {
     "My physical WAN failover tests, targeted PF cleanup, automatic VPN recovery and checked offline backups.": "Мои физические тесты WAN failover, адресная очистка PF, автоматическое восстановление VPN и проверенные офлайн-копии.",
     "Building and Testing My OPNsense WAN Failover and Recovery System · BiXCore": "Создание и испытание моей системы WAN failover и восстановления OPNsense · BiXCore",
@@ -36,6 +36,9 @@
     "The physical WAN transition, automatic Windscribe recovery in both directions and targeted boot-state cleanup were tested on the live gateway. I still need to recheck these mechanisms after future OPNsense upgrades and exercise the full image-restore procedure in isolation. I also do not treat a successful VPN reconnect as proof that every remote application remained uninterrupted.": "Физическое переключение WAN, автоматическое восстановление Windscribe в обе стороны и адресная очистка стартовых состояний проверены на рабочем шлюзе. Ещё нужно перепроверять эти механизмы после обновлений OPNsense и испытать полноценное восстановление образа в изоляции. Успешное переподключение VPN не доказывает, что каждое удалённое приложение работало без прерываний.",
     "Gateway operations →": "Эксплуатация шлюза →",
     "The startup-state investigation →": "Исследование стартовых состояний →",
-    "Hardware →": "Оборудование →"
+    "Hardware →": "Оборудование →",
+    "December maintenance and the new VPS tunnel": "Декабрьское обслуживание и новый туннель VPS",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение настроек при загрузке и автоматическое восстановление отдельного туннеля WireGuard к VPS после перезагрузки. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит.",
+    "The recovery controller and upgrade checks →": "Контроллер восстановления и проверки обновления →"
   }
 }

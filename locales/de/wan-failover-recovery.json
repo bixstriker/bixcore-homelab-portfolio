@@ -1,6 +1,6 @@
 {
   "page": "pages/wan-failover-recovery.html",
-  "source_blob": "19907ee6dbf2813993b1805e4718ca25c518dbd4",
+  "source_blob": "01bd09bfdfe619ba9bb00ff8efde9904c1a183ef",
   "translations": {
     "My physical WAN failover tests, targeted PF cleanup, automatic VPN recovery and checked offline backups.": "Meine physischen WAN-Failover-Tests, gezielte PF-Bereinigung, automatische VPN-Wiederherstellung und geprüfte Offline-Backups.",
     "Building and Testing My OPNsense WAN Failover and Recovery System · BiXCore": "Aufbau und Tests meines OPNsense-WAN-Failover- und Wiederherstellungssystems · BiXCore",
@@ -36,6 +36,9 @@
     "The physical WAN transition, automatic Windscribe recovery in both directions and targeted boot-state cleanup were tested on the live gateway. I still need to recheck these mechanisms after future OPNsense upgrades and exercise the full image-restore procedure in isolation. I also do not treat a successful VPN reconnect as proof that every remote application remained uninterrupted.": "Der physische WAN-Wechsel, die automatische Windscribe-Wiederherstellung in beide Richtungen und die gezielte Bereinigung der Start-States wurden am laufenden Gateway getestet. Nach künftigen OPNsense-Updates muss ich diese Mechanismen erneut prüfen und die vollständige Image-Wiederherstellung isoliert erproben. Auch eine erfolgreiche VPN-Neuverbindung beweist nicht, dass jede entfernte Anwendung unterbrechungsfrei weiterlief.",
     "Gateway operations →": "Gateway-Betrieb →",
     "The startup-state investigation →": "Untersuchung der Start-States →",
-    "Hardware →": "Hardware →"
+    "Hardware →": "Hardware →",
+    "December maintenance and the new VPS tunnel": "Dezember-Wartung und der neue VPS-Tunnel",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Das physische Gateway läuft jetzt mit OPNsense 26.7.10p2. Ich habe lokale Patches, den Erhalt der Einstellungen beim Start und die automatische Wiederherstellung des separaten WireGuard-Tunnels zum VPS nach einem Neustart geprüft. Das ist von den physischen WAN-Ausfalltests im November zu unterscheiden; der physische Wechsel des neuen Tunnels steht noch aus.",
+    "The recovery controller and upgrade checks →": "Wiederherstellungscontroller und Update-Prüfungen →"
   }
 }

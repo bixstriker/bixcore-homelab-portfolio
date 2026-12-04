@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="A tested WireGuard recovery controller, version-aware OPNsense maintenance and persistent CPU power limits on my home gateway.">
+  <title>Automating gateway recovery and VPS connectivity · BiXCore</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://lab.bixcore.de/pages/gateway-automation.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BiXCore">
+  <meta property="og:title" content="Automating gateway recovery and VPS connectivity · BiXCore">
+  <meta property="og:description" content="A tested WireGuard recovery controller, version-aware OPNsense maintenance and persistent CPU power limits on my home gateway.">
+  <meta property="og:url" content="https://lab.bixcore.de/pages/gateway-automation.html">
+  <meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/gateway-automation.html">
+<link rel="alternate" hreflang="en" href="https://lab.bixcore.de/pages/gateway-automation.html">
+<link rel="alternate" hreflang="ru" href="https://lab.bixcore.de/ru/pages/gateway-automation.html">
+<link rel="alternate" hreflang="x-default" href="https://lab.bixcore.de/pages/gateway-automation.html">
+<script src="/language.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="BiXCore Lab, home"><span class="brand-mark">BiX</span><span>BiXCore <span class="brand-sub">ENGINEERING LAB</span></span></a>
+    <nav class="top-nav" aria-label="Main navigation"><a href="/pages/work-index.html">Projects</a><a href="/pages/notes.html">Troubleshooting</a><a href="/pages/hardware.html">Hardware</a><a href="/pages/roadmap.html">Plans</a><a href="/pages/about.html">About me</a><a href="https://github.com/bixstriker/bixcore-homelab-portfolio" class="nav-cta" rel="noopener noreferrer">GitHub ↗</a></nav><nav class="language-switch" aria-label="Language selection"><a href="/de/pages/gateway-automation.html" hreflang="de" lang="de">Deutsch</a><a href="/pages/gateway-automation.html" hreflang="en" lang="en" aria-current="page">English</a><a href="/ru/pages/gateway-automation.html" hreflang="ru" lang="ru">Русский</a></nav>
+  </div></header><main id="main" class="wrap subpage">
+<p class="breadcrumb"><a href="/">Home</a> / <a href="/pages/work-index.html">Projects</a></p>
+<p class="kicker">OPNSENSE / WIREGUARD / RECOVERY</p><h1>Automating gateway recovery and VPS connectivity</h1><p class="lede">I want my home gateway to recover from a restart or software update without having to reconstruct every local change by hand. The new VPS connection gave me a concrete reason to improve that process.</p>
+<div class="article">
+<section id="tunnel"><h2>A tunnel that stayed on the backup uplink</h2>
+<p>The separate dual-stack WireGuard tunnel connects the VPS to monitoring and backup services at home. During gateway startup it could establish its transport over LTE before the primary IPv6 route was ready. After the routing table returned to the primary WAN, the tunnel retained the previous local source address and continued using the backup path.</p>
+<p>Removing the specific PF state did not clear the retained WireGuard source context. Restarting only the affected WireGuard instance restored the intended path. I used that observed recovery mechanism rather than restarting unrelated VPN services or clearing the firewall state table.</p></section>
+<section id="controller"><h2>From observation to automatic recovery</h2>
+<p>I wrote a controller that compares the expected active WAN with the actual tunnel path. It runs separately through the gateway scheduler, waits for startup and route stability, detects a persistent mismatch and limits restart attempts. I first tested detection in dry-run mode, then enabled the live recovery action after unit tests.</p>
+<p>WireGuard Failover v2.0 recovered the tunnel during a live test on 4 December 2026. A subsequent real gateway reboot preserved the controller state and history; the automatic restart was followed by successful recovery in 7 seconds, with IPv4 and IPv6 checks showing zero packet loss. This verifies the observed startup/failback scenario. A separate physical primary-WAN-to-LTE-and-back test for this new tunnel remains open.</p></section>
+<section id="maintenance"><h2>Keeping local changes through an upgrade</h2>
+<p>After upgrading the physical gateway to OPNsense 26.7.10p2, I adapted two local PHP changes to the new upstream originals: the captive-portal IPv6 router-advertisement option and FreeRADIUS API error handling. I preserved upstream fixes, checked syntax and generated configuration, and verified EAP-TLS and RadSec login. The version-aware patch mechanism rejects unknown versions or checksums rather than overwriting unfamiliar files.</p>
+<p>I also checked the Intel N305 power limits after reboot. A hardware-specific startup helper restores PL1 to 20 W while keeping PL2 at 35 W; both register readings agreed. This establishes persistence on this hardware, not a universal tuning recipe for other systems.</p></section>
+<section id="recovery"><h2>Making recovery auditable</h2>
+<p>The updated custom recovery archive and separate change packages were copied to the NAS and checked by hash. After the control reboots, 45 of 45 selected original files matched their expected recovery reference; new helpers and updated hooks were checked separately. I also checked service and gateway state, SQLite integrity and the authentication path.</p>
+<p>The custom archive is not a full disk image, and its integrity check does not prove a complete disaster recovery. The previous Clonezilla image is retained. The early startup patch hook was exercised on actual boots; the future upgrade hook has not yet been exercised by another upgrade. I keep those limits explicit alongside the successful tests.</p></section>
+<p><a href="/pages/wan-failover-recovery.html">Earlier physical WAN recovery tests →</a> · <a href="/pages/bixssenger.html">BiXssenger service →</a></p>
+</div><hr class="rule"><p><a class="button secondary" href="/pages/work-index.html">← All projects</a></p></main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Personal network &amp; security lab</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

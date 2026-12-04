@@ -69,3 +69,9 @@ The startup cause of the invalid PF states is still unresolved. I will keep chec
 [All troubleshooting cases →](../docs/pages/notes.html)   [Current test plans →](../docs/pages/roadmap.html)
 
 ---
+
+## December maintenance and the new VPS tunnel
+
+The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.
+
+[Related article](../docs/pages/gateway-automation.html)

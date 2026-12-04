@@ -281,7 +281,7 @@ def main():
         print(f'{lang}: {len(available[lang])}/{total} complete pages')
     complete=all(len(available[l])==total for l in LANGS)
     if (args.require_complete or (args.output and not args.preview)) and not complete:
-        raise ValueError('Release blocked: all 39 pages must exist in both translations')
+        raise ValueError('Release blocked: all canonical pages must exist in both translations')
     rendered={}
     for lang in LANGS:
         for page in sorted(available[lang]):

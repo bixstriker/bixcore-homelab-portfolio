@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="Gemessene Routing-, Inspektions- und Direktverbindungsleistung am Intel-N305-Gateway, mit Analyse von RSS, NetISR und Flow Control.">
+  <title>10GbE-Routing und systematische Leistungsanalyse · BiXCore</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://lab.bixcore.de/de/pages/network-performance.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BiXCore">
+  <meta property="og:title" content="10GbE-Routing und systematische Leistungsanalyse · BiXCore">
+  <meta property="og:description" content="Gemessene Routing-, Inspektions- und Direktverbindungsleistung am Intel-N305-Gateway, mit Analyse von RSS, NetISR und Flow Control.">
+  <meta property="og:url" content="https://lab.bixcore.de/de/pages/network-performance.html">
+  <meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/network-performance.html">
+<link rel="alternate" hreflang="en" href="https://lab.bixcore.de/pages/network-performance.html">
+<link rel="alternate" hreflang="ru" href="https://lab.bixcore.de/ru/pages/network-performance.html">
+<link rel="alternate" hreflang="x-default" href="https://lab.bixcore.de/pages/network-performance.html">
+<script src="/language.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/de/" aria-label="BiXCore Lab, Startseite"><span class="brand-mark">BiX</span><span>BiXCore <span class="brand-sub">TECHNIKLABOR</span></span></a>
+    <nav class="top-nav" aria-label="Hauptnavigation"><a href="/de/pages/work-index.html">Projekte</a><a href="/de/pages/notes.html">Fehleranalyse</a><a href="/de/pages/hardware.html">Hardware</a><a href="/de/pages/roadmap.html">Ausblick</a><a href="/de/pages/about.html">Über mich</a><a href="https://github.com/bixstriker/bixcore-homelab-portfolio" class="nav-cta" rel="noopener noreferrer">GitHub ↗</a></nav><nav class="language-switch" aria-label="Sprachauswahl"><a href="/de/pages/network-performance.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/pages/network-performance.html" hreflang="en" lang="en">English</a><a href="/ru/pages/network-performance.html" hreflang="ru" lang="ru">Русский</a></nav>
+  </div></header><main id="main" class="wrap subpage">
+<p class="breadcrumb"><a href="/de/">Startseite</a> / <a href="/de/pages/work-index.html">Projekte</a></p>
+<p class="kicker">10GbE / TCP / NETZWERKDIAGNOSE</p><h1>10GbE-Routing und systematische Leistungsanalyse</h1><p class="lede">Ich wollte herausfinden, wo die tatsächlichen Grenzen meines 10GbE-Netzes liegen. Statt von der ausgehandelten Linkrate auf den Durchsatz zu schließen, habe ich Routing, Verkehrsinspektion und direkte Client-Verbindungen getrennt untersucht.</p>
+<div class="article">
+<section id="routing"><h2>Routing als Vergleichsbasis ohne Inspektions-Engine</h2>
+<p>Am 2. Dezember 2026 habe ich den TCP-Durchsatz in einer Richtung durch OPNsense bei gestoppter Zenarmor-Inspektions-Engine gemessen. Mit 8 parallelen Datenströmen über 90 Sekunden erreichte der Empfänger 9,34 Gbit/s unter IPv4 und 9,25 Gbit/s unter IPv6. Das sind Messwerte dieser Konfiguration, keine Garantie für VPN-, IPS- oder Inspektionsdurchsatz.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Datentabelle 1"><table><thead><tr><th scope="col">Testprofil</th><th scope="col">Gemessener Durchsatz</th><th scope="col">Bedingungen</th></tr></thead><tbody><tr><td>Routing ohne Inspektions-Engine</td><td>IPv4: 9,34 Gbit/s; IPv6: 9,25 Gbit/s</td><td>Eine Richtung, 8 Datenströme, 90 Sekunden</td></tr><tr><td>Normale Inspektion, IPv4</td><td>1,5 + 1,5 Gbit/s</td><td>5 Minuten, abgeschlossen</td></tr><tr><td>Normale Inspektion, IPv6</td><td>1,2 + 1,2 Gbit/s</td><td>10 Minuten, abgeschlossen</td></tr><tr><td>Direktverbindung, IPv6</td><td>9,07 + 8,64 = 17,71 Gbit/s</td><td>Vollduplex; ohne Gateway</td></tr></tbody></table></div></section>
+<section id="inspection"><h2>Was sich bei aktiver Inspektion ändert</h2>
+<p>Im normalen Single-Core-Modus mit Emulated Netmap habe ich einen 5-minütigen IPv4-Test mit 1,5 Gbit/s je Richtung und einen 10-minütigen IPv6-Test mit 1,2 Gbit/s je Richtung abgeschlossen. In Summe waren das 3 beziehungsweise 2,4 Gbit/s. Es handelt sich um zeitlich begrenzte Vollduplex-Tests, nicht um Durchsatzwerte in einer Richtung.</p>
+<p>Bei einem Zielwert von 1,8 Gbit/s je IPv6-Richtung traten zwei 21 Sekunden lange Stillstände des Workers auf. Ich sicherte Protokolle und einen Core-Dump und übergab die Befunde dem Herstellersupport. Dieser bestätigte die ungewöhnliche Beendigung des Workers und leitete den Fall an die Entwicklung weiter. CPU-Auslastung und Speicherdruck sind mögliche Einflussfaktoren, keine nachgewiesene Ursache. Weitere störende Lasttests habe ich eingestellt.</p></section>
+<section id="diagnosis"><h2>Den Paketverlusten auf den Grund gehen</h2>
+<p>Ich habe NetISR-Warteschlangenverluste, Empfangsfehler am Netzwerkadapter, Pause-Frames, die Auslastung einzelner CPU-Kerne und den Zustand des Workers verglichen, statt sämtliche Parameter gleichzeitig zu verändern. Die Warteschlangenlimits für IPv4 und IPv6 habe ich auf 4096 erhöht. Bei einem separaten Test mit 1 Gbit/s je Richtung zählte der Gateway-Uplink in zwei Läufen jeweils 511 zusätzliche Receive Misses.</p>
+<p>Die gezielte Aktivierung von IEEE 802.3x Flow Control auf der Verbindung zwischen Gateway und Switch führte bei Wiederholungen über 300 und 900 Sekunden zu keinen neuen Receive Misses oder Warteschlangenverlusten; der Worker wurde nicht neu gestartet. Pause-Frames habe ich nicht im gesamten Netz aktiviert. Der Befund stützt die Änderung an dieser Verbindung für die geprüfte Last, erklärt jedoch nicht die Stillstände des Inspektions-Workers.</p></section>
+<section id="direct-link"><h2>Eine Direktverbindung zeigt ein anderes Bild</h2>
+<p>Um die Grenzen der Endgeräte vom Verhalten des Gateways zu trennen, habe ich zwei Windows-Rechner direkt verbunden. Mit jeweils 4 RSS-Warteschlangen und MTU 1500 erreichte der IPv6-Vollduplex-Test 9,07 und 8,64 Gbit/s, zusammen 17,71 Gbit/s. Das ist eine separate Messung der Direktverbindung, kein über OPNsense gerouteter Verkehr.</p>
+<p>Jumbo-Frames mit MTU 9000 bestanden die Paketgrößenprüfung, verringerten in diesen Läufen jedoch den TCP-Gesamtdurchsatz. Deshalb bin ich zu MTU 1500 zurückgekehrt. Auch beim Kopieren von Dateien zeigte sich eine Asymmetrie. Speicher, Caching, Client-Treiber und SMB-Verhalten müssen noch getrennt untersucht werden, bevor ich sie einer einzelnen Komponente zuschreiben kann.</p></section>
+<section id="limits"><h2>Was ich daraus ableiten kann</h2>
+<p>Das Gateway erreicht im gemessenen unidirektionalen Profil ohne Inspektions-Engine nahezu die 10GbE-Linkrate. Bei aktiver Inspektion gelten andere Leistungs- und Stabilitätsgrenzen; der Vergleich zwischen Multi-Core und Single-Core ist weiterhin offen. Ich dokumentiere die Messwerte mit Datum und ursprünglichen Testbedingungen, statt aus einem kurzen Benchmark eine Dienstgarantie abzuleiten.</p></section>
+<p><a href="/de/pages/zenarmor-multicore.html">Frühere Netmap-Untersuchung →</a> · <a href="/de/pages/gateway-automation.html">Gateway-Wartung und Wiederherstellung →</a></p>
+</div><hr class="rule"><p><a class="button secondary" href="/de/pages/work-index.html">← Alle Projekte</a></p></main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Privates Netzwerk- und IT-Sicherheitslabor</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

@@ -1,9 +1,11 @@
-# Proxmox Master v1.15: Project Index
+# Proxmox Master v1.16: Project Index
 
-These are the 43 chapters and four appendices from my current Proxmox working notes, including earlier setup work, the storage migration and newer firewall experiments.
+These are the 44 chapters and four appendices from my current Proxmox working notes, including earlier setup work, the storage migration and newer firewall experiments.
 
 Updated 26 November 2026: the 18-VM lab now runs Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.
 
+
+The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
 
 | Section | Work | Status | Read more |
 | --- | --- | --- | --- |
@@ -50,6 +52,7 @@ Updated 26 November 2026: the 18-VM lab now runs Proxmox VE 9.3.1 on Debian 13.8
 | 41 | 17 November Taranac and virtual OPNsense updates | Taranac 1.3.5 and OPNsense 26.7.9_3 version checkpoint | [Firewall lab](../docs/pages/proxmox-firewall-lab.html) |
 | 42 | 22 November host maintenance and VM checks | Debian 13.8, Proxmox 9.2.32, OpenFW 4.5.1 version confirmed and selected client checks | [Host and storage](../docs/pages/proxmox-host-storage.html) |
 | 43 | 26 November Proxmox 9.3.1, KDE, MikroTik, IPFire and Taranac fixes | Host reboot, RDP and VA-API tested; Taranac hotfix images checked; full AAA regression open | [Firewall lab](../docs/pages/proxmox-firewall-lab.html) |
+| 44 | 4 December: VM versions, VyOS and OpenWISP maintenance | Selected runtime checks; full client tests open | [Related project](../docs/pages/virtual-firewall-platforms.html) |
 | A | Read-only diagnostics for host, router and gateway | Methods retained | [Firewall test methods](../docs/pages/lab-operational-method.html) |
 | B | Network and VM configuration examples | Private source; sanitized design | [Proxmox host and storage](../docs/pages/proxmox-host-storage.html) |
 | C | Windows-to-Proxmox one-time reboot automation | Observed method | [Proxmox host and storage](../docs/pages/proxmox-host-storage.html) |

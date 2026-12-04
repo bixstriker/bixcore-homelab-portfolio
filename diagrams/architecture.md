@@ -22,6 +22,10 @@ flowchart TD
     LabWAN --> Hypervisor[Firewall VMs in Proxmox]
     Hypervisor --> LabClients[Windows and Linux test clients]
     Remote[Remote client] -->|WireGuard| FW
+    VPS[Private messaging VPS] <-->|Separate dual-stack WireGuard| FW
+    NAS -->|Encrypted backup and monitoring via tunnel| VPS
 ```
 
 The LTE backup is selective: Core and IoT can use the backup IPv4 path, while Guest and the IPv6-only lab are not given unrestricted LTE access. RadSec secures transport for the two UniFi APs and the tested Omada switch; it does not replace end-device EAP-TLS. The virtual firewall lab has its own upstream and client bridges. Some negative-path access tests are still open.
+
+The messaging VPS runs independently of the home NAS for chat delivery. Its separate management tunnel is used for monitoring and encrypted backup transfer. See the [messaging architecture](messaging-architecture.md) and [gateway recovery project](../projects/gateway-automation.md).

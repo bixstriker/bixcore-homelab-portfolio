@@ -19,7 +19,7 @@ Each firewall VM has a dedicated test upstream and its own virtual client networ
 | **IPFire** | Configured RED/GREEN interfaces, fixed an initial WAN bridge mistake and checked DHCP, the web interface and a selected RDP forward. | More policy, VPN and recovery tests. |
 | **NethSecurity 8.8.1** | Configured an isolated virtual LAN, DHCP, internet/NAT, management and two RDP forwards to Windows/Linux clients. | Policies, authentication and recovery. |
 | **FreeSense 1.1.12** | Installed on ZFS, recovered from an installation-media mountroot panic, configured Kea DHCP and verified internet plus two RDP forwards. | IPv6 and management hardening. |
-| **OpenFW UTM Community 4.5.1** (original tests: 4.2.1) | Configured RED/GREEN networks and DHCP, opened the WebGUI and confirmed an RDP connection through an inbound forwarding rule. | SSH acceptance, tighter management settings and policy/recovery tests. |
+| **OpenFW UTM Community 4.6.0** (original tests: 4.2.1) | Configured RED/GREEN networks and DHCP, opened the WebGUI and confirmed an RDP connection through an inbound forwarding rule. | SSH acceptance, tighter management settings and policy/recovery tests. |
 | **DD-WRT r66445 (x86-64)** | Tested WAN/LAN, DHCP, NAT, RDP, recovered a UEFI kernel panic, repaired the persistent boot template and validated two reboots. | ACPI shutdown and firmware-update persistence. |
 | **OPNsense Community 26.7 (lab VM)** | Deployed a separate virtual OPNsense and verified internet/NAT and two client RDP forwards. | IPv6, rules and isolation. |
 
@@ -66,3 +66,13 @@ I'd like to try licensed versions of Palo Alto VM-Series, Juniper vSRX, Check Po
 [Complete list of planned tests →](../docs/pages/roadmap.html)   [How I test the platforms →](../docs/pages/lab-operational-method.html)   [The IPFire bridge mistake →](../docs/pages/notes.html#ipfire)
 
 ---
+
+## The 4 December 2026 maintenance checkpoint
+
+The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
+
+For VyOS I restored system DNS, verified the signed image, retained the earlier 2026.03 image and checked SSH, DNS, interface and routing state after reboot. The client DHCP, DNS, internet and RDP tests remain open after this upgrade.
+
+For OpenWISP I upgraded the container runtime to Docker Engine 29.10.1 and Compose 5.8.1, resolving conflicting distribution packages. The existing volumes were retained after saving configuration and a database dump. All 13 containers ran after the update; the dashboard returned HTTP 200 after redirect. Certificate trust, a new authenticated login and full management/API/RADIUS/VPN tests were not revalidated.
+
+[Related article](../docs/pages/virtual-firewall-platforms.html)

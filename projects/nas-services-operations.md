@@ -71,3 +71,9 @@ The services have been brought back after maintenance, but I still want to resto
 [The disappearing IPv6 address →](../docs/pages/notes.html#nas-ula)   [The Docker gateway issue →](../docs/pages/notes.html#docker-route)
 
 ---
+
+## A new backup client: the VPS
+
+The NAS now also pulls encrypted Restic archives from the private messaging VPS through a dedicated WireGuard tunnel. An earlier isolated restore and an integrity check of the expanded archive passed. The first scheduled archive with the current Android release and a full isolated start of the expanded stack remain open.
+
+[Related article](../docs/pages/bixssenger.html)

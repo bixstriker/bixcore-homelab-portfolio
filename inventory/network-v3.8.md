@@ -1,8 +1,10 @@
-# Network Master v3.37: Project Index
+# Network Master v3.46: Project Index
 
 I keep detailed working notes for the network. This index links each section to the corresponding project write-up, from gateway configuration and DNS to switching, monitoring and the IPv6 problems I have worked through.
 
 The 27 November revision adds switch-event notifications, IoT discovery across VLANs, the Ethernet LTE backup connection, physical WAN failover and failback with automatic VPN recovery, and a tested workaround for invalid PF states after boot. The Zenarmor tests include both a successful two-domain TLS pilot and failed multi-core/Netmap experiments. Older entries remain dated evidence rather than the current configuration.
+
+The 4 December 2026 revision adds the 10GbE performance investigation, the separate VPS tunnel and tested gateway recovery after the upgrade to OPNsense 26.7.10p2. Earlier entries remain dated evidence.
 
 | Section | Work | Status | Read more |
 | --- | --- | --- | --- |
@@ -63,6 +65,15 @@ The 27 November revision adds switch-event notifications, IoT discovery across V
 | AF | Physical failover/failback, custom backup and disk image; boot-state mitigation | Both WAN transitions and reboot cleanup tested; actual image restore open | [WAN recovery and backup](../docs/pages/wan-failover-recovery.html) |
 | AG | Persistent access to Ethernet LTE modem in passthrough | HTTPS and SSH checked after modem reboot and renumbering | [LTE management](../docs/pages/wan-failover-recovery.html) |
 | AH | Zenarmor multi-core crashes and narrow TLS inspection | Fallback and selected HTTPS tests; root cause and comparative benchmark unresolved | [Zenarmor pilot](../docs/pages/zenarmor.html) |
+| AI | 10GbE adapters and initial routing tests | Initial tests and rollback | [Related project](../docs/pages/network-performance.html) |
+| AJ | CPU power limits and controlled tests | Runtime measurements; cause of stalls open | [Related project](../docs/pages/network-performance.html) |
+| AK | RSS and NetISR comparisons | Selected TCP tests; worker stalls observed | [Related project](../docs/pages/network-performance.html) |
+| AL | Inspection and bypass experiments | Stability problem remains open | [Related project](../docs/pages/network-performance.html) |
+| AM | Receive misses and selective Flow Control | Repeat workload passed without new misses | [Related project](../docs/pages/network-performance.html) |
+| AN | Routing baseline, duplex inspection and direct-link tests | Measured throughput; inspection stalls reported | [Related project](../docs/pages/network-performance.html) |
+| AO | Separate dual-stack VPS tunnel | Live checks passed; physical failover open | [Related project](../docs/pages/gateway-automation.html) |
+| AP | Persistent CPU power-limit helper | Reboot persistence verified later in AQ | [Related project](../docs/pages/gateway-automation.html) |
+| AQ | OPNsense update, version-aware patches and WireGuard recovery | Control reboot and recovery verified; full restore open | [Related project](../docs/pages/gateway-automation.html) |
 
 ### How to use this index
 

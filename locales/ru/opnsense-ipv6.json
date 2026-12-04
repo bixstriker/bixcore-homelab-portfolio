@@ -1,6 +1,6 @@
 {
   "page": "pages/opnsense-ipv6.html",
-  "source_blob": "114fd6413aa758d89b23337985c167dab3a32663",
+  "source_blob": "3f7a9127c419a70dca174d628a6264bdbc0c575f",
   "translations": {
     "What I built and tested on OPNsense: network separation, WireGuard, IPv6 translation and traffic inspection.": "Что я построил и испытал на OPNsense: разделение сети, WireGuard, трансляция IPv6 и инспекция трафика.",
     "OPNsense, WireGuard and IPv6 · BiXCore": "OPNsense, WireGuard и IPv6 · BiXCore",
@@ -53,6 +53,9 @@
     "physical WAN failover and automatic VPN recovery": "физический WAN failover и автоматическое восстановление VPN",
     "Read the troubleshooting notes →": "Заметки по диагностике →",
     "Updates and gateway operations →": "Обновления и эксплуатация шлюза →",
-    "DNS and guest services →": "DNS и гостевые сервисы →"
+    "DNS and guest services →": "DNS и гостевые сервисы →",
+    "December maintenance and the new VPS tunnel": "Декабрьское обслуживание и новый туннель VPS",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение настроек при загрузке и автоматическое восстановление отдельного туннеля WireGuard к VPS после перезагрузки. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит.",
+    "The recovery controller and upgrade checks →": "Контроллер восстановления и проверки обновления →"
   }
 }

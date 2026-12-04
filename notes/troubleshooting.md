@@ -4,6 +4,18 @@ Quite a few parts of BiXCore took more than one attempt. Some failures were caus
 
 ## OPNsense, WAN and IPv6
 
+### WireGuard stayed on LTE after startup
+
+The new VPS tunnel retained its LTE source address after the primary IPv6 route returned. Removing the specific PF state was not enough; restarting the affected tunnel restored the path. I tested a dedicated recovery controller through a real reboot. The separate physical WAN-switch test remains open.
+
+[Related project](../docs/pages/gateway-automation.html)
+
+### Receive misses under duplex load
+
+I separated software queue drops from hardware receive misses and enabled Flow Control only on the gateway uplink. Repeat tests showed no new misses or queue drops; this did not fix the separate Zenarmor worker-stall problem.
+
+[Related project](../docs/pages/network-performance.html)
+
 ### Automating cleanup of invalid PF states after boot
 
 My earlier manual PF cleanup stopped the warnings but did not prevent the problem from returning. On 26 November I found the same invalid gateway states after reboot, even though the active rules and the local broadcast rule were correct.
@@ -24,7 +36,7 @@ A direct DNS test against Unbound, including a query and TLS connection using th
 
 I tried native and emulated Netmap with several worker configurations to compare inspection performance. Instead, I recorded seven crash dumps and two further failures without a new dump. The repeated FreeBSD mbuf/iflib stack and Netmap messages were evidence of a stability problem, not proof of which component was responsible.
 
-I returned to routed Emulated Netmap without multi-core. The gateway resumed service, but a full stress test and a reliable performance comparison are still outstanding.
+I returned to routed Emulated Netmap without multi-core. The gateway resumed service. December tests measured routing and normal single-core inspection; the multi-core comparison and the cause of the worker stalls remain unresolved.
 
 [The stability investigation →](../docs/pages/zenarmor-multicore.html)
 
@@ -281,6 +293,18 @@ Another configuration change accidentally bound the service to addresses not pre
 [Monitoring and power →](../docs/pages/security-operations.html)
 
 ## Proxmox and virtual firewalls
+
+### VyOS image download failed because DNS was missing
+
+The VM had a route and working external IP connectivity, but no configured resolver. I corrected the persistent system name-server setting and installed the signed 2026.11 image while retaining 2026.03 for rollback. DNS and SSH worked after reboot; client forwarding tests were not repeated.
+
+[Related project](../docs/pages/virtual-firewall-platforms.html)
+
+### OpenWISP update required a newer container runtime
+
+The new Compose configuration required features missing from the installed runtime. I preserved the environment and a database dump, resolved package conflicts during the Docker upgrade and updated OpenWISP to 26.09.5 while keeping existing volumes. All 13 containers ran afterward; dashboard reachability was checked, not the full device-management workflow.
+
+[Related project](../docs/pages/virtual-firewall-platforms.html)
 
 ### PacketFence registered a guest, but IPSet still failed
 

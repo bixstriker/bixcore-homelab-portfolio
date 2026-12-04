@@ -45,3 +45,9 @@ The LTE passthrough address changes, so relying on that address for administrati
 The physical WAN transition, automatic Windscribe recovery in both directions and targeted boot-state cleanup were tested on the live gateway. I still need to recheck these mechanisms after future OPNsense upgrades and exercise the full image-restore procedure in isolation. I also do not treat a successful VPN reconnect as proof that every remote application remained uninterrupted.
 
 [Gateway operations →](../docs/pages/security-operations.html) · [The startup-state investigation →](../docs/pages/notes.html#pf-bootzero) · [Hardware →](../docs/pages/hardware.html)
+
+## December maintenance and the new VPS tunnel
+
+The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.
+
+[Related article](../docs/pages/gateway-automation.html)

@@ -1,6 +1,6 @@
 {
   "page": "pages/security-operations.html",
-  "source_blob": "917d0bdc37595a2d267119ecff98d82001c7c983",
+  "source_blob": "ce79e7fd39d92a7e4e360ffabc9ae62afd1aafa9",
   "translations": {
     "Keeping OPNsense running: updates, custom hooks, firewall-state problems, monitoring and UPS troubleshooting.": "OPNsense im Betrieb halten: Updates, eigene Hooks, Firewall-State-Probleme, Monitoring und USV-Fehleranalyse.",
     "Keeping OPNsense Running · BiXCore": "OPNsense im Betrieb halten · BiXCore",
@@ -53,6 +53,9 @@
     "What remains open": "Was offen bleibt",
     "The startup cause of the invalid PF states is still unresolved. I also want more complete tests following WAN reconnects, prefix changes, UPS events and gateway restarts, with the resulting observations added to the working notes.": "Die Startursache der ungültigen PF-States ist weiterhin ungeklärt. Ich möchte außerdem vollständigere Tests nach WAN-Neuverbindungen, Präfixwechseln, USV-Ereignissen und Gateway-Neustarts durchführen und die Beobachtungen in den Arbeitsnotizen ergänzen.",
     "All troubleshooting cases →": "Alle Fehlerfälle →",
-    "Current test plans →": "Aktuelle Testvorhaben →"
+    "Current test plans →": "Aktuelle Testvorhaben →",
+    "December maintenance and the new VPS tunnel": "Dezember-Wartung und der neue VPS-Tunnel",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Das physische Gateway läuft jetzt mit OPNsense 26.7.10p2. Ich habe lokale Patches, den Erhalt der Einstellungen beim Start und die automatische Wiederherstellung des separaten WireGuard-Tunnels zum VPS nach einem Neustart geprüft. Das ist von den physischen WAN-Ausfalltests im November zu unterscheiden; der physische Wechsel des neuen Tunnels steht noch aus.",
+    "The recovery controller and upgrade checks →": "Wiederherstellungscontroller und Update-Prüfungen →"
   }
 }

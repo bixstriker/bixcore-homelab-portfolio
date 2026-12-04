@@ -29,7 +29,9 @@
 <div class="article">
 <section id="network-incidents">
 <h2>OPNsense, WAN and IPv6</h2>
-<div class="two-col">
+<div class="two-col"><article class="mini-card" id="gateway-wg-failback"><h3>WireGuard stayed on LTE after startup</h3><p>The new VPS tunnel retained its LTE source address after the primary IPv6 route returned. Removing the specific PF state was not enough; restarting the affected tunnel restored the path. I tested a dedicated recovery controller through a real reboot. The separate physical WAN-switch test remains open.</p><p><a href="gateway-automation.html">Related project →</a></p></article>
+<article class="mini-card" id="gateway-rx-misses"><h3>Receive misses under duplex load</h3><p>I separated software queue drops from hardware receive misses and enabled Flow Control only on the gateway uplink. Repeat tests showed no new misses or queue drops; this did not fix the separate Zenarmor worker-stall problem.</p><p><a href="network-performance.html">Related project →</a></p></article>
+
 <article class="mini-card" id="pf-bootzero"><h3>Automating cleanup of invalid PF states after boot</h3><p>My earlier manual PF cleanup stopped the warnings but did not prevent the problem from returning. On 26 November I found the same invalid gateway states after reboot, even though the active rules and the local broadcast rule were correct.</p><p>I extended my periodic check to verify the working gateway and recheck each matching state before removal. A second real reboot reproduced the warnings, then the check removed all 25 invalid states automatically. This mitigates the startup race without flushing unrelated states; it does not fix the upstream cause.</p><p><a href="wan-failover-recovery.html">The physical reboot and recovery tests →</a></p></article>
 
 <article class="mini-card" id="zenarmor-dns-enrichment"><h3>Why my TLS inspection kept being bypassed</h3><p>The browser sometimes presented the public certificate despite a site-specific inspection rule. With the exclusion for flows without DNS enrichment enabled, the chosen HTTPS connections bypassed inspection. Turning that option off restored the local issuer and TLS-Inspected status.</p><p>A direct DNS test against Unbound, including a query and TLS connection using the same source address, did not fix the bypass. The missing enrichment remains unexplained; the result does not establish that AdGuard Home caused it.</p><p><a href="zenarmor.html">The TLS pilot →</a></p></article>
@@ -128,7 +130,9 @@
 </div></section>
 <section id="virtualization-incidents">
 <h2>Proxmox and virtual firewalls</h2>
-<div class="two-col">
+<div class="two-col"><article class="mini-card" id="vyos-dns-upgrade"><h3>VyOS image download failed because DNS was missing</h3><p>The VM had a route and working external IP connectivity, but no configured resolver. I corrected the persistent system name-server setting and installed the signed 2026.11 image while retaining 2026.03 for rollback. DNS and SSH worked after reboot; client forwarding tests were not repeated.</p><p><a href="virtual-firewall-platforms.html">Related project →</a></p></article>
+<article class="mini-card" id="openwisp-compose-upgrade"><h3>OpenWISP update required a newer container runtime</h3><p>The new Compose configuration required features missing from the installed runtime. I preserved the environment and a database dump, resolved package conflicts during the Docker upgrade and updated OpenWISP to 26.09.5 while keeping existing volumes. All 13 containers ran afterward; dashboard reachability was checked, not the full device-management workflow.</p><p><a href="virtual-firewall-platforms.html">Related project →</a></p></article>
+
 <article class="mini-card" id="packetfence-ipset"><h3>PacketFence registered the guest, but IPSet failed</h3>
 <p>Windows completed captive-portal registration, yet outside HTTPS remained blocked. The PacketFence rule generator supplied an IP-and-MAC pair to an IP-only set, which caused the IPSet restore step to fail.</p>
 <p>After tracing the mismatch with Codex, I applied a small local fix and tested guest access without adding a bypass rule. The patch still needs to be checked after any future upgrade.</p><p><a href="packetfence-nac.html">The PacketFence investigation →</a></p></article>

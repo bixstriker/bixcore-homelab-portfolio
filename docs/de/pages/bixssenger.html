@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="Wie ich einen privaten Matrix-Dienst aufgebaut, den Android-Client angepasst und Updates, verschlüsselte Wiederherstellung, Anrufe und Monitoring getestet habe.">
+  <title>BiXssenger: Mein privater Nachrichtendienst · BiXCore</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://lab.bixcore.de/de/pages/bixssenger.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BiXCore">
+  <meta property="og:title" content="BiXssenger: Mein privater Nachrichtendienst · BiXCore">
+  <meta property="og:description" content="Wie ich einen privaten Matrix-Dienst aufgebaut, den Android-Client angepasst und Updates, verschlüsselte Wiederherstellung, Anrufe und Monitoring getestet habe.">
+  <meta property="og:url" content="https://lab.bixcore.de/de/pages/bixssenger.html">
+  <meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/bixssenger.html">
+<link rel="alternate" hreflang="en" href="https://lab.bixcore.de/pages/bixssenger.html">
+<link rel="alternate" hreflang="ru" href="https://lab.bixcore.de/ru/pages/bixssenger.html">
+<link rel="alternate" hreflang="x-default" href="https://lab.bixcore.de/pages/bixssenger.html">
+<script src="/language.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/de/" aria-label="BiXCore Lab, Startseite"><span class="brand-mark">BiX</span><span>BiXCore <span class="brand-sub">TECHNIKLABOR</span></span></a>
+    <nav class="top-nav" aria-label="Hauptnavigation"><a href="/de/pages/work-index.html">Projekte</a><a href="/de/pages/notes.html">Fehleranalyse</a><a href="/de/pages/hardware.html">Hardware</a><a href="/de/pages/roadmap.html">Ausblick</a><a href="/de/pages/about.html">Über mich</a><a href="https://github.com/bixstriker/bixcore-homelab-portfolio" class="nav-cta" rel="noopener noreferrer">GitHub ↗</a></nav><nav class="language-switch" aria-label="Sprachauswahl"><a href="/de/pages/bixssenger.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/pages/bixssenger.html" hreflang="en" lang="en">English</a><a href="/ru/pages/bixssenger.html" hreflang="ru" lang="ru">Русский</a></nav>
+  </div></header><main id="main" class="wrap subpage">
+<p class="breadcrumb"><a href="/de/">Startseite</a> / <a href="/de/pages/work-index.html">Projekte</a></p>
+<p class="kicker">MATRIX / ANDROID / CLOUD-BETRIEB</p><h1>BiXssenger: Mein privater Nachrichtendienst</h1><p class="lede">Ich wollte einen Messenger für einen kleinen, vertrauten Personenkreis, bei dem ich den Server selbst betreibe und die App einfach eingerichtet werden kann. Aus einer Matrix-Installation wurde ein Projekt, das Android-Entwicklung und laufenden Betrieb verbindet.</p>
+<div class="article">
+<section id="architecture"><h2>Vom Server bis zum Smartphone</h2>
+<p>Der Dienst läuft auf einem separaten Debian-VPS mit Docker. Caddy übernimmt HTTPS und die Matrix-Diensterkennung, Synapse nutzt PostgreSQL, und neben der Android-App steht ein Webclient zur Verfügung. Der Zugriff über IPv4 und IPv6 wurde geprüft. Öffentliche Registrierung und Föderation bleiben deaktiviert; eine Anmeldung für beliebige Nutzer ist nicht vorgesehen.</p>
+<p>MatrixRTC, LiveKit, TURN und der Dienst zur Token-Ausstellung bilden die Infrastruktur für Anrufe. Über eine separate WireGuard-Verbindung laufen Monitoring und verschlüsselte Sicherungen ins Heimnetz. Die Nachrichtenübermittlung funktioniert unabhängig von der Erreichbarkeit des NAS und des Tunnels.</p><div class="two-col"><article class="mini-card"><h3>Clients</h3><p>Android-App und Browser</p></article><article class="mini-card"><h3>Anwendungsdienste auf dem VPS</h3><p>Caddy, Matrix Synapse, PostgreSQL, MatrixRTC und TURN</p></article><article class="mini-card"><h3>Push-Benachrichtigungen</h3><p>FluffyGate und Firebase Cloud Messaging</p></article><article class="mini-card"><h3>Privater Betrieb</h3><p>WireGuard, Prometheus, Grafana und verschlüsselte Restic-Archive auf dem NAS</p></article></div></section>
+<section id="client"><h2>Eine Android-App, die sich einfach bedienen lässt</h2>
+<p>Statt eine eigene Matrix-Implementierung zu schreiben, habe ich den quelloffenen Flutter-Client FluffyChat angepasst. Die stabile Android-Version von BiXssenger vom 4. Dezember 2026 ist 0.2.51. Den passenden Quellcode, die Lizenzhinweise und die signierte APK halte ich zusammen vor; Server und Android-App haben unabhängige Versionsstände.</p>
+<p>Ausgehende Anrufe beginnen mit eingeschaltetem Mikrofon und ausgeschalteter Kamera. Video lässt sich vor dem Anruf oder während des Gesprächs aktivieren. Außerdem habe ich die Profilbilder bei eingehenden Anrufen verbessert, einen Hinweis zur Android-Berechtigung für Vollbildbenachrichtigungen ergänzt und eine manuelle Update-Suche eingebaut. Updates werden mit demselben Schlüssel signiert; eine Deinstallation der alten App ist nicht nötig.</p>
+<p>Mit dem vorangegangenen Testbuild habe ich Vollbildanrufe unter Android 14, 16 und 17 erprobt, auf dem letztgenannten Gerät auch die Berechtigungsabfrage. Für die stabile Version habe ich Signatur und Integrität der Downloads geprüft. Das anschließende Update auf einem Smartphone gelang. Eine vollständige Prüfung der neuen Version auf allen Geräten steht noch aus.</p></section>
+<section id="activation"><h2>Einfach anmelden und verschlüsselte Nachrichten wiederherstellen</h2>
+<p>Für Personen mit bestehendem Konto habe ich eine einmalige Aktivierung per QR-Code oder manuell eingegebenem Code entwickelt. Sie verbindet die native Matrix-Anmeldung mit einem per AES-256-GCM verschlüsselten Wiederherstellungspaket. Der Zugriff ist an das angemeldete Konto und Gerät gebunden; nach erfolgreicher Wiederherstellung wird das Paket entfernt. Die Anmeldung per Passwort und die manuelle Wiederherstellung bleiben möglich.</p>
+<p>In einem isolierten Test habe ich die erneute Verwendung von Tokens, abgelaufene Anfragen, Zugriffe mit dem falschen Konto oder Gerät sowie die Ablehnung eines falschen Schlüssels geprüft. Bei einer anschließenden echten QR-Aktivierung waren die bisherigen verschlüsselten Nachrichten direkt lesbar, ohne die Verschlüsselung zurückzusetzen. Das belegt den getesteten Ablauf, nicht die Wiederherstellung für sämtliche Nutzer oder ein unabhängiges Kryptografie-Audit.</p></section>
+<section id="calls"><h2>Anrufe, Benachrichtigungen und die Aussagekraft der Tests</h2>
+<p>Das Push-Gateway FluffyGate nutzt Firebase Cloud Messaging mit Ereigniskennungen statt unverschlüsselter Nachrichteninhalte. Ich habe Hintergrundbenachrichtigungen auf einem echten Smartphone sowie Sprach- und Videoanrufe getestet. In einer WLAN-Sitzung im Browser wurden HD-Videobilder im Hochformat mit 720 × 1280 und durchschnittlich 27,8 Bildern pro Sekunde übertragen; am Ende dieses Tests lag der Video-RTP-Verlust bei null.</p>
+<p>Über das Mobilfunknetz war die Videoqualität weniger stabil. STUN über UDP und TLS funktionierte, der isolierte Test mit erzwungenem TURN-Relay lief jedoch in ein Timeout. Synthetische verschlüsselte Audio- und Videodaten ließen sich im normalen ICE-Modus übertragen; das belegt noch keine Ende-zu-Ende-Verschlüsselung der Medien für jeden realen Client. Diese Ergebnisse trenne ich vom erfolgreichen Wiederherstellungstest der Nachrichten.</p></section>
+<section id="operations"><h2>Monitoring, Sicherungen und Wiederherstellung</h2>
+<p>Der Stack umfasst inzwischen 7 Container. Prometheus erfasst Server- und Anwendungsmetriken; das Grafana-Dashboard hat 74 Elemente, und für BiXssenger sind 17 eigene Alarmregeln eingerichtet. Den Telegram-Empfänger und die Regelabfragen habe ich geprüft, aber nicht jede Alarmbedingung oder Zustellstörung simuliert.</p>
+<p>Das NAS ruft verschlüsselte Restic-Archive ab. Ein früheres Archiv habe ich in einer isolierten Docker-Umgebung wiederhergestellt, Datenbank und Medien geprüft und die verschlüsselte Historie in einem getrennten Client geöffnet, ohne den laufenden Dienst zu unterbrechen. Das neuere Archiv umfasst auch die Android-Version 0.2.1 sowie die Aktivierungs- und Push-Komponenten. Das vollständige Lesen der Repository-Daten und der Prüfsummenvergleich des wiederhergestellten Archivs waren erfolgreich. Der vollständige isolierte Start dieses erweiterten Stacks und die erste planmäßige Sicherung der neuesten Version müssen noch geprüft werden.</p>
+<p>Der Dienst wird bereits privat genutzt. Die nächsten Schritte sind bewusst begrenzt: planmäßige Sicherungen und Wiederherstellung prüfen, externe Relay- und Mobilfunkanrufe testen, weitere Geräte wiederherstellen und den Verwaltungstunnel bei einem physischen WAN-Ausfall erproben. Kontodaten, produktive Dienstadressen, Schlüssel und private Konfigurationen veröffentliche ich in diesem Portfolio nicht.</p></section>
+<p><a href="/de/pages/gateway-automation.html">Wie sich der VPS-Tunnel wiederherstellt →</a> · <a href="/de/pages/nas-services-operations.html">NAS-Betrieb →</a></p>
+</div><hr class="rule"><p><a class="button secondary" href="/de/pages/work-index.html">← Alle Projekte</a></p></main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Privates Netzwerk- und IT-Sicherheitslabor</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

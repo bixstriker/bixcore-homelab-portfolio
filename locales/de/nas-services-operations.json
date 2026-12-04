@@ -1,6 +1,6 @@
 {
   "page": "pages/nas-services-operations.html",
-  "source_blob": "593792dcec148cd9eb384281c611ef7ba0168ce9",
+  "source_blob": "db9b8d745c73f0d5131d50cbafdbf7fa0cee6229",
   "translations": {
     "What runs on my NAS and how I fixed IPv6 recovery, Docker routing and service restarts.": "Was auf meinem NAS läuft und wie ich IPv6-Wiederherstellung, Docker-Routing und Dienstneustarts korrigierte.",
     "NAS Services, Docker and Recovery · BiXCore": "NAS-Dienste, Docker und Wiederherstellung · BiXCore",
@@ -46,6 +46,9 @@
     "What I want to check next": "Was ich als Nächstes prüfen möchte",
     "The services have been brought back after maintenance, but I still want to restore selected applications from independent backups rather than only verify that their containers start. I also want to keep testing the NAS's IPv6 recovery after network changes and verify a real restore of the TACACS+ database and configuration. A consistent backup was checked before PostgreSQL 18.7, but restoring it is still untested.": "Dienste wurden nach Wartung wiederhergestellt, aber ausgewählte Anwendungen möchte ich aus unabhängigen Backups wiederherstellen, statt nur Containerstarts zu prüfen. Zudem möchte ich die IPv6-Wiederherstellung des NAS nach Netzänderungen weiter testen und eine echte Wiederherstellung der TACACS+-Datenbank und -Konfiguration verifizieren. Vor PostgreSQL 18.7 wurde ein konsistentes Backup geprüft; seine Wiederherstellung ist noch ungetestet.",
     "The disappearing IPv6 address →": "Die verschwundene IPv6-Adresse →",
-    "The Docker gateway issue →": "Das Docker-Gateway-Problem →"
+    "The Docker gateway issue →": "Das Docker-Gateway-Problem →",
+    "A new backup client: the VPS": "Ein neuer Sicherungsclient: der VPS",
+    "The NAS now also pulls encrypted Restic archives from the private messaging VPS through a dedicated WireGuard tunnel. An earlier isolated restore and an integrity check of the expanded archive passed. The first scheduled archive with the current Android release and a full isolated start of the expanded stack remain open.": "Das NAS ruft inzwischen auch verschlüsselte Restic-Archive des privaten Messenger-VPS über einen eigenen WireGuard-Tunnel ab. Eine frühere isolierte Wiederherstellung und die Integritätsprüfung des erweiterten Archivs waren erfolgreich. Die erste planmäßige Sicherung mit der aktuellen Android-Version und der vollständige isolierte Start des erweiterten Stacks stehen noch aus.",
+    "Messaging service and recovery →": "Messenger-Dienst und Wiederherstellung →"
   }
 }
