@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07101b">
-  <meta name="description" content="Hookscript Proxmox подключает внешний ноутбук к одной работающей виртуальной firewall, отключая тестовый порт при нескольких активных firewall VM.">
+  <meta name="description" content="Скрипт Proxmox подключает внешний ноутбук к одной работающей виртуальной машине межсетевого экрана и отключает тестовый порт при запуске нескольких таких машин.">
   <title>PhyLan1: физический клиент лаборатории firewall · BiXCore</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://lab.bixcore.de/ru/pages/phylan1.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BiXCore">
   <meta property="og:title" content="PhyLan1: физический клиент лаборатории firewall · BiXCore">
-  <meta property="og:description" content="Hookscript Proxmox подключает внешний ноутбук к одной работающей виртуальной firewall, отключая тестовый порт при нескольких активных firewall VM.">
+  <meta property="og:description" content="Скрипт Proxmox подключает внешний ноутбук к одной работающей виртуальной машине межсетевого экрана и отключает тестовый порт при запуске нескольких таких машин.">
   <meta property="og:url" content="https://lab.bixcore.de/ru/pages/phylan1.html">
   <meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/phylan1.html">
@@ -30,10 +30,10 @@
     <nav class="top-nav" aria-label="Основная навигация"><a href="/ru/pages/work-index.html">Проекты</a><a href="/ru/pages/notes.html">Диагностика</a><a href="/ru/pages/hardware.html">Оборудование</a><a href="/ru/pages/roadmap.html">Планы</a><a href="/ru/pages/about.html">Обо мне</a><a href="https://github.com/bixstriker/bixcore-homelab-portfolio" class="nav-cta" rel="noopener noreferrer">GitHub ↗</a></nav><nav class="language-switch" aria-label="Выбор языка"><a href="/de/pages/phylan1.html" hreflang="de" lang="de">Deutsch</a><a href="/pages/phylan1.html" hreflang="en" lang="en">English</a><a href="/ru/pages/phylan1.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></nav>
   </div></header><main id="main" class="wrap subpage">
 <p class="breadcrumb"><a href="/ru/">Главная</a> / <a href="/ru/pages/work-index.html">Проекты</a> / PhyLan1: физический клиент лаборатории firewall</p>
-<p class="kicker">ЛИЧНАЯ ЛАБОРАТОРИЯ / 6 НОЯБРЯ 2026</p><h1>PhyLan1: физический клиент лаборатории firewall</h1><p class="lede">Я хотел тестировать каждую виртуальную firewall с реальным ноутбуком через Ethernet, не добавляя физическую NIC в каждую VM и не меняя её сетевую настройку. Хост Proxmox переключает один выделенный тестовый порт между существующими виртуальными LAN.</p>
+<p class="kicker">ЛИЧНАЯ ЛАБОРАТОРИЯ / 6 НОЯБРЯ 2026</p><h1>PhyLan1: физический клиент лаборатории firewall</h1><p class="lede">Я хотел тестировать каждый виртуальный межсетевой экран с физическим ноутбуком через Ethernet, не добавляя отдельную сетевую карту в каждую ВМ и не меняя её сетевые настройки. Хост Proxmox переключает один выделенный тестовый порт между существующими виртуальными LAN.</p>
 <div class="article"><h2>Как это работает</h2>
-<p>Выделенная тестовая NIC хоста принадлежит Linux bridge без IP-адреса хоста или шлюза. Временная виртуальная Ethernet-пара соединяет его с LAN bridge выбранной firewall. Upstream firewall остаётся в изолированном лабораторном VLAN за основным шлюзом OPNsense.</p>
-<p>Ноутбук получает сетевые настройки от активной firewall. Дополнительная NIC или bridge внутри firewall VM не устанавливаются.</p>
+<p>Выделенная сетевая карта хоста подключена к мосту Linux без IP-адреса хоста или шлюза. Временная виртуальная Ethernet-пара соединяет этот мост с мостом LAN выбранного межсетевого экрана. Его подключение к вышестоящей сети остаётся в изолированном лабораторном VLAN за основным шлюзом OPNsense.</p>
+<p>Ноутбук получает сетевые настройки от активного межсетевого экрана. В виртуальных машинах не нужно добавлять сетевые карты или мосты.</p>
 <h2>Только одна firewall одновременно</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица данных 1"><table><thead><tr><th scope="col">Работающие firewall VM</th><th scope="col">Физический тестовый порт</th></tr></thead><tbody>
 <tr><td>Ни одной</td><td>Нет подключения к LAN гостя</td></tr>
@@ -43,7 +43,7 @@
 <p>Hookscript Proxmox реагирует на обычные события запуска и остановки VM и использует блокировку, чтобы два события не могли одновременно перестроить bridge. Изменять MikroTik, pfSense, Sophos и остальных гостей не потребовалось.</p>
 <h2>Что проверил 6 ноября</h2>
 <p>Испытал внешний Ethernet-ноутбук со всеми одиннадцатью платформами firewall/маршрутизаторов и в том же цикле подтвердил интернет и проброс RDP к повторно используемым клиентам Windows и Linux. Это наблюдаемые функциональные тесты клиентов, а не новый packet capture для каждой firewall. Полный клон OPNsense и OpenFW, добавленные 9 ноября, в испытанный набор не входили; я не добавлял их в hook переключения хоста.</p>
-<p>Также проверил переход между двумя гостями, запуск второго и одновременную работу трёх firewall VM. Порт отключался при более чем одной активной firewall и подключался снова, когда оставалась одна.</p>
+<p>Также я проверил переключение между двумя виртуальными машинами, запуск второй и одновременную работу трёх виртуальных межсетевых экранов. Порт отключался, если работало более одного межсетевого экрана, и подключался снова, когда оставался только один.</p>
 <h2>Ограничения, которые ещё не решены</h2>
 <p>Это защищает физический порт при обычных событиях Proxmox, но не является полноценным аудитом сетевой изоляции. Пока нет watchdog для процесса VM, завершившегося без штатного stop hook. Порт следует подключать только непосредственно к тестовому ноутбуку или выделенной изолированной точке доступа, но не к обычному домашнему коммутатору, где гостевые DHCP-серверы вызвали бы проблемы.</p>
 <p><a class="source-link" href="/ru/pages/proxmox-firewall-lab.html">Виртуальная лаборатория firewall →</a>   <a class="source-link" href="/ru/pages/lab-operational-method.html">Методы тестирования →</a>   <a class="source-link" href="/ru/pages/roadmap.html">Оставшиеся задачи →</a></p></div><hr class="rule"><p><a class="button secondary" href="/ru/pages/work-index.html">← Все проекты</a></p></main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Личная лаборатория сетей и IT-безопасности</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

@@ -47,7 +47,7 @@
     "Throughput, CPU use per core, latency and packet loss under comparable traffic": "Durchsatz, CPU-Auslastung pro Kern, Latenz und Paketverluste bei vergleichbarem Verkehr",
     "Recovery": "Wiederherstellung",
     "Restart behavior, configuration backup and restored functionality": "Neustartverhalten, Konfigurationsbackup und wiederhergestellte Funktion",
-    "Testing with a real Ethernet laptop": "Tests mit einem realen Ethernet-Laptop",
+    "Testing with a real Ethernet laptop": "Tests mit einem per Ethernet angeschlossenen Laptop",
     "I now use a": "Ich verwende inzwischen einen",
     "dedicated physical lab port": "dedizierten physischen Laborport",
     "to connect an external laptop to the selected firewall's virtual LAN. The Proxmox hookscript removes the connection when two or more firewall VMs run; I tested this with both two and three guests. I also checked internet and RDP forwarding for all eleven platforms with the laptop path available. That is not a substitute for negative-path isolation tests.": "für den Anschluss eines externen Laptops an das virtuelle LAN der ausgewählten Firewall. Das Proxmox-Hookscript trennt die Verbindung, wenn mindestens zwei Firewall-VMs laufen; getestet wurde dies mit zwei und drei Gästen. Internetzugang und RDP-Weiterleitung prüfte ich für alle elf Plattformen mit verfügbarem Laptop-Pfad. Das ersetzt keine Negativtests der Isolation.",

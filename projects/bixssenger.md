@@ -24,7 +24,7 @@ In an isolated test I checked token replay, expired requests, requests from the 
 
 ## Calls, notifications and what the tests really show
 
-The FluffyGate push gateway uses Firebase Cloud Messaging with event identifiers rather than plaintext message bodies. I checked background notifications on a real phone and tested voice and video calls. A browser Wi-Fi session delivered portrait HD video at 720 × 1280, averaging 27.8 frames per second with zero final video RTP loss in that run.
+The FluffyGate push gateway uses Firebase Cloud Messaging with event identifiers rather than plaintext message bodies. I checked background notifications on a phone and tested voice and video calls. A browser Wi-Fi session delivered portrait HD video at 720 × 1280, averaging 27.8 frames per second; the final video RTP loss counter was zero in that run.
 
 Mobile-network video was less stable. STUN over UDP and TLS worked, but the isolated forced TURN relay test timed out. Synthetic encrypted audio/video worked in normal ICE mode; this does not establish end-to-end media encryption for every real client. I keep these findings separate from the successful message recovery test.
 

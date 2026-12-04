@@ -1,6 +1,6 @@
 {
   "page": "index.html",
-  "source_blob": "7dd084c19ad634ed92605037da7e55a397614294",
+  "source_blob": "9711acf8ecc8167d9bed50b15843e23d78839f69",
   "translations": {
     "BiXCore · Felix Bistriker's Network & Security Lab": "BiXCore · Лаборатория сетей и IT-безопасности Феликса Бистрикера",
     "Felix Bistriker · Personal homelab": "Феликс Бистрикер · Личная домашняя лаборатория",
@@ -10,7 +10,6 @@
     "NETWORK OVERVIEW": "ОБЗОР СЕТИ",
     "OPNsense gateway": "Шлюз OPNsense",
     "Overview of the BiXCore network": "Обзор сети BiXCore",
-    "Primary internet and LTE backup connect to OPNsense, which separates the trusted, guest and virtual test environments.": "Основной интернет-канал и резервный LTE подключены к OPNsense, который разделяет доверенную сеть, гостевую сеть и виртуальную среду испытаний межсетевых экранов.",
     "Primary internet": "Основной интернет",
     "LTE backup": "Резервный LTE",
     "SECURITY GATEWAY": "ШЛЮЗ БЕЗОПАСНОСТИ",
@@ -19,7 +18,6 @@
     "Restricted": "С ограничениями",
     "Virtual lab": "Тестовая среда",
     "Firewall tests": "Тесты МЭ",
-    "The home network and the virtual test environment have separate access policies.": "Для домашней сети и виртуальной тестовой среды действуют отдельные политики доступа.",
     "Intel N305 gateway with 10GbE interfaces": "Шлюз на Intel N305 с интерфейсами 10GbE",
     "Active Directory, certificates and EAP-TLS": "Active Directory, сертификаты и EAP-TLS",
     "On-demand firewall and client testing": "Тестирование межсетевых экранов и клиентов по необходимости",
@@ -107,15 +105,19 @@
     "I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.": "Я развернул частный сервис Matrix, адаптировал Android-клиент и проверил QR-активацию, восстановление зашифрованной переписки, звонки, push-уведомления и целостность резервных копий.",
     "The BiXssenger project →": "Проект BiXssenger →",
     "10GbE performance and diagnostics": "Производительность 10GbE и диагностика",
-    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.": "В тестах маршрутизации без движка инспекции получено 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Я исследовал потери в очередях, RX Misses и пределы инспекции трафика.",
     "Performance results →": "Результаты измерений →",
     "Gateway automation and VPS recovery": "Автоматизация шлюза и восстановление VPS-связи",
     "A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.": "Отдельный двухстековый туннель, автоматическое восстановление WireGuard после перезагрузки, версионные патчи и постоянные лимиты мощности CPU.",
     "Gateway recovery →": "Восстановление шлюза →",
     "My BiXCore homelab: networking, Windows Server, PKI, Proxmox, private messaging and hands-on troubleshooting.": "Моя лаборатория BiXCore: сети, Windows Server, PKI, Proxmox, частный мессенджер и практическая диагностика.",
-    "BiXCore is my home network and engineering lab. Alongside the OPNsense gateway, managed switching and Wi-Fi, Windows Server, PKI and Proxmox, I now run a private Matrix messaging service on a VPS and maintain its Android client.": "BiXCore — моя домашняя сеть и инженерная лаборатория. Помимо шлюза OPNsense, управляемых свитчей, Wi-Fi, Windows Server, PKI и Proxmox, я теперь поддерживаю частный сервис Matrix на VPS и его Android-клиент.",
+    "BiXCore is my home network and engineering lab. Alongside the OPNsense gateway, managed switching and Wi-Fi, Windows Server, PKI and Proxmox, I now run a private Matrix messaging service on a VPS and maintain its Android client.": "BiXCore — моя домашняя сеть и инженерная лаборатория. Помимо шлюза OPNsense, управляемых коммутаторов, Wi-Fi, Windows Server, PKI и Proxmox, я теперь поддерживаю частный сервис Matrix на VPS и его Android-клиент.",
     "Some of the most useful work came out of things that stopped working: an IPv6 address that couldn’t reach the internet, a switch blocking a domain controller, a failed storage pool. I’ve written up 47 cases, grouped by the part of the lab they affected.": "Некоторые из самых полезных исследований начались с отказов: IPv6-адрес без доступа в интернет, коммутатор, блокирующий контроллер домена, неисправный пул хранения. Я описал 47 случая, сгруппировав их по затронутым частям лаборатории.",
     "Browse all 47 troubleshooting cases →": "Все 47 случая диагностики →",
-    "See all 47 cases →": "Все 47 случая →"
+    "See all 47 cases →": "Все 47 случая →",
+    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the Zenarmor engine stopped. I investigated queue drops, receive misses and the limits of traffic inspection.": "В тестах маршрутизации с остановленным движком Zenarmor я получил 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Исследовал потери в очередях, пропуски пакетов при приёме (RX Misses) и пределы производительности инспекции трафика.",
+    "Primary internet and LTE backup connect to OPNsense, which separates the trusted, guest and virtual test environments. A separate WireGuard tunnel connects the messaging VPS to monitoring and backups.": "Основной интернет и резервный LTE подключены к OPNsense, который разделяет внутреннюю сеть, гостевую сеть и виртуальную тестовую среду. Отдельный туннель WireGuard связывает VPS мессенджера с мониторингом и резервным копированием.",
+    "The home network and virtual lab have separate access policies. The VPS tunnel carries monitoring and backup traffic; chat delivery is independent of it.": "Для домашней сети и виртуальной лаборатории действуют отдельные правила доступа. Туннель к VPS используется для мониторинга и резервного копирования; доставка сообщений от него не зависит.",
+    "Messaging VPS": "VPS мессенджера",
+    "WireGuard · Monitoring · Backups": "WireGuard · мониторинг · копии"
   }
 }

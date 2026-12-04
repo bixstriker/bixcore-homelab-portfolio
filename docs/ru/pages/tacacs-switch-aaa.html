@@ -48,7 +48,7 @@
 <p>Отказ Omada воспроизводится <strong>в испытанной конфигурации</strong>. Это не доказывает дефект прошивки: внутреннее решение коммутатора о fallback недоступно. Передал наблюдения поддержке TP-Link 12 ноября 2026 года и считаю вопрос открытым.</p>
 <h2>Ресурсы и восстановление</h2>
 <p>Docker-проект разделяет backend TACACS+, UI и базу. Также сократил FastAPI до одного Uvicorn worker. Разовое измерение показало около 122 МиБ для работающего набора; это не нагрузочный тест.</p>
-<p>Центральная служба входа упрощает ежедневное управление, но создаёт зависимость. Ещё нужно документировать и проверить независимое восстановление базы и конфигурации. На локальный fallback Omada не буду рассчитывать до выяснения его поведения.</p>
+<p>Центральная служба аутентификации упрощает ежедневное управление, но создаёт зависимость. Ещё нужно документировать и проверить независимое восстановление базы данных и конфигурации. На автоматический переход Omada к локальному входу не буду рассчитывать, пока его поведение не выяснено.</p>
 <p><a class="source-link" href="/ru/pages/switching-wireless.html">Управляемые коммутаторы и Wi-Fi →</a>   <a class="source-link" href="/ru/pages/nas-services-operations.html">Эксплуатация NAS →</a>   <a class="source-link" href="/ru/pages/notes.html#tacacs-fallback">Исследование fallback →</a></p>
 </div><hr class="rule"><p><a class="button secondary" href="/ru/pages/work-index.html">← Все проекты</a></p>
 </main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Личная лаборатория сетей и IT-безопасности</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

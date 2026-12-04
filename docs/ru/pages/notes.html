@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07101b">
-  <meta name="description" content="Сорок три диагностических случая OPNsense, IPv6, идентификации Windows, коммутации, NAS и Proxmox.">
+  <meta name="description" content="47 случаев диагностики OPNsense, IPv6, Windows, сетевого оборудования, NAS и Proxmox.">
   <title>Проблемы и исправления · BiXCore</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://lab.bixcore.de/ru/pages/notes.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BiXCore">
   <meta property="og:title" content="Проблемы и исправления · BiXCore">
-  <meta property="og:description" content="Сорок три диагностических случая OPNsense, IPv6, идентификации Windows, коммутации, NAS и Proxmox.">
+  <meta property="og:description" content="47 случаев диагностики OPNsense, IPv6, Windows, сетевого оборудования, NAS и Proxmox.">
   <meta property="og:url" content="https://lab.bixcore.de/ru/pages/notes.html">
   <meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/notes.html">
@@ -37,7 +37,7 @@
 <section id="network-incidents">
 <h2>OPNsense, WAN и IPv6</h2>
 <div class="two-col"><article class="mini-card" id="gateway-wg-failback"><h3>WireGuard после загрузки оставался на LTE</h3><p>Новый туннель к VPS сохранял адрес источника LTE после возвращения основного IPv6-маршрута. Удаления конкретного состояния PF оказалось недостаточно, а перезапуск экземпляра туннеля восстановил путь. Собственный контроллер восстановления проверен при реальной перезагрузке. Отдельный физический тест переключения WAN ещё предстоит.</p><p><a href="/ru/pages/gateway-automation.html">К проекту →</a></p></article>
-<article class="mini-card" id="gateway-rx-misses"><h3>RX Misses при дуплексной нагрузке</h3><p>Я отделил потери в программных очередях от пропусков при приёме на сетевой карте и включил Flow Control только на восходящем соединении шлюза. Повторные тесты не показали новых RX Misses и потерь в очередях, но отдельная проблема зависаний Zenarmor осталась открытой.</p><p><a href="/ru/pages/network-performance.html">К проекту →</a></p></article>
+<article class="mini-card" id="gateway-rx-misses"><h3>RX Misses при дуплексной нагрузке</h3><p>Я отделил потери в программных очередях от пропусков при приёме на сетевой карте и включил Flow Control только на uplink-порту шлюза. Повторные тесты не показали новых RX Misses и потерь в очередях, но отдельная проблема зависаний Zenarmor осталась открытой.</p><p><a href="/ru/pages/network-performance.html">К проекту →</a></p></article>
 
 <article class="mini-card" id="pf-bootzero"><h3>Автоматическая очистка недопустимых PF states после загрузки</h3><p>Ранее ручная очистка PF прекращала предупреждения, но не предотвращала повторение проблемы. 26 ноября после перезагрузки обнаружил те же ошибочные gateway states, хотя активные правила и локальное правило broadcast были правильными.</p><p>Расширил периодическую проверку: она подтверждает рабочий шлюз и повторно проверяет каждое совпадающее состояние перед удалением. Вторая реальная перезагрузка воспроизвела предупреждения, затем проверка автоматически удалила все 25 ошибочных states. Это смягчает race condition запуска без сброса посторонних состояний, но не устраняет первопричину upstream.</p><p><a href="/ru/pages/wan-failover-recovery.html">Физические тесты перезагрузки и восстановления →</a></p></article>
 

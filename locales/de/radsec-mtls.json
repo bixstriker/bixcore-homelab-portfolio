@@ -2,7 +2,7 @@
   "page": "pages/radsec-mtls.html",
   "source_blob": "95909a8381d923d2fcb59c1068ddaf82d925fa8c",
   "translations": {
-    "How I moved two UniFi access points and an Omada switch to RadSec with TLS 1.3, resolved certificate trust failures, and tested ACME service actions.": "Wie ich zwei UniFi Access Points und einen Omada-Switch auf RadSec mit TLS 1.3 umstellte, Zertifikatsvertrauensfehler löste und ACME-Dienstaktionen testete.",
+    "How I moved two UniFi access points and an Omada switch to RadSec with TLS 1.3, resolved certificate trust failures, and tested ACME service actions.": "Wie ich zwei UniFi Access Points und einen Omada-Switch auf RadSec mit TLS 1.3 umstellte, Probleme mit der Zertifikatsprüfung löste und ACME-Dienstaktionen testete.",
     "Moving Authentication to RadSec · BiXCore": "Umstellung der Authentifizierung auf RadSec · BiXCore",
     "/ RadSec": "/ RadSec",
     "RADSEC / MUTUAL TLS / WI-FI / WIRED 802.1X": "RADSEC / MUTUAL TLS / WLAN / LAN-802.1X",
@@ -29,7 +29,7 @@
     "certificate. Its logs now showed a clear issuer-validation error.": "zertifikats. Im Log stand nun ein eindeutiger Fehler bei der Ausstellerprüfung.",
     "I restored the existing, separate": "Ich stellte die bestehende separate",
     "BiXCore RadSec CA for client authentication": "BiXCore-RadSec-CA für die Clientauthentifizierung",
-    ", leaving the public certificate for server authentication. That distinction fixed the connection. Omada completed TLS 1.3 and FreeRADIUS returned Access-Accept. I removed the temporary CA and certificate experiments and left the working UniFi profiles unchanged.": "wieder her und behielt das öffentliche Zertifikat für die Serverauthentifizierung bei. Diese Trennung löste das Verbindungsproblem. Omada schloss TLS 1.3 ab, und FreeRADIUS antwortete mit Access-Accept. Ich entfernte die temporären CA- und Zertifikatsexperimente und ließ die funktionierenden UniFi-Profile unverändert.",
+    ", leaving the public certificate for server authentication. That distinction fixed the connection. Omada completed TLS 1.3 and FreeRADIUS returned Access-Accept. I removed the temporary CA and certificate experiments and left the working UniFi profiles unchanged.": "wieder her und behielt das öffentliche Zertifikat für die Serverauthentifizierung bei. Diese Trennung löste das Verbindungsproblem. Omada baute die TLS-1.3-Verbindung auf, und FreeRADIUS antwortete mit Access-Accept. Ich entfernte die temporären CA- und Zertifikatsexperimente und ließ die funktionierenden UniFi-Profile unverändert.",
     "What I verified on the working setup": "Was ich im funktionierenden Aufbau überprüfte",
     "Omada kept": "Bei Omada blieb die",
     "server-certificate verification enabled": "Serverzertifikatsprüfung aktiviert",

@@ -3,7 +3,7 @@
   "source_blob": "4d51cbda87dfb18c2e283e8dac61413dd5711236",
   "translations": {
     "Automating gateway recovery and VPS connectivity · BiXCore": "Автоматическое восстановление шлюза и связи с VPS · BiXCore",
-    "A tested WireGuard recovery controller, version-aware OPNsense maintenance and persistent CPU power limits on my home gateway.": "Проверенный контроллер восстановления WireGuard, адаптация OPNsense к обновлениям и постоянные лимиты мощности CPU домашнего шлюза.",
+    "A tested WireGuard recovery controller, version-aware OPNsense maintenance and persistent CPU power limits on my home gateway.": "Проверенное автоматическое восстановление WireGuard, обслуживание OPNsense с учётом версий и сохранение лимитов мощности процессора на домашнем шлюзе.",
     "OPNSENSE / WIREGUARD / RECOVERY": "OPNSENSE / WIREGUARD / ВОССТАНОВЛЕНИЕ",
     "Automating gateway recovery and VPS connectivity": "Автоматическое восстановление шлюза и связи с VPS",
     "I want my home gateway to recover from a restart or software update without having to reconstruct every local change by hand. The new VPS connection gave me a concrete reason to improve that process.": "Я хочу, чтобы домашний шлюз восстанавливался после перезагрузки или обновления без ручного воссоздания каждой локальной доработки. Новое подключение к VPS стало поводом усовершенствовать этот процесс.",

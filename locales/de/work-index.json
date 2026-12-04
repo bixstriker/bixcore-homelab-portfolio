@@ -1,6 +1,6 @@
 {
   "page": "pages/work-index.html",
-  "source_blob": "ea78439c48e6865d614f6963289e68773292931f",
+  "source_blob": "6f25454b3a1216c7352432755aac75fc281e6479",
   "translations": {
     "Projects and Technical Notes · BiXCore": "Projekte und technische Notizen · BiXCore",
     "BiXCore Lab": "BiXCore Lab",
@@ -60,7 +60,7 @@
     "Firewall laboratory — initial case study": "Firewall-Labor – erste Fallstudie",
     "The virtual lab layout, client VMs and first routing and NAT tests.": "Virtueller Laboraufbau, Client-VMs und erste Routing- und NAT-Tests.",
     "12 router/firewall platforms": "12 Router-/Firewall-Plattformen",
-    "Thirteen firewall VMs across twelve platforms, from MikroTik, pfSense and FortiGate to OpenFW and two independent OPNsense guests. The first real-laptop tests covered eleven of these instances.": "Dreizehn Firewall-VMs auf zwölf Plattformen, von MikroTik, pfSense und FortiGate bis OpenFW und zwei unabhängigen OPNsense-Gastsystemen. Die ersten Tests mit einem realen Laptop umfassten elf Instanzen.",
+    "Thirteen firewall VMs across twelve platforms, from MikroTik, pfSense and FortiGate to OpenFW and two independent OPNsense guests. The first real-laptop tests covered eleven of these instances.": "Dreizehn Firewall-VMs auf zwölf Plattformen, von MikroTik, pfSense und FortiGate bis OpenFW und zwei unabhängigen OPNsense-Gastsystemen. Die ersten Tests mit einem physisch angeschlossenen Laptop umfassten elf Instanzen.",
     "Intel iGPU passthrough, EDID and KRDP": "Intel-iGPU-Passthrough, EDID und KRDP",
     "GPU passthrough, a display-resolution problem and remote desktop troubleshooting.": "GPU-Passthrough, ein Problem mit der Bildschirmauflösung und Remote-Desktop-Fehleranalyse.",
     "Common tests, isolation boundaries and recovery": "Gemeinsame Tests, Isolationsgrenzen und Wiederherstellung",
@@ -82,14 +82,14 @@
     "The public software-project overview, implementation status and lessons from CLI and configuration research.": "Öffentliche Übersicht des Softwareprojekts, Implementierungsstand und Erkenntnisse aus CLI- und Konfigurationsuntersuchungen.",
     "Messaging, performance and infrastructure automation": "Messenger, Leistungsanalyse und Infrastrukturautomatisierung",
     "BiXssenger: private messaging": "BiXssenger: privater Messenger",
-    "I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.": "Ich habe einen privaten Matrix-Dienst aufgebaut, den Android-Client angepasst und QR-Aktivierung, verschlüsselte Wiederherstellung, Anrufe, Push-Nachrichten und Sicherungsintegrität geprüft.",
+    "I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.": "Ich habe einen privaten Matrix-Dienst aufgebaut, den Android-Client angepasst und QR-Aktivierung, verschlüsselte Wiederherstellung, Anrufe, Push-Nachrichten und die Integrität der Datensicherungen geprüft.",
     "10GbE performance and diagnostics": "10GbE-Leistung und Diagnose",
-    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.": "Bei Routingtests ohne Inspektions-Engine erreichte ich 9,34 Gbit/s unter IPv4 und 9,25 Gbit/s unter IPv6. Ich untersuchte Warteschlangenverluste, Receive Misses und die Grenzen der Verkehrsinspektion.",
     "Gateway automation and VPS recovery": "Gateway-Automatisierung und VPS-Anbindung",
     "A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.": "Ein separater Dual-Stack-Tunnel, automatische WireGuard-Wiederherstellung nach Neustarts, versionsabhängige Patches und dauerhafte CPU-Leistungsgrenzen.",
     "Explore my networking, identity, Proxmox, private messaging, performance and infrastructure projects in BiXCore.": "Meine BiXCore-Projekte zu Netzwerken, Identität, Proxmox, privaten Nachrichten, Leistungsanalyse und Infrastruktur.",
     "Network Infrastructure v3.46": "Netzwerkinfrastruktur v3.46",
     "Proxmox Master v1.16 index": "Proxmox Master v1.16 – Index",
-    "Updated 4 December 2026: 18 VMs, Proxmox 9.3.1, current version register, VyOS and OpenWISP maintenance, and the open IPv6-only router test.": "Aktualisiert am 4. Dezember 2026: 18 VMs, Proxmox 9.3.1, aktuelles Versionsregister, Wartung von VyOS und OpenWISP sowie der offene IPv6-only-Router-Test."
+    "Updated 4 December 2026: 18 VMs, Proxmox 9.3.1, current version register, VyOS and OpenWISP maintenance, and the open IPv6-only router test.": "Aktualisiert am 4. Dezember 2026: 18 VMs, Proxmox 9.3.1, aktuelles Versionsregister, Wartung von VyOS und OpenWISP sowie der offene IPv6-only-Router-Test.",
+    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the Zenarmor engine stopped. I investigated queue drops, receive misses and the limits of traffic inspection.": "Bei Routingtests mit gestoppter Zenarmor-Engine erreichte ich 9,34 Gbit/s unter IPv4 und 9,25 Gbit/s unter IPv6. Ich untersuchte verworfene Pakete in Warteschlangen, Receive Misses und die Grenzen der Verkehrsinspektion."
   }
 }

@@ -34,13 +34,13 @@
  <div>
   <p class="eyebrow">Феликс Бистрикер · Личная домашняя лаборатория</p>
   <h1>BiXCore</h1>
-  <p class="hero-lead">BiXCore — моя домашняя сеть и инженерная лаборатория. Помимо шлюза OPNsense, управляемых свитчей, Wi-Fi, Windows Server, PKI и Proxmox, я теперь поддерживаю частный сервис Matrix на VPS и его Android-клиент.</p>
+  <p class="hero-lead">BiXCore — моя домашняя сеть и инженерная лаборатория. Помимо шлюза OPNsense, управляемых коммутаторов, Wi-Fi, Windows Server, PKI и Proxmox, я теперь поддерживаю частный сервис Matrix на VPS и его Android-клиент.</p>
   <p class="hero-secondary">Я документирую, что настроил, с какими проблемами столкнулся и как их исследовал и решал.</p>
   <div class="button-row"><a class="button primary" href="#work">Посмотреть проекты →</a><a class="button secondary" href="/ru/pages/work-index.html">Полный список проектов →</a></div>
  </div>
  <div class="hero-graphic" aria-label="Упрощённая схема домашней сети">
   <div class="graphic-caption"><span>ОБЗОР СЕТИ</span><span class="signal">Шлюз OPNsense</span></div>
-  <svg class="graphic-svg" viewBox="0 0 500 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">Обзор сети BiXCore</title><desc id="diagram-desc">Основной интернет-канал и резервный LTE подключены к OPNsense, который разделяет доверенную сеть, гостевую сеть и виртуальную среду испытаний межсетевых экранов.</desc>
+  <svg class="graphic-svg" viewBox="0 0 500 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">Обзор сети BiXCore</title><desc id="diagram-desc">Основной интернет и резервный LTE подключены к OPNsense, который разделяет внутреннюю сеть, гостевую сеть и виртуальную тестовую среду. Отдельный туннель WireGuard связывает VPS мессенджера с мониторингом и резервным копированием.</desc>
  <g stroke="#476d80" stroke-width="2" fill="none"><path d="M128 64V82H250V104"/><path stroke="#74d9d8" stroke-dasharray="5 6" d="M372 64V82H250"/><path d="M250 169V218"/><path d="M96 218H404"/><path d="M96 218V238"/><path d="M250 218V238"/><path d="M404 218V238"/><path stroke="#74d9d8" stroke-dasharray="5 6" d="M250 170C240 191 130 171 105 238"/></g>
  <rect x="34" y="18" width="188" height="46" rx="9" fill="#12293d" stroke="#4c6b7b"/><text x="128" y="46" fill="#cddfea" font-size="15" font-weight="600" text-anchor="middle">Основной интернет</text>
  <rect x="278" y="18" width="188" height="46" rx="9" fill="#12293d" stroke="#4c6b7b"/><text x="372" y="46" fill="#cddfea" font-size="15" font-weight="600" text-anchor="middle">Резервный LTE</text>
@@ -48,8 +48,12 @@
  <g fill="#11283a" stroke="#456477"><rect x="14" y="238" width="162" height="61" rx="11"/><rect x="188" y="238" width="124" height="61" rx="11"/><rect x="324" y="238" width="162" height="61" rx="11"/></g>
  <g fill="#e2f1f9" font-size="15" font-weight="650" text-anchor="middle"><text x="95" y="264">Доверенная сеть</text><text x="95" y="282" fill="#9cc4d0" font-size="11">PKI · EAP-TLS · RadSec</text><text x="250" y="264">Гости</text><text x="250" y="282" fill="#9cc4d0" font-size="11">С ограничениями</text><text x="405" y="264">Тестовая среда</text><text x="405" y="282" fill="#9cc4d0" font-size="11">Тесты МЭ</text></g>
  
+ <path d="M361 137H493V349H400" fill="none" stroke="#74d9d8" stroke-width="2" stroke-dasharray="5 6"/>
+ <rect x="100" y="325" width="300" height="52" rx="10" fill="#12293d" stroke="#74d9d8"/>
+ <text x="250" y="346" fill="#e2f1f9" font-size="15" font-weight="650" text-anchor="middle">VPS мессенджера</text>
+ <text x="250" y="364" fill="#9cc4d0" font-size="11" text-anchor="middle">WireGuard · мониторинг · копии</text>
  </svg>
-  <p class="annotation">Для домашней сети и виртуальной тестовой среды действуют отдельные политики доступа.</p>
+  <p class="annotation">Для домашней сети и виртуальной лаборатории действуют отдельные правила доступа. Туннель к VPS используется для мониторинга и резервного копирования; доставка сообщений от него не зависит.</p>
  </div>
 </div></section>
 <section class="facts"><div class="wrap facts-grid">
@@ -62,7 +66,7 @@
  <p class="section-intro">Проекты связаны между собой: сети необходимы рабочие службы идентификации и DNS, а виртуальная лаборатория позволяет проверять изменения, не нарушая работу систем, от которых я завишу.</p></div>
  <div class="cards home-projects">
 <article class="card"><h3>BiXssenger: частный мессенджер</h3><p>Я развернул частный сервис Matrix, адаптировал Android-клиент и проверил QR-активацию, восстановление зашифрованной переписки, звонки, push-уведомления и целостность резервных копий.</p><div class="card-end"><a href="/ru/pages/bixssenger.html">Проект BiXssenger →</a></div></article>
-<article class="card"><h3>Производительность 10GbE и диагностика</h3><p>В тестах маршрутизации без движка инспекции получено 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Я исследовал потери в очередях, RX Misses и пределы инспекции трафика.</p><div class="card-end"><a href="/ru/pages/network-performance.html">Результаты измерений →</a></div></article>
+<article class="card"><h3>Производительность 10GbE и диагностика</h3><p>В тестах маршрутизации с остановленным движком Zenarmor я получил 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Исследовал потери в очередях, пропуски пакетов при приёме (RX Misses) и пределы производительности инспекции трафика.</p><div class="card-end"><a href="/ru/pages/network-performance.html">Результаты измерений →</a></div></article>
 <article class="card"><h3>Автоматизация шлюза и восстановление VPS-связи</h3><p>Отдельный двухстековый туннель, автоматическое восстановление WireGuard после перезагрузки, версионные патчи и постоянные лимиты мощности CPU.</p><div class="card-end"><a href="/ru/pages/gateway-automation.html">Восстановление шлюза →</a></div></article>
 
   <article class="card"><h3>Шлюз, маршрутизация и IPv6</h3><p>OPNsense обеспечивает сегментацию сети, WireGuard, Suricata и Zenarmor. Я также исследовал проблемы выбора исходного IPv6-адреса и трансляции префиксов.</p><p><a href="/ru/pages/wan-failover-recovery.html">Физическое переключение WAN и восстановление →</a></p><div class="card-end"><a href="/ru/pages/opnsense-ipv6.html">OPNsense и IPv6 →</a></div></article>

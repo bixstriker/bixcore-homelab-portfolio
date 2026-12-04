@@ -1,6 +1,6 @@
 {
   "page": "pages/network-performance.html",
-  "source_blob": "12dfcec3039c1d6bae50e6fe3e8226be4c084bfc",
+  "source_blob": "fb7a0cf038a32d93c67df65213b42e6d912595ff",
   "translations": {
     "10GbE routing and performance troubleshooting · BiXCore": "10GbE-Routing und systematische Leistungsanalyse · BiXCore",
     "Measured routing, inspection and direct-link performance on my Intel N305 gateway, with RSS, NetISR and flow-control troubleshooting.": "Gemessene Routing-, Inspektions- und Direktverbindungsleistung am Intel-N305-Gateway, mit Analyse von RSS, NetISR und Flow Control.",
@@ -14,7 +14,6 @@
     "At a target of 1.8 Gbit/s in each IPv6 direction, two 21-second worker stalls occurred. I captured the logs and a core dump and sent the evidence to vendor support. Support confirmed abnormal worker termination and escalated it to engineering. CPU saturation and memory pressure are possible contributing factors, not a proven cause. I stopped further disruptive stress testing.": "Bei einem Zielwert von 1,8 Gbit/s je IPv6-Richtung traten zwei 21 Sekunden lange Stillstände des Workers auf. Ich sicherte Protokolle und einen Core-Dump und übergab die Befunde dem Herstellersupport. Dieser bestätigte die ungewöhnliche Beendigung des Workers und leitete den Fall an die Entwicklung weiter. CPU-Auslastung und Speicherdruck sind mögliche Einflussfaktoren, keine nachgewiesene Ursache. Weitere störende Lasttests habe ich eingestellt.",
     "Following the dropped packets": "Den Paketverlusten auf den Grund gehen",
     "I compared NetISR queue-drop counters, NIC receive misses, pause frames, per-core utilization and worker process state rather than changing every tuning parameter at once. I raised the IPv4 and IPv6 queue limits to 4096. During a separate 1 Gbit/s per direction test, the gateway uplink recorded 511 additional receive misses in each of two runs.": "Ich habe NetISR-Warteschlangenverluste, Empfangsfehler am Netzwerkadapter, Pause-Frames, die Auslastung einzelner CPU-Kerne und den Zustand des Workers verglichen, statt sämtliche Parameter gleichzeitig zu verändern. Die Warteschlangenlimits für IPv4 und IPv6 habe ich auf 4096 erhöht. Bei einem separaten Test mit 1 Gbit/s je Richtung zählte der Gateway-Uplink in zwei Läufen jeweils 511 zusätzliche Receive Misses.",
-    "Enabling IEEE 802.3x Flow Control specifically on the gateway-to-switch link removed new receive misses and queue drops in repeat runs of 300 and 900 seconds, with no worker restart. I did not enable pause-frame handling globally. The result supports that link-specific change for the tested workload; it does not resolve the inspection-worker stalls.": "Die gezielte Aktivierung von IEEE 802.3x Flow Control auf der Verbindung zwischen Gateway und Switch führte bei Wiederholungen über 300 und 900 Sekunden zu keinen neuen Receive Misses oder Warteschlangenverlusten; der Worker wurde nicht neu gestartet. Pause-Frames habe ich nicht im gesamten Netz aktiviert. Der Befund stützt die Änderung an dieser Verbindung für die geprüfte Last, erklärt jedoch nicht die Stillstände des Inspektions-Workers.",
     "A direct link tells a different story": "Eine Direktverbindung zeigt ein anderes Bild",
     "To separate endpoint limitations from gateway behavior, I connected two Windows machines directly. With 4 RSS queues on each side and MTU 1500, the IPv6 duplex run reached 9.07 and 8.64 Gbit/s, or 17.71 Gbit/s combined. This is a separate direct-link test, not traffic routed through OPNsense.": "Um die Grenzen der Endgeräte vom Verhalten des Gateways zu trennen, habe ich zwei Windows-Rechner direkt verbunden. Mit jeweils 4 RSS-Warteschlangen und MTU 1500 erreichte der IPv6-Vollduplex-Test 9,07 und 8,64 Gbit/s, zusammen 17,71 Gbit/s. Das ist eine separate Messung der Direktverbindung, kein über OPNsense gerouteter Verkehr.",
     "Jumbo frames with MTU 9000 passed the packet-size checks but reduced the combined TCP result in these runs, so I returned to MTU 1500. File-copy tests also showed asymmetry. Storage, caching, client drivers and SMB behavior still need to be isolated before I can attribute it to a single component.": "Jumbo-Frames mit MTU 9000 bestanden die Paketgrößenprüfung, verringerten in diesen Läufen jedoch den TCP-Gesamtdurchsatz. Deshalb bin ich zu MTU 1500 zurückgekehrt. Auch beim Kopieren von Dateien zeigte sich eine Asymmetrie. Speicher, Caching, Client-Treiber und SMB-Verhalten müssen noch getrennt untersucht werden, bevor ich sie einer einzelnen Komponente zuschreiben kann.",
@@ -23,7 +22,6 @@
     "Test profile": "Testprofil",
     "Measured throughput": "Gemessener Durchsatz",
     "Conditions": "Bedingungen",
-    "Routing, inspection engine off": "Routing ohne Inspektions-Engine",
     "IPv4: 9.34 Gbit/s; IPv6: 9.25 Gbit/s": "IPv4: 9,34 Gbit/s; IPv6: 9,25 Gbit/s",
     "One-way, 8 streams, 90 seconds": "Eine Richtung, 8 Datenströme, 90 Sekunden",
     "Normal inspection, IPv4": "Normale Inspektion, IPv4",
@@ -36,6 +34,8 @@
     "9.07 + 8.64 = 17.71 Gbit/s": "9,07 + 8,64 = 17,71 Gbit/s",
     "Duplex; no gateway": "Vollduplex; ohne Gateway",
     "Earlier Netmap investigation →": "Frühere Netmap-Untersuchung →",
-    "Gateway maintenance and recovery →": "Gateway-Wartung und Wiederherstellung →"
+    "Gateway maintenance and recovery →": "Gateway-Wartung und Wiederherstellung →",
+    "Routing, Zenarmor engine stopped": "Routing bei gestoppter Zenarmor-Engine",
+    "After enabling IEEE 802.3x Flow Control specifically on the gateway-to-switch link, I recorded no further receive misses or queue drops in repeat runs of 300 and 900 seconds, and no worker restart. I did not enable pause-frame handling globally. The result supports that link-specific change for the tested workload; it does not resolve the inspection-worker stalls.": "Nachdem ich IEEE 802.3x Flow Control gezielt auf der Verbindung zwischen Gateway und Switch aktiviert hatte, traten bei Wiederholungstests über 300 und 900 Sekunden weder weitere Receive Misses noch verworfene Pakete in den Warteschlangen auf. Der Worker wurde nicht neu gestartet. Pause-Frames habe ich nicht im gesamten Netz aktiviert. Das bestätigt den Nutzen der Änderung für die geprüfte Last, erklärt jedoch nicht die Stillstände des Zenarmor-Workers."
   }
 }

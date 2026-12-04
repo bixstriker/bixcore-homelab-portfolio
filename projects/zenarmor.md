@@ -2,11 +2,11 @@
 
 ## What I already use
 
-I use Zenarmor for application and web-category filtering alongside OPNsense. I have tested a controlled category block on a client. Suricata is a separate IPS, and I have independently verified a controlled signature drop. Its current inspection path uses PF divert-to, not the Netmap interfaces that Zenarmor uses.
+I use Zenarmor for application and web-category filtering alongside OPNsense. I have tested a controlled category block on a client. In separate Suricata IPS tests, I independently verified a controlled signature drop. The tested Suricata configuration used PF divert-to rather than Zenarmor’s Netmap interfaces.
 
 ## Trying full TLS inspection with my own CA
 
-On 27 November I gained access to the advanced Zenarmor features and tried full TLS inspection on two selected websites, not on all traffic. I issued a dedicated subordinate inspection CA from my existing Windows AD CS enterprise root. The root private key remained on the CA server. The subordinate certificate had CA constraints, a zero path-length limit and the Server Authentication extended key usage. Its chain and revocation checks passed on Windows.
+On 27 November I gained access to the advanced Zenarmor features and tried full TLS inspection on two selected websites, not on all traffic. I issued a dedicated subordinate inspection CA from my existing Windows AD CS enterprise root. The root private key remained on the CA server. The subordinate certificate had CA constraints, a path length constraint of zero (no further non-self-issued intermediate CAs beneath it), and the Server Authentication extended key usage. Its chain and revocation checks passed on Windows.
 
 The first import failed because I had placed the certificates in the wrong order. After correcting that, the root, intermediate and corresponding intermediate key were accepted. I verified the actual CA used by the inspection engine instead of assuming that the certificate shown in one GUI field was the active issuer.
 

@@ -1,6 +1,6 @@
 {
   "page": "pages/about.html",
-  "source_blob": "c87007467164dca68b9d86363f0f26e21f8f5656",
+  "source_blob": "0aaf46f704db543898ff283d071521e3376e9b96",
   "translations": {
     "I'm Felix Bistriker. My work with security systems, IP video surveillance and networking, and the personal projects behind BiXCore.": "Я Феликс Бистрикер. Моя работа с системами безопасности, IP-видеонаблюдением и сетями, а также личные проекты BiXCore.",
     "About Felix Bistriker · BiXCore": "О Феликсе Бистрикере · BiXCore",
@@ -16,11 +16,10 @@
     "Master's degree": "Степень магистра",
     "Metalworking Technologies, with a research engineer qualification, from the National Technical University of Ukraine (Kyiv Polytechnic Institute).": "Технологии обработки металлов, квалификация инженера-исследователя, Национальный технический университет Украины (Киевский политехнический институт).",
     "Computer Systems and Networks": "Компьютерные системы и сети",
-    "Alongside my master's program, I also studied part-time at the Faculty of Informatics and Computer Engineering (FIOT) at Kyiv Polytechnic Institute, specializing in Computer Systems and Networks.": "Параллельно с магистратурой я учился заочно на факультете информатики и вычислительной техники (ФИВТ) Киевского политехнического института по направлению «Компьютерные системы и сети».",
     "Bachelor's degree": "Степень бакалавра",
     "Mechanical Engineering from the National Technical University of Ukraine (Kyiv Polytechnic Institute).": "Машиностроение, Национальный технический университет Украины (Киевский политехнический институт).",
     "Doctoral studies": "Аспирантура",
-    "I undertook PhD studies in high-voltage engineering and laser welding in 2016–2017. This was a period of doctoral study and research, not a completed PhD degree.": "В 2016–2017 годах я учился в аспирантуре по направлениям высоковольтной техники и лазерной сварки. Это был период обучения и исследований, а не завершённая степень PhD.",
+    "I undertook PhD studies in high-voltage engineering and laser welding in 2016–2017. This was a period of doctoral study and research, not a completed PhD degree.": "В 2016–2017 годах я учился в аспирантуре по направлениям высоковольтной техники и лазерной сварки. Это был период обучения и исследований, а не полученная степень PhD.",
     "Research experience": "Исследовательский опыт",
     "Earlier work as a research engineer involved engineering methods and equipment for demanding, safety-critical applications.": "Ранее я работал инженером-исследователем, занимаясь инженерными методами и оборудованием для сложных задач с повышенными требованиями к безопасности.",
     "Professional training": "Профессиональное обучение",
@@ -44,6 +43,9 @@
     "Where I want to take the lab": "Как я хочу развивать лабораторию",
     "I'd like to make BiXCore a useful record of how my networking skills develop. I want to explore more commercial firewall platforms, build an isolated Wi-Fi and NAC test environment, go further with IPv6 and recovery testing, and measure how traffic inspection tools such as Zenarmor perform under load.": "Я хочу, чтобы BiXCore отражал развитие моих знаний о сетевых технологиях. Планирую изучать другие коммерческие firewall-платформы, создать изолированную среду для испытаний Wi-Fi и NAC, продолжать тесты IPv6 и восстановления, а также измерить производительность средств инспекции трафика, таких как Zenarmor, под нагрузкой.",
     "See what's next →": "Посмотреть планы →",
-    "The recent BiXssenger project extends this lab into cloud operations and Android development. I adapted an existing open-source client, maintained signed updates and tested recovery of encrypted messages.": "Новый проект BiXssenger расширил лабораторию в сторону облачной инфраструктуры и Android-разработки. Я адаптировал существующий клиент с открытым исходным кодом, организовал подписанные обновления и проверил восстановление зашифрованных сообщений."
+    "The recent BiXssenger project extends this lab into cloud operations and Android development. I adapted an existing open-source client, maintained signed updates and tested recovery of encrypted messages.": "Новый проект BiXssenger расширил лабораторию в сторону облачной инфраструктуры и Android-разработки. Я адаптировал существующий клиент с открытым исходным кодом, организовал подписанные обновления и проверил восстановление зашифрованных сообщений.",
+    "Alongside my master's program, I also studied in a correspondence program at the Faculty of Informatics and Computer Engineering (FIOT) at Kyiv Polytechnic Institute, specializing in Computer Systems and Networks.": "Параллельно с магистратурой я учился заочно на факультете информатики и вычислительной техники (ФИВТ) Киевского политехнического института по направлению «Компьютерные системы и сети».",
+    "Cloud services and Android development": "Облачные сервисы и разработка под Android",
+    "Private VPS operations, Docker, Caddy, Matrix Synapse, PostgreSQL, Flutter client adaptation, signed Android releases and encrypted backup recovery.": "Эксплуатация частного VPS, Docker, Caddy, Matrix Synapse, PostgreSQL, адаптация клиента Flutter, подписанные релизы Android и восстановление из зашифрованных резервных копий."
   }
 }

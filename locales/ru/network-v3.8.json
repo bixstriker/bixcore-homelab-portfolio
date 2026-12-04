@@ -152,7 +152,7 @@
     "R.6": "R.6",
     "WAN streaming and separate Windscribe port-check endpoint": "Стриминг через WAN и отдельный endpoint проверки порта Windscribe",
     "Current paths documented; earlier live LTE/VPN recovery verified": "Текущие пути описаны; раннее реальное восстановление LTE/VPN проверено",
-    "NAS watchdog": "NAS watchdog",
+    "NAS watchdog": "служба мониторинга на NAS",
     "S": "S",
     "RADIUS Control gateway helpers and Omada pilot": "RADIUS Control helpers шлюза и пилот Omada",
     "Earlier v0.10.7.3 checkpoint; stable v1.0.1 and later tested v1.0.2 helper acceptance": "Ранний v0.10.7.3; стабильный v1.0.1 и поздняя испытанная приёмка helpers v1.0.2",

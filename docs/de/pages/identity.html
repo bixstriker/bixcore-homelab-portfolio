@@ -35,7 +35,7 @@
 <p class="lede">Ich wollte, dass Geräte sich mit Zertifikaten identifizieren, statt ein gemeinsames WLAN-Passwort zu verwenden. Dafür mussten Active Directory, die Zertifizierungsstelle und FreeRADIUS mit unterschiedlichen Clientsystemen zusammenarbeiten.</p>
 <div class="article">
 <h2>Der Aufbau</h2>
-<div class="two-col"><div class="mini-card"><h3>Verzeichnisdienste</h3><p>Zwei Windows Server 2025-Domänencontroller stellen replizierte Active-Directory- und DNS-Dienste einschließlich LDAPS für Verzeichnisabfragen bereit.</p></div><div class="mini-card"><h3>Zertifikate und RADIUS</h3><p>Eine Enterprise-CA stellt Gerätezertifikate aus. FreeRADIUS prüft das Zertifikat und wendet die Netzwerkzugangsrichtlinie an. Die beiden UniFi-APs und der getestete Omada-Switch nutzen separate RadSec-Transportzertifikate und TLS 1.3 für die Verbindung zum Proxy. <a href="/de/pages/radsec-mtls.html">Umstellung auf RadSec →</a></p></div></div>
+<div class="two-col"><div class="mini-card"><h3>Verzeichnisdienste</h3><p>Zwei Domänencontroller mit Windows Server 2025 stellen replizierte Active-Directory- und DNS-Dienste einschließlich LDAPS für Verzeichnisabfragen bereit.</p></div><div class="mini-card"><h3>Zertifikate und RADIUS</h3><p>Eine Enterprise-CA stellt Gerätezertifikate aus. FreeRADIUS prüft das Zertifikat und wendet die Netzwerkzugangsrichtlinie an. Die beiden UniFi-APs und der getestete Omada-Switch nutzen separate RadSec-Transportzertifikate und TLS 1.3 für die Verbindung zum Proxy. <a href="/de/pages/radsec-mtls.html">Umstellung auf RadSec →</a></p></div></div>
 <h2>Was bei den Tests funktionierte</h2>
 <ul>
 <li><strong>EAP-TLS über LAN und WLAN:</strong> Unterstützte Clients authentifizierten sich mit verwalteten Zertifikaten.</li>

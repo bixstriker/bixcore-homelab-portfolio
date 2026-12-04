@@ -1,13 +1,13 @@
 {
   "page": "pages/opnsense.html",
-  "source_blob": "fa5a6f3fc7a1cabf73eb8fbe41c3ee69e0cd86e5",
+  "source_blob": "b4bf658cb7ff8f7051883db9b9cb780965fd0d52",
   "translations": {
     "My OPNsense gateway: network design, IPv6 routing, firewall tests and WireGuard remote access.": "Мой шлюз OPNsense: архитектура сети, маршрутизация IPv6, тесты firewall и удалённый доступ WireGuard.",
     "OPNsense and IPv6 · BiXCore": "OPNsense и IPv6 · BiXCore",
     "/ Network security": "/ Сетевая безопасность",
     "FIREWALL / IPV6 / REMOTE ACCESS": "FIREWALL / IPV6 / УДАЛЁННЫЙ ДОСТУП",
     "OPNsense and IPv6": "OPNsense и IPv6",
-    "OPNsense is the main gateway for my home network. Alongside everyday routing and firewall rules, it handles WireGuard, Suricata, Zenarmor and the certificate-based network access setup.": "OPNsense — основной шлюз моей домашней сети. Помимо обычной маршрутизации и правил firewall он обеспечивает WireGuard, Suricata, Zenarmor и сетевой доступ по сертификатам.",
+    "OPNsense is the main gateway for my home network. Alongside everyday routing and firewall rules, it handles WireGuard, Suricata, Zenarmor and the certificate-based network access setup.": "OPNsense — основной шлюз моей домашней сети. Помимо обычной маршрутизации и правил межсетевого экрана он обеспечивает WireGuard, Suricata, Zenarmor и сетевой доступ по сертификатам.",
     "How the network is organized": "Как устроена сеть",
     "The gateway runs on an Intel N305 appliance with 10GbE interfaces. I use separate network segments for trusted clients, guest access and the firewall lab. FreeRADIUS ties supported wired and wireless connections to the certificate infrastructure.": "Шлюз работает на Intel N305 с интерфейсами 10GbE. Я использую отдельные сегменты для доверенных клиентов, гостевого доступа и лаборатории firewall. FreeRADIUS связывает поддерживаемые проводные и беспроводные подключения с инфраструктурой сертификатов.",
     "The interesting part has been keeping IPv4 and IPv6 behavior consistent. A dual-stack connection can appear healthy while the two protocols take different paths or fail for different reasons.": "Особенно интересно было добиться согласованной работы IPv4 и IPv6. Dual-Stack-соединение может выглядеть исправным, хотя два протокола идут разными путями или отказывают по разным причинам.",
@@ -32,7 +32,7 @@
     "Read the Zenarmor test plan →": "План тестов Zenarmor →",
     "More about the network setup →": "Подробнее об устройстве сети →",
     "December maintenance and the new VPS tunnel": "Декабрьское обслуживание и новый туннель VPS",
-    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, startup persistence and automatic recovery of the separate WireGuard tunnel to the VPS after reboot. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение настроек при загрузке и автоматическое восстановление отдельного туннеля WireGuard к VPS после перезагрузки. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит.",
-    "The recovery controller and upgrade checks →": "Контроллер восстановления и проверки обновления →"
+    "The recovery controller and upgrade checks →": "Контроллер восстановления и проверки обновления →",
+    "The physical gateway now runs OPNsense 26.7.10p2. I checked local patches, configuration persistence across reboots and automatic recovery of the separate WireGuard tunnel to the VPS. This is distinct from the November physical WAN failover tests; a physical transition of the new tunnel remains open.": "Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение конфигурации после перезагрузок и автоматическое восстановление отдельного туннеля WireGuard к VPS. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит."
   }
 }

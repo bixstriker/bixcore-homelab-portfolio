@@ -69,7 +69,7 @@ I'd like to try licensed versions of Palo Alto VM-Series, Juniper vSRX, Check Po
 
 ## The 4 December 2026 maintenance checkpoint
 
-The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
+Updated 4 December 2026: the lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
 
 For VyOS I restored system DNS, verified the signed image, retained the earlier 2026.03 image and checked SSH, DNS, interface and routing state after reboot. The client DHCP, DNS, internet and RDP tests remain open after this upgrade.
 

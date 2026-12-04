@@ -7,7 +7,7 @@
     "/ TACACS+": "/ TACACS+",
     "SWITCH ADMINISTRATION / ACTIVE DIRECTORY / AAA": "SWITCH-ADMINISTRATION / ACTIVE DIRECTORY / AAA",
     "TACACS+ for Switch Administration": "TACACS+ für die Switch-Administration",
-    "I wanted to use directory accounts for managing my switches, while keeping administrative privileges and recovery access under control. The interesting part turned out to be what happened when the TACACS+ service was unavailable.": "Ich wollte Verzeichniskonten für die Switch-Verwaltung nutzen und zugleich administrative Rechte und Recovery-Zugang kontrollieren. Besonders interessant wurde das Verhalten bei nicht verfügbarem TACACS+-Dienst.",
+    "I wanted to use directory accounts for managing my switches, while keeping administrative privileges and recovery access under control. The interesting part turned out to be what happened when the TACACS+ service was unavailable.": "Ich wollte Verzeichniskonten für die Switch-Verwaltung nutzen und zugleich administrative Rechte und Notfallzugang kontrollieren. Besonders interessant wurde das Verhalten bei nicht verfügbarem TACACS+-Dienst.",
     "How I put it together": "Wie ich den Aufbau umgesetzt habe",
     "I already use RADIUS and certificates for network clients, but switch administrator login is a different kind of access. I deployed": "Für Netzwerkclients nutze ich bereits RADIUS und Zertifikate. Switch-Administratoranmeldungen sind jedoch ein anderer Zugriffstyp. Ich stellte",
     "tac_plus-ng": "tac_plus-ng",

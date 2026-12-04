@@ -32,7 +32,7 @@
 <p class="breadcrumb"><a href="/ru/">Главная</a> / <a href="/ru/pages/work-index.html">Проекты</a> / Сетевая безопасность</p>
 <p class="kicker">FIREWALL / IPV6 / УДАЛЁННЫЙ ДОСТУП</p>
 <h1>OPNsense и IPv6</h1>
-<p class="lede">OPNsense — основной шлюз моей домашней сети. Помимо обычной маршрутизации и правил firewall он обеспечивает WireGuard, Suricata, Zenarmor и сетевой доступ по сертификатам.</p>
+<p class="lede">OPNsense — основной шлюз моей домашней сети. Помимо обычной маршрутизации и правил межсетевого экрана он обеспечивает WireGuard, Suricata, Zenarmor и сетевой доступ по сертификатам.</p>
 <div class="article">
 <h2>Как устроена сеть</h2>
 <p>Шлюз работает на Intel N305 с интерфейсами 10GbE. Я использую отдельные сегменты для доверенных клиентов, гостевого доступа и лаборатории firewall. FreeRADIUS связывает поддерживаемые проводные и беспроводные подключения с инфраструктурой сертификатов.</p>
@@ -50,5 +50,5 @@
 <p>В ходе <a href="/ru/pages/wan-failover-recovery.html">физических тестов WAN failover и восстановления</a> были подтверждены оба переключения WAN и автоматическое восстановление VPN. Мои <a href="/ru/pages/zenarmor-multicore.html">эксперименты с Zenarmor Multi-Core</a> выявили проблемы стабильности вместо достоверного сравнения пропускной способности.</p>
 <p><a class="source-link" href="/ru/pages/zenarmor.html">План тестов Zenarmor →</a>   <a class="source-link" href="/ru/pages/opnsense-ipv6.html">Подробнее об устройстве сети →</a></p>
 <section id="december-recovery"><h2>Декабрьское обслуживание и новый туннель VPS</h2>
-<p>Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение настроек при загрузке и автоматическое восстановление отдельного туннеля WireGuard к VPS после перезагрузки. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит.</p></section>
+<p>Физический шлюз теперь работает на OPNsense 26.7.10p2. Я проверил локальные патчи, сохранение конфигурации после перезагрузок и автоматическое восстановление отдельного туннеля WireGuard к VPS. Это отдельный сценарий от ноябрьских физических тестов WAN; физическое переключение нового туннеля ещё предстоит.</p></section>
 <p><a href="/ru/pages/gateway-automation.html">Контроллер восстановления и проверки обновления →</a></p></div><hr class="rule"><p><a class="button secondary" href="/ru/pages/work-index.html">← Все проекты</a></p></main><footer class="footer"><div class="wrap footer-inner"><span>BiXCore · Личная лаборатория сетей и IT-безопасности</span><span>OPNsense · Windows Server · Proxmox · PKI</span></div></footer></body></html>

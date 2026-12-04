@@ -36,7 +36,7 @@
 <div class="article">
 <h2>Updates und persistente Konfiguration</h2>
 <p>Meine Prüfungen nach Updates umfassen Internet-Routing, DHCP und DNS, IPv6-Delegation, FreeRADIUS und Zertifikatswiderruf, Gastportal, LLDP, WireGuard, Suricata und Zenarmor. Wo sinnvoll, vergleiche ich Dienststatus mit realem Clientverhalten oder Gateway-Zustand.</p>
-<p>Ein gewöhnliches OPNsense-Konfigurationsbackup enthält nicht alle eigenen Hooks, Cronjobs oder NAS-Abhängigkeiten. Ich führe eine separate Recovery-Liste für RADIUS- und CRL-Updates, LLDP-Einstellungen, dynamische Portal-Einträge und weitere lokale Automatisierung.</p>
+<p>Ein gewöhnliches OPNsense-Konfigurationsbackup enthält nicht alle eigenen Hooks, Cronjobs oder NAS-Abhängigkeiten. Ich führe eine separate Wiederherstellungsliste für RADIUS- und CRL-Updates, LLDP-Einstellungen, dynamische Portal-Einträge und weitere lokale Automatisierung.</p>
 <h2>Das OPNsense-Update vom 6. November</h2>
 <p>Ich aktualisierte das Hauptgateway auf OPNsense 26.7.8_2 und prüfte es nach dem Neustart. Eigene Dienst-Hooks und geplante Aufgaben blieben erhalten, darunter FreeRADIUS/CRL, WAN-IPv6-Wiederherstellung, Portal-Updates und LLDP-Einstellungen. Ich prüfte laufende Dienste und relevante gespeicherte Konfiguration, statt allein der Versionsnummer zu vertrauen.</p>
 <p>Mein Vodafone-LTE-Vodafone-Failover einschließlich VPN-Wiederherstellung hatte einen separaten realen Test am 5. November bestanden. Am 6. November wiederholte ich diesen erzwungenen Failover nicht; die beiden Beobachtungen bleiben getrennt.</p>
