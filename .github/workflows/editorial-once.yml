@@ -1,0 +1,27 @@
+name: Build editorial portfolio candidate
+on:
+  push:
+    branches: [portfolio-editorial-final-04]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/editorial-final-once.py
+      - run: |
+          python3 tools/localize.py --require-complete --output "$RUNNER_TEMP/editorial-release"
+          cp -a "$RUNNER_TEMP/editorial-release/." docs/
+          diff -qr "$RUNNER_TEMP/editorial-release" docs
+          python3 security/release_check.py
+      - run: |
+          git config user.name "Felix Bistriker"
+          git config user.email "212264745+bixstriker@users.noreply.github.com"
+          git add site-source locales docs projects notes inventory diagrams README.md security
+          git commit -m "Refine multilingual editorial quality and correct portfolio metadata"
+          git push origin HEAD:portfolio-editorial-final-04
