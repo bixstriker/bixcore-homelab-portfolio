@@ -1,6 +1,6 @@
 {
   "page": "pages/work-index.html",
-  "source_blob": "ea78439c48e6865d614f6963289e68773292931f",
+  "source_blob": "6f25454b3a1216c7352432755aac75fc281e6479",
   "translations": {
     "Projects and Technical Notes · BiXCore": "Проекты и технические заметки · BiXCore",
     "BiXCore Lab": "BiXCore Lab",
@@ -54,13 +54,13 @@
     "PacketFence: my first NAC lab": "PacketFence: моя первая лаборатория NAC",
     "Inline L2 guest registration, the IPSet and DNS fixes, and tested access revocation.": "Гостевая регистрация Inline L2, исправления IPSet и DNS, проверенный отзыв доступа.",
     "PhyLan1: real Ethernet tests": "PhyLan1: испытания через реальный Ethernet",
-    "One external laptop can reach the LAN of exactly one running firewall VM.": "Один внешний ноутбук может подключаться к LAN ровно одной работающей firewall VM.",
+    "One external laptop can reach the LAN of exactly one running firewall VM.": "Один внешний ноутбук может подключаться к LAN ровно одной работающей виртуальных межсетевых экранов.",
     "Proxmox host, UEFI Dual Boot, ZFS and directory integration": "Хост Proxmox, UEFI Dual Boot, ZFS и интеграция каталога",
     "Dual boot, host networking, storage migration and directory-based login.": "Dual Boot, сеть хоста, миграция хранилища и вход через каталог.",
     "Firewall laboratory — initial case study": "Лаборатория firewall — первый практический пример",
     "The virtual lab layout, client VMs and first routing and NAT tests.": "Устройство виртуальной лаборатории, клиентские VM и первые тесты маршрутизации и NAT.",
     "12 router/firewall platforms": "12 платформ маршрутизаторов и firewall",
-    "Thirteen firewall VMs across twelve platforms, from MikroTik, pfSense and FortiGate to OpenFW and two independent OPNsense guests. The first real-laptop tests covered eleven of these instances.": "Тринадцать firewall VM на двенадцати платформах, от MikroTik, pfSense и FortiGate до OpenFW и двух независимых OPNsense. Первые испытания с реальным ноутбуком охватывали одиннадцать экземпляров.",
+    "Thirteen firewall VMs across twelve platforms, from MikroTik, pfSense and FortiGate to OpenFW and two independent OPNsense guests. The first real-laptop tests covered eleven of these instances.": "Тринадцать виртуальных межсетевых экранов на двенадцати платформах, от MikroTik, pfSense и FortiGate до OpenFW и двух независимых OPNsense. Первые испытания с реальным ноутбуком охватывали одиннадцать экземпляров.",
     "Intel iGPU passthrough, EDID and KRDP": "Intel iGPU passthrough, EDID и KRDP",
     "GPU passthrough, a display-resolution problem and remote desktop troubleshooting.": "GPU passthrough, проблема разрешения экрана и диагностика удалённого рабочего стола.",
     "Common tests, isolation boundaries and recovery": "Общие испытания, границы изоляции и восстановление",
@@ -84,12 +84,12 @@
     "BiXssenger: private messaging": "BiXssenger: частный мессенджер",
     "I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.": "Я развернул частный сервис Matrix, адаптировал Android-клиент и проверил QR-активацию, восстановление зашифрованной переписки, звонки, push-уведомления и целостность резервных копий.",
     "10GbE performance and diagnostics": "Производительность 10GbE и диагностика",
-    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.": "В тестах маршрутизации без движка инспекции получено 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Я исследовал потери в очередях, RX Misses и пределы инспекции трафика.",
     "Gateway automation and VPS recovery": "Автоматизация шлюза и восстановление VPS-связи",
     "A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.": "Отдельный двухстековый туннель, автоматическое восстановление WireGuard после перезагрузки, версионные патчи и постоянные лимиты мощности CPU.",
     "Explore my networking, identity, Proxmox, private messaging, performance and infrastructure projects in BiXCore.": "Проекты BiXCore по сетям, управлению идентификацией, Proxmox, частному мессенджеру, производительности и инфраструктуре.",
     "Network Infrastructure v3.46": "Network Infrastructure v3.46",
     "Proxmox Master v1.16 index": "Указатель Proxmox Master v1.16",
-    "Updated 4 December 2026: 18 VMs, Proxmox 9.3.1, current version register, VyOS and OpenWISP maintenance, and the open IPv6-only router test.": "Обновлено 4 декабря 2026 года: 18 VM, Proxmox 9.3.1, актуальный реестр версий, обслуживание VyOS и OpenWISP, незавершённый тест маршрутизатора в IPv6-only сети."
+    "Updated 4 December 2026: 18 VMs, Proxmox 9.3.1, current version register, VyOS and OpenWISP maintenance, and the open IPv6-only router test.": "Обновлено 4 декабря 2026 года: 18 VM, Proxmox 9.3.1, актуальный реестр версий, обслуживание VyOS и OpenWISP, незавершённый тест маршрутизатора в IPv6-only сети.",
+    "Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the Zenarmor engine stopped. I investigated queue drops, receive misses and the limits of traffic inspection.": "В тестах маршрутизации с остановленным движком Zenarmor я получил 9,34 Гбит/с по IPv4 и 9,25 Гбит/с по IPv6. Исследовал потери в очередях, пропуски пакетов при приёме (RX Misses) и пределы производительности инспекции трафика."
   }
 }

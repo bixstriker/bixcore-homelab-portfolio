@@ -2,10 +2,10 @@
 
 These are the 44 chapters and four appendices from my current Proxmox working notes, including earlier setup work, the storage migration and newer firewall experiments.
 
-Updated 26 November 2026: the 18-VM lab now runs Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.
+At the 26 November 2026 checkpoint, the 18-VM lab ran Proxmox VE 9.3.1 on Debian 13.8. I checked the host reboot, storage, KDE/MikroTik client path and Taranac maintenance. The IPv6-only WAN and DHCPv6-PD test of the independent OPNsense clone remains open. The older chapters record their own dated observations, and this index keeps its original URL.
 
 
-The lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
+Updated 4 December 2026: the lab still contains 18 VMs and 12 distinct router/firewall platforms. The current version register records RouterOS 7.25.2, pfSense CE 2.9.2, SFOS 23.0 GA, VyOS 2026.11 Scutum, virtual OPNsense 26.7.10_3, OpenFW 4.6.0 and OpenWISP 26.09.5. Some versions were confirmed by me as the operator rather than by a fresh functional test.
 
 | Section | Work | Status | Read more |
 | --- | --- | --- | --- |

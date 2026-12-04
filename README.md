@@ -7,7 +7,7 @@ I built BiXCore as a personal network and security lab. It lets me explore OPNse
 ## What I've worked on
 
 - **[BiXssenger: private messaging](projects/bixssenger.md):** I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.
-- **[10GbE performance and diagnostics](projects/network-performance.md):** Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.
+- **[10GbE performance and diagnostics](projects/network-performance.md):** Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the Zenarmor engine stopped. I investigated queue drops, receive misses and the limits of traffic inspection.
 - **[Gateway automation and VPS recovery](projects/gateway-automation.md):** A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.
 
 - **Routing and firewalls:** OPNsense, IPv6, WireGuard, VLANs, Suricata and Zenarmor, including a [working IPv6-only VLAN](projects/ipv6-only-lab.md) with DNS64/NAT64, [physical WAN failover and recovery](projects/wan-failover-recovery.md), and a [controlled TLS inspection pilot](projects/zenarmor.md).

@@ -40,7 +40,7 @@
  </div>
  <div class="hero-graphic" aria-label="Simplified diagram of the home network">
   <div class="graphic-caption"><span>NETWORK OVERVIEW</span><span class="signal">OPNsense gateway</span></div>
-  <svg class="graphic-svg" viewBox="0 0 500 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">Overview of the BiXCore network</title><desc id="diagram-desc">Primary internet and LTE backup connect to OPNsense, which separates the trusted, guest and virtual test environments.</desc>
+  <svg class="graphic-svg" viewBox="0 0 500 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">Overview of the BiXCore network</title><desc id="diagram-desc">Primary internet and LTE backup connect to OPNsense, which separates the trusted, guest and virtual test environments. A separate WireGuard tunnel connects the messaging VPS to monitoring and backups.</desc>
  <g stroke="#476d80" stroke-width="2" fill="none"><path d="M128 64V82H250V104"/><path stroke="#74d9d8" stroke-dasharray="5 6" d="M372 64V82H250"/><path d="M250 169V218"/><path d="M96 218H404"/><path d="M96 218V238"/><path d="M250 218V238"/><path d="M404 218V238"/><path stroke="#74d9d8" stroke-dasharray="5 6" d="M250 170C240 191 130 171 105 238"/></g>
  <rect x="34" y="18" width="188" height="46" rx="9" fill="#12293d" stroke="#4c6b7b"/><text x="128" y="46" fill="#cddfea" font-size="15" font-weight="600" text-anchor="middle">Primary internet</text>
  <rect x="278" y="18" width="188" height="46" rx="9" fill="#12293d" stroke="#4c6b7b"/><text x="372" y="46" fill="#cddfea" font-size="15" font-weight="600" text-anchor="middle">LTE backup</text>
@@ -48,8 +48,12 @@
  <g fill="#11283a" stroke="#456477"><rect x="14" y="238" width="162" height="61" rx="11"/><rect x="188" y="238" width="124" height="61" rx="11"/><rect x="324" y="238" width="162" height="61" rx="11"/></g>
  <g fill="#e2f1f9" font-size="15" font-weight="650" text-anchor="middle"><text x="95" y="264">Trusted network</text><text x="95" y="282" fill="#9cc4d0" font-size="11">PKI · EAP-TLS · RadSec</text><text x="250" y="264">Guests</text><text x="250" y="282" fill="#9cc4d0" font-size="11">Restricted</text><text x="405" y="264">Virtual lab</text><text x="405" y="282" fill="#9cc4d0" font-size="11">Firewall tests</text></g>
  
+ <path d="M361 137H493V349H400" fill="none" stroke="#74d9d8" stroke-width="2" stroke-dasharray="5 6"/>
+ <rect x="100" y="325" width="300" height="52" rx="10" fill="#12293d" stroke="#74d9d8"/>
+ <text x="250" y="346" fill="#e2f1f9" font-size="15" font-weight="650" text-anchor="middle">Messaging VPS</text>
+ <text x="250" y="364" fill="#9cc4d0" font-size="11" text-anchor="middle">WireGuard · Monitoring · Backups</text>
  </svg>
-  <p class="annotation">The home network and the virtual test environment have separate access policies.</p>
+  <p class="annotation">The home network and virtual lab have separate access policies. The VPS tunnel carries monitoring and backup traffic; chat delivery is independent of it.</p>
  </div>
 </div></section>
 <section class="facts"><div class="wrap facts-grid">
@@ -62,7 +66,7 @@
  <p class="section-intro">The projects are connected: the network needs working identity and DNS services, and the virtual lab gives me somewhere to test changes without disturbing the systems I rely on.</p></div>
  <div class="cards home-projects">
 <article class="card"><h3>BiXssenger: private messaging</h3><p>I built a private Matrix service, adapted its Android client and tested QR activation, encrypted recovery, calls, push notifications and backup integrity.</p><div class="card-end"><a href="/pages/bixssenger.html">The BiXssenger project →</a></div></article>
-<article class="card"><h3>10GbE performance and diagnostics</h3><p>Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the inspection engine off. I investigated queue drops, receive misses and the limits of traffic inspection.</p><div class="card-end"><a href="/pages/network-performance.html">Performance results →</a></div></article>
+<article class="card"><h3>10GbE performance and diagnostics</h3><p>Routing tests reached 9.34 Gbit/s on IPv4 and 9.25 Gbit/s on IPv6 with the Zenarmor engine stopped. I investigated queue drops, receive misses and the limits of traffic inspection.</p><div class="card-end"><a href="/pages/network-performance.html">Performance results →</a></div></article>
 <article class="card"><h3>Gateway automation and VPS recovery</h3><p>A separate dual-stack tunnel, automatic WireGuard recovery after reboot, version-aware patches and persistent CPU power limits.</p><div class="card-end"><a href="/pages/gateway-automation.html">Gateway recovery →</a></div></article>
 
   <article class="card"><h3>Gateway, routing and IPv6</h3><p>OPNsense handles network separation, WireGuard, Suricata and Zenarmor. I have also worked through IPv6 source-address and prefix-translation problems.</p><p><a href="/pages/wan-failover-recovery.html">Physical WAN failover and recovery →</a></p><div class="card-end"><a href="/pages/opnsense-ipv6.html">OPNsense and IPv6 →</a></div></article>

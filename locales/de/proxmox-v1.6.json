@@ -124,7 +124,7 @@
     "overrides earlier ideas about which VM number would be allocated to which firewall distribution.": "hat Vorrang vor früheren Ideen zur Zuordnung von VM-Nummern zu Firewall-Distributionen.",
     "A previous storage arrangement was replaced by a": "Ein früherer Speicheraufbau wurde durch einen",
     "single-disk": "Einzelfestplatten-",
-    "ZFS pool after documented health observations. Storage migration and snapshots are not high availability or a proved external recovery plan.": "ZFS-Pool nach dokumentierten Zustandsbefunden ersetzt. Speichermigration und Snapshots sind weder Hochverfügbarkeit noch ein nachgewiesener externer Recovery-Plan.",
+    "ZFS pool after documented health observations. Storage migration and snapshots are not high availability or a proved external recovery plan.": "ZFS-Pool nach dokumentierten Zustandsbefunden ersetzt. Speichermigration und Snapshots sind weder Hochverfügbarkeit noch ein nachgewiesener externer Wiederherstellungsplan.",
     "Earlier virtual graphics paths are superseded by a later passthrough/EDID/KRDP solution. The final result does not prove all remote frames are hardware-encoded.": "Frühere virtuelle Grafikpfade wurden durch die spätere Passthrough-/EDID-/KRDP-Lösung ersetzt. Das Endergebnis belegt nicht, dass alle Remote-Frames hardwarekodiert werden.",
     "Additional IPv6-only upstreams, physical test AP clients and broad performance comparisons are": "Weitere reine IPv6-Upstreams, physische Test-AP-Clients und umfassende Leistungsvergleiche sind",
     "planned": "geplant",

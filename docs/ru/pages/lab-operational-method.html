@@ -6,15 +6,15 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07101b">
-  <meta name="description" content="Как я тестирую виртуальные firewall в Proxmox: от WAN и DHCP до NAT, изоляции и восстановления.">
-  <title>Как я тестирую firewall в Proxmox · BiXCore</title>
+  <meta name="description" content="Как я тестирую виртуальные межсетевые экраны в Proxmox: от WAN и DHCP до NAT, изоляции и восстановления.">
+  <title>Как я тестирую межсетевые экраны в Proxmox · BiXCore</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://lab.bixcore.de/ru/pages/lab-operational-method.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BiXCore">
-  <meta property="og:title" content="Как я тестирую firewall в Proxmox · BiXCore">
-  <meta property="og:description" content="Как я тестирую виртуальные firewall в Proxmox: от WAN и DHCP до NAT, изоляции и восстановления.">
+  <meta property="og:title" content="Как я тестирую межсетевые экраны в Proxmox · BiXCore">
+  <meta property="og:description" content="Как я тестирую виртуальные межсетевые экраны в Proxmox: от WAN и DHCP до NAT, изоляции и восстановления.">
   <meta property="og:url" content="https://lab.bixcore.de/ru/pages/lab-operational-method.html">
   <meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="de" href="https://lab.bixcore.de/de/pages/lab-operational-method.html">
@@ -31,7 +31,7 @@
   </div></header><main id="main" class="wrap subpage">
 <p class="breadcrumb"><a href="/ru/">Главная</a> / <a href="/ru/pages/work-index.html">Проекты</a> / Proxmox</p>
 <p class="kicker">ТЕСТИРОВАНИЕ / ДИАГНОСТИКА / ВОССТАНОВЛЕНИЕ</p>
-<h1>Как я тестирую firewall в Proxmox</h1>
+<h1>Как я тестирую межсетевые экраны в Proxmox</h1>
 <p class="lede">Устанавливая новый firewall, я не пытаюсь сразу проверить все функции. Начинаю с рабочего WAN и LAN, проверяю их с клиента и затем расширяю тесты. Повторение одних и тех же шагов облегчает сравнение продуктов.</p>
 <div class="article">
 <h2>Первый цикл тестов</h2>
@@ -41,7 +41,7 @@
 <li><strong>LAN:</strong> подключение Windows или Linux VM, проверка DHCP/DNS и маршрута по умолчанию.</li>
 <li><strong>NAT и проброс:</strong> проверка исходящих соединений, затем выбранный проброс RDP или сервисного порта в качестве простого входящего теста.</li>
 <li><strong>Политики:</strong> проверка трафика, который должен проходить или блокироваться. Негативные проверки ещё не завершены для каждой платформы.</li>
-<li><strong>Восстановление:</strong> фиксация изменений после перезапуска firewall или восстановления snapshot вместо предположения о постоянстве текущего состояния.</li>
+<li><strong>Восстановление:</strong> фиксация изменений после перезапуска firewall или восстановления из снимка состояния вместо предположения о постоянстве текущего состояния.</li>
 </ol>
 <h2>Что вызвало затруднения</h2>
 <p>Ранняя <a href="/ru/pages/notes.html#lab">проблема DHCP на WAN лаборатории</a> потребовала проверок коммутатора, шлюза, Linux bridge и сетевой карты гостя. При <a href="/ru/pages/notes.html#ipfire">настройке IPFire</a> WAN сначала был подключён к неправильному виртуальному bridge. Состояние хранилища и <a href="/ru/pages/notes.html#gpu">проблемы графики KDE</a> также стали отдельными исследованиями.</p>
@@ -57,7 +57,7 @@
 <tr><td>Восстановление</td><td>Поведение после перезапуска, резервное копирование конфигурации и восстановление функций</td></tr>
 </tbody></table></div>
 <h2>Тестирование с реальным Ethernet-ноутбуком</h2>
-<p>Теперь я использую <a href="/ru/pages/phylan1.html">выделенный физический порт лаборатории</a> для подключения внешнего ноутбука к виртуальному LAN выбранного firewall. Hookscript Proxmox отключает соединение, когда работают две или более firewall VM; я проверил это с двумя и тремя гостями. Также проверил интернет и проброс RDP для всех одиннадцати платформ с доступным путём ноутбука. Это не заменяет негативных проверок изоляции.</p>
+<p>Теперь я использую <a href="/ru/pages/phylan1.html">выделенный физический порт лаборатории</a> для подключения внешнего ноутбука к виртуальному LAN выбранного firewall. Hookscript Proxmox отключает соединение, когда работают две или более виртуальных межсетевых экранов; я проверил это с двумя и тремя гостями. Также проверил интернет и проброс RDP для всех одиннадцати платформ с доступным путём ноутбука. Это не заменяет проверок блокировки запрещённых соединений.</p>
 <h2>Будущая тестовая среда</h2>
 <p>Теперь у меня есть <a href="/ru/pages/ipv6-only-lab.html">IPv6-only upstream</a> с работающими физическими клиентами Windows и Android по Wi-Fi. Делегирование префикса виртуальному firewall ещё предстоит. Также хочу отдельную физическую тестовую точку доступа для PacketFence, EAP-TLS и других экспериментов NAC без изменения обычного корпоративного Wi-Fi. Оценка коммерческих firewall также входит в <a href="/ru/pages/roadmap.html">планы</a> с учётом условий пробного периода и лицензирования.</p>
 <p><a class="source-link" href="/ru/pages/virtual-firewall-platforms.html">Уже испытанные платформы firewall →</a>   <a class="source-link" href="/ru/pages/notes.html">Другие заметки по диагностике →</a></p>

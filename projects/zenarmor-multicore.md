@@ -14,7 +14,7 @@ A repeating kernel stack included `generic_mbuf_dtor`, `mb_free_ext` and `iflib_
 
 ## Returning to the working mode
 
-I returned to routed Emulated Netmap with multi-core disabled. The two logical worker mappings cover separate interfaces; they are not evidence that multi-core inspection is enabled. Suricata remains separate on PF divert-to. I restored the intended Netmap ring size through the OPNsense tunables interface and checked the allocated buffer pool.
+I returned to routed Emulated Netmap with multi-core disabled. The two logical worker mappings cover separate interfaces; they are not evidence that multi-core inspection is enabled. At that checkpoint, Suricata used a separate PF divert-to path. I restored the intended Netmap ring size through the OPNsense tunables interface and checked the allocated buffer pool.
 
 At the November checkpoint the gateway returned to service in this fallback, and I verified a narrow TLS inspection pilot. I stopped disruptive native Netmap and multi-core experiments on the production gateway; later tests focused on the normal single-core mode and the routing baseline.
 

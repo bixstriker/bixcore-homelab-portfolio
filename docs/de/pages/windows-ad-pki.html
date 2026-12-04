@@ -35,7 +35,7 @@
 <p class="lede">BiXCore hat eine eigene Windows-Domäne und Zertifikatsinfrastruktur. Ich baute sie auf, um zu verstehen, wie Geräte sich mit individuellen Zertifikaten am Netz authentifizieren und was beim Ausfall unterstützender Dienste geschieht.</p>
 <div class="article">
 <h2>Aufbau der Domäne</h2>
-<p>Ich betreibe zwei Windows Server 2025-Domänencontroller mit repliziertem Active Directory und DNS. Beim Hinzufügen des zweiten Controllers prüfte ich Replikation, SYSVOL/DFSR, Namensauflösung, Authentifizierung und abhängige Dienste.</p>
+<p>Ich betreibe zwei Domänencontroller mit Windows Server 2025 mit repliziertem Active Directory und DNS. Beim Hinzufügen des zweiten Controllers prüfte ich Replikation, SYSVOL/DFSR, Namensauflösung, Authentifizierung und abhängige Dienste.</p>
 <p>Enterprise-CA und NDES-Dienst laufen auf einem Controller. Für Verzeichnisabfragen kann ich auf den zweiten ausweichen, er bietet aber nicht automatisch eine zweite CA oder einen zweiten SCEP-Registrierungsserver.</p>
 <h2>Zertifikate und Autorisierung</h2>
 <p>Die CA stellt unterschiedliche Zertifikatstypen für Windows-Rechner, Domänencontroller und verwaltete Android-Geräte aus. NDES bietet SCEP-Registrierung für mobile Clients. FreeRADIUS auf OPNsense prüft Zertifikatskette und Widerrufsinformationen und trifft danach eine separate Autorisierungsentscheidung.</p>
@@ -48,7 +48,7 @@
 <h2>Den gesamten CRL-Veröffentlichungspfad prüfen</h2>
 <p>Ich testete auch den Veröffentlichungspfad der Widerrufsinformationen von der Windows-CA über einen separaten Webendpunkt auf dem NAS zu OPNsense und dem aktiven FreeRADIUS-Zertifikatsbundle. Aussteller, Revision und Sperrlisteninhalt stimmten an den geprüften Stationen überein; der HTTP-Endpunkt lieferte die erwartete Antwort. Ein weiteres produktives Zertifikat musste ich nicht nur für einen negativen Test widerrufen.</p>
 <p>Früher konnte das Veröffentlichungsskript Erfolg melden, obwohl der entfernte Dateivergleich oder Austausch scheiterte. Ich korrigierte die Exit-Status-Auswertung, testete Fehlerfälle mit temporären Dateien und verifizierte eine geplante Ausführung unter dem regulären Dienstkonto. Erfolg bei unveränderter oder aktualisierter Datei wird nun nur gemeldet, wenn die entfernte Operation tatsächlich erfolgreich war.</p>
-<p>Unabhängige Sicherung der CA-Datenbank und des Schlüssels sowie ein vollständiger CA-Recovery-Test bleiben separate Aufgaben. <a href="/de/pages/windows-monitoring-backup.html">Backup- und Recovery-Notizen →</a></p>
+<p>Unabhängige Sicherung der CA-Datenbank und des Schlüssels sowie ein vollständiger CA-Recovery-Test bleiben separate Aufgaben. <a href="/de/pages/windows-monitoring-backup.html">Backup- und Notizen zur Wiederherstellung →</a></p>
 <h2>Ein SCEP-Zertifikat bis zum Widerruf verfolgen</h2>
 <p>Ich testete den Austausch eines verwalteten Android-Zertifikats von der Ausstellung bis zum Widerruf des alten Zertifikats. Die neue CRL stimmte auf der ausstellenden CA, am NAS-HTTP-Endpunkt und im aktiven FreeRADIUS-Bundle überein. Das Telefon verband sich mit dem neuen Zertifikat. Dies war ein beobachteter Geräteablauf; ein Access-Accept-Paket erfasste ich nicht separat.</p>
 <h2>PKI-Veröffentlichung wiederholbar absichern</h2>

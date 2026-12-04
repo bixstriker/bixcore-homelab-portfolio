@@ -21,7 +21,7 @@
     "What I tested →": "Was ich getestet habe →",
     "Servers and storage": "Server und Speicher",
     "Windows Server and PKI": "Windows Server und PKI",
-    "Two Windows Server 2025 domain controllers provide Active Directory and DNS. The enterprise CA and NDES enrollment service run on one of them; that distinction matters when planning recovery.": "Zwei Windows Server 2025-Domänencontroller stellen Active Directory und DNS bereit. Die Enterprise-CA und der NDES-Registrierungsdienst laufen auf einem davon; dieser Unterschied ist für die Wiederherstellungsplanung wichtig.",
+    "Two Windows Server 2025 domain controllers provide Active Directory and DNS. The enterprise CA and NDES enrollment service run on one of them; that distinction matters when planning recovery.": "Zwei Domänencontroller mit Windows Server 2025 stellen Active Directory und DNS bereit. Die Enterprise-CA und der NDES-Registrierungsdienst laufen auf einem davon; dieser Unterschied ist für die Wiederherstellungsplanung wichtig.",
     "NAS": "NAS",
     "A UGREEN NASync DXP4800 hosts Docker-based infrastructure services, including DNS filtering, reverse proxy, controller applications, monitoring and the switch-event notification receiver.": "Ein UGREEN NASync DXP4800 betreibt Docker-basierte Infrastrukturdienste, darunter DNS-Filterung, Reverse Proxy, Controller-Anwendungen, Monitoring und den Empfänger für Switch-Ereignisse.",
     "NAS services →": "NAS-Dienste →",

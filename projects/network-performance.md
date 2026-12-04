@@ -16,7 +16,7 @@ At a target of 1.8 Gbit/s in each IPv6 direction, two 21-second worker stalls oc
 
 I compared NetISR queue-drop counters, NIC receive misses, pause frames, per-core utilization and worker process state rather than changing every tuning parameter at once. I raised the IPv4 and IPv6 queue limits to 4096. During a separate 1 Gbit/s per direction test, the gateway uplink recorded 511 additional receive misses in each of two runs.
 
-Enabling IEEE 802.3x Flow Control specifically on the gateway-to-switch link removed new receive misses and queue drops in repeat runs of 300 and 900 seconds, with no worker restart. I did not enable pause-frame handling globally. The result supports that link-specific change for the tested workload; it does not resolve the inspection-worker stalls.
+After enabling IEEE 802.3x Flow Control specifically on the gateway-to-switch link, I recorded no further receive misses or queue drops in repeat runs of 300 and 900 seconds, and no worker restart. I did not enable pause-frame handling globally. The result supports that link-specific change for the tested workload; it does not resolve the inspection-worker stalls.
 
 ## A direct link tells a different story
 

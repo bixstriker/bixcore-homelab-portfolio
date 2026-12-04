@@ -169,9 +169,9 @@
     "A historical": "Ein historischer",
     "plan": "Plan",
     "may become a verified result later; it must not be presented as both concurrently.": "kann später ein verifiziertes Ergebnis werden; er darf nicht gleichzeitig als beides dargestellt werden.",
-    "Two working directory controllers do not imply high availability of the enterprise CA, NDES or storage.": "Zwei funktionierende Verzeichniscontroller bedeuten keine Hochverfügbarkeit der Enterprise-CA, von NDES oder Speicher.",
+    "Two working directory controllers do not imply high availability of the enterprise CA, NDES or storage.": "Zwei funktionierende Domänencontroller bedeuten keine Hochverfügbarkeit der Enterprise-CA, von NDES oder Speicher.",
     "A completed backup task does not prove full restoration from the backup.": "Ein abgeschlossener Backup-Job beweist keine vollständige Wiederherstellung aus dem Backup.",
-    "Certificate enrollment, revocation, authorization and client Wi-Fi access are related but distinct verification domains.": "Zertifikatsregistrierung, Widerruf, Autorisierung und WLAN-Clientzugang sind zusammenhängende, aber getrennte Prüfbereiche.",
+    "Certificate enrollment, revocation, authorization and client Wi-Fi access are related but distinct verification domains.": "Zertifikatsbeantragung, Widerruf, Autorisierung und WLAN-Clientzugang sind zusammenhängende, aber getrennte Prüfbereiche.",
     "AD GPO and remote admin operations are represented by their mechanism and verified outcome, not by private account or host identifiers.": "AD-GPO- und Fernadministrationsaktionen werden durch Mechanismus und verifiziertes Ergebnis beschrieben, nicht durch private Konto- oder Hostkennungen.",
     "← Complete work index": "← Vollständige Projektübersicht"
   }

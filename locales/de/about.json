@@ -1,6 +1,6 @@
 {
   "page": "pages/about.html",
-  "source_blob": "c87007467164dca68b9d86363f0f26e21f8f5656",
+  "source_blob": "e0f9e89543c19033823ae2b3d931a9034231064e",
   "translations": {
     "I'm Felix Bistriker. My work with security systems, IP video surveillance and networking, and the personal projects behind BiXCore.": "Ich bin Felix Bistriker. Hier geht es um meine Arbeit mit Sicherheitssystemen, IP-Videoüberwachung und Netzwerken sowie die privaten Projekte hinter BiXCore.",
     "About Felix Bistriker · BiXCore": "Über Felix Bistriker · BiXCore",
@@ -16,7 +16,7 @@
     "Master's degree": "Masterabschluss",
     "Metalworking Technologies, with a research engineer qualification, from the National Technical University of Ukraine (Kyiv Polytechnic Institute).": "Metallbearbeitungstechnologien mit der Qualifikation Forschungsingenieur an der Nationalen Technischen Universität der Ukraine (Polytechnisches Institut Kyjiw).",
     "Computer Systems and Networks": "Computersysteme und Netzwerke",
-    "Alongside my master's program, I also studied part-time at the Faculty of Informatics and Computer Engineering (FIOT) at Kyiv Polytechnic Institute, specializing in Computer Systems and Networks.": "Parallel zum Masterstudium studierte ich berufsbegleitend an der Fakultät für Informatik und Computertechnik (FIOT) des Polytechnischen Instituts Kyjiw mit dem Schwerpunkt Computersysteme und Netzwerke.",
+    "Alongside my master's program, I also studied part-time at the Faculty of Informatics and Computer Engineering (FIOT) at Kyiv Polytechnic Institute, specializing in Computer Systems and Networks.": "Parallel zum Masterstudium studierte ich in Teilzeit an der Fakultät für Informatik und Computertechnik (FIOT) des Polytechnischen Instituts Kyjiw mit dem Schwerpunkt Computersysteme und Netzwerke.",
     "Bachelor's degree": "Bachelorabschluss",
     "Mechanical Engineering from the National Technical University of Ukraine (Kyiv Polytechnic Institute).": "Maschinenbau an der Nationalen Technischen Universität der Ukraine (Polytechnisches Institut Kyjiw).",
     "Doctoral studies": "Promotionsstudium",
@@ -42,8 +42,10 @@
     "A note on language": "Zu den Sprachen",
     "I speak Ukrainian and Russian natively and use German professionally. I'm still improving my English, but I wanted to write about BiXCore in a language that more people in the networking community can read.": "Ukrainisch und Russisch sind meine Muttersprachen, Deutsch nutze ich beruflich. Mein Englisch verbessere ich weiterhin. Ich wollte BiXCore auch in einer Sprache dokumentieren, die mehr Menschen in der internationalen Netzwerk-Community lesen können.",
     "Where I want to take the lab": "Wie ich das Labor weiterentwickeln möchte",
-    "I'd like to make BiXCore a useful record of how my networking skills develop. I want to explore more commercial firewall platforms, build an isolated Wi-Fi and NAC test environment, go further with IPv6 and recovery testing, and measure how traffic inspection tools such as Zenarmor perform under load.": "BiXCore soll die Entwicklung meiner Kenntnisse in der Netzwerktechnik nachvollziehbar machen. Ich möchte weitere kommerzielle Firewall-Plattformen kennenlernen, eine isolierte WLAN- und NAC-Testumgebung aufbauen, IPv6- und Wiederherstellungstests vertiefen und die Leistung von Inspection-Werkzeugen wie Zenarmor unter Last messen.",
+    "I'd like to make BiXCore a useful record of how my networking skills develop. I want to explore more commercial firewall platforms, build an isolated Wi-Fi and NAC test environment, go further with IPv6 and recovery testing, and measure how traffic inspection tools such as Zenarmor perform under load.": "BiXCore soll die Entwicklung meiner Kenntnisse in der Netzwerktechnik nachvollziehbar machen. Ich möchte weitere kommerzielle Firewall-Plattformen kennenlernen, eine isolierte WLAN- und NAC-Testumgebung aufbauen, IPv6- und Wiederherstellungstests vertiefen und die Leistung von Werkzeugen zur Verkehrsinspektion wie Zenarmor unter Last messen.",
     "See what's next →": "Zum Ausblick →",
-    "The recent BiXssenger project extends this lab into cloud operations and Android development. I adapted an existing open-source client, maintained signed updates and tested recovery of encrypted messages.": "Mit dem neueren Projekt BiXssenger habe ich das Labor um Cloud-Betrieb und Android-Entwicklung erweitert. Ich habe einen bestehenden Open-Source-Client angepasst, signierte Updates gepflegt und die Wiederherstellung verschlüsselter Nachrichten getestet."
+    "The recent BiXssenger project extends this lab into cloud operations and Android development. I adapted an existing open-source client, maintained signed updates and tested recovery of encrypted messages.": "Mit dem neueren Projekt BiXssenger habe ich das Labor um Cloud-Betrieb und Android-Entwicklung erweitert. Ich habe einen bestehenden Open-Source-Client angepasst, signierte Updates gepflegt und die Wiederherstellung verschlüsselter Nachrichten getestet.",
+    "Cloud services and Android development": "Cloud-Dienste und Android-Entwicklung",
+    "Private VPS operations, Docker, Caddy, Matrix Synapse, PostgreSQL, Flutter client adaptation, signed Android releases and encrypted backup recovery.": "Betrieb eines privaten VPS, Docker, Caddy, Matrix Synapse, PostgreSQL, Anpassung eines Flutter-Clients, signierte Android-Versionen und Wiederherstellung aus verschlüsselten Sicherungen."
   }
 }

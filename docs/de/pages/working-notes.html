@@ -36,7 +36,7 @@
 <div class="article">
 <section id="running-tested-planned"><h2>Was läuft und was ich tatsächlich getestet habe</h2>
 <p>Ich trenne vorhandene Konfiguration von getestetem Verhalten. Zwei konfigurierte LDAPS-Endpunkte sind zum Beispiel sinnvoll, aber Verzeichnisdienst-Failover beschrieb ich erst als funktionierend, nachdem ich den primären getrennt und die Authentifizierung wiederholt hatte. Ebenso sagen erfolgreiche NAT- und RDP-Tests einer Firewall-VM nicht alles über IPS oder Isolationsregeln aus.</p>
-<p>Einige Indexeinträge beschreiben den laufenden Aufbau, andere einen konkreten Test oder noch geplante Experimente. Besonders wichtig ist diese Unterscheidung, wenn ein früherer Plan später zur funktionierenden Funktion wurde.</p></section>
+<p>Einige Indexeinträge beschreiben den laufenden Aufbau, andere einen konkreten Test oder noch geplante Experimente. Besonders wichtig ist diese Unterscheidung, wenn ein früherer Plan später zur funktionsfähigen Lösung wurde.</p></section>
 <section id="checking-the-evidence"><h2>Wie ich ein Problem überprüfe</h2>
 <p>Meist beginne ich mit der Erfahrung des Clients und vergleiche sie mit Gerätekonfiguration, Logs und Paketmitschnitten. Bei defekter IPv6-Konnektivität lieferte die Auswahl verschiedener WAN-Quelladressen eine bessere Antwort als eine globale IPv6-Adresse an der Schnittstelle. Als eine Firewall-VM keine Adresse erhielt, prüfte ich den gesamten Pfad über Proxmox, Switching und Gateway.</p>
 <p>Der Live-Zustand ist wichtig, weil ein Konfigurationsexport veraltete PF-States, erzeugte FreeRADIUS-Bundles oder beim Start fehlgeschlagene Dienste nicht unbedingt zeigt. Befehlsausgaben und detaillierte Nachweise bewahre ich separat auf; die Projektartikel erläutern Untersuchung und Ergebnis.</p>

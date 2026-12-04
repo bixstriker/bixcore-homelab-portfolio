@@ -159,6 +159,15 @@ def check():
         problems.append(f'Broken Markdown link: {p.relative_to(ROOT)} -> {ref}')
 
 
+  # Counts in visible text and SEO/social metadata must agree with the actual inventory.
+  actual=(SITE/'pages'/'notes.html').read_text('utf-8').count('<article class="mini-card" id=')
+  for lang,prefix,phrase in [('en','',f'{actual} troubleshooting cases'),('de','de/',f'{actual} dokumentierte Fehlerfälle'),('ru','ru/',f'{actual} случаев диагностики')]:
+    content=(ROOT/'docs'/prefix/'pages'/'notes.html').read_text('utf-8')
+    for key in ('name="description"','property="og:description"'):
+      m=re.search(r'<meta '+key+r' content="([^"]*)"',content)
+      if not m or phrase not in m[1]:
+        problems.append(f'Troubleshooting metadata count mismatch: {lang}: {key}')
+
   # Check the corresponding Markdown reading surface and common drift points.
   paired = {
     'inventory/network-v3.8.md': ['# Network Master v3.46: Project Index'],

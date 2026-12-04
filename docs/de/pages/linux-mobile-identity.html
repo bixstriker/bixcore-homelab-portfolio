@@ -36,13 +36,13 @@
 <div class="article">
 <h2>Kubuntu und Active Directory</h2>
 <p>Ich nahm einen Kubuntu-Arbeitsplatz mit realmd, SSSD und Kerberos in die Domäne auf und prüfte die Auflösung von Domänenkonten und Gruppen. Kabelgebundene und drahtlose NetworkManager-Profile verwenden verwaltete EAP-TLS-Clientzertifikate. Außerdem richtete ich eine automatische Zertifikatserneuerung ein und testete das Verbindungsverhalten.</p>
-<p>Ein separates lokales Administratorkonto blieb erhalten, damit Verzeichnisdienst- oder Netzwerkprobleme den Recovery-Zugang nicht verhindern. Für Linux gibt es zudem eigene Notizen zur Login-Sitzung und WireGuard-Integration.</p>
+<p>Ein separates lokales Administratorkonto blieb erhalten, damit Verzeichnisdienst- oder Netzwerkprobleme den Notfallzugang nicht verhindern. Für Linux gibt es zudem eigene Notizen zur Login-Sitzung und WireGuard-Integration.</p>
 <h2>Dual-Boot und Fernzugriff unter Kubuntu</h2>
 <p>Auf einem physischen Windows-/Kubuntu-Laptop blieb GRUB in der UEFI-Bootreihenfolge an erster Stelle, Windows wurde als Standard konfiguriert. Ein realer Neustart bestätigte Menü und Standardauswahl.</p>
 <p>KRDP akzeptierte zunächst eine RDP-/TLS-Verbindung, zeigte dann einen schwarzen Bildschirm und trennte sie. Eine gespeicherte Windows-RDP-Verbindung mit vollständigem Linux-UPN und richtigem Kontokontext funktionierte. Ich erneuerte das separate selbstsignierte KRDP-TLS-Zertifikat und testete Ed25519-SSH-Schlüsselanmeldung von Windows. Das sind Fernzugriffsdaten, nicht die EAP-TLS-Clientidentität des WLANs.</p>
 <p><a href="/de/pages/notes.html#krdp-credentials">Das KRDP-Benutzernamenproblem →</a></p>
 <h2>Android und verwaltete Zertifikate</h2>
-<p>Für Android setzte ich Mobile Device Management mit SCEP-Registrierung über den internen NDES-Dienst ein. Das verwaltete Profil installiert Vertrauensmaterial und Clientidentität, die Android für EAP-TLS-WLAN nutzen kann. Ich testete mehrere Geräte einschließlich Arbeitsprofil-Szenarien.</p>
+<p>Für Android setzte ich Mobile Device Management mit SCEP-Registrierung über den internen NDES-Dienst ein. Das verwaltete Profil installiert vertrauenswürdige CA-Zertifikate und ein Clientzertifikat, die Android für EAP-TLS-WLAN nutzen kann. Ich testete mehrere Geräte einschließlich Arbeitsprofil-Szenarien.</p>
 <p>Überraschend war, dass das Anwenden der WLAN-Konfiguration eine weitere SCEP-Anfrage auslösen konnte. Ich untersuchte das als Teil des Profilablaufs, statt eine defekte WLAN-Authentifizierung anzunehmen. Die Geräte verbanden sich erfolgreich.</p>
 <h2>Android-Registrierung nach einem Softwareupdate wiederherstellen</h2>
 <p>Nach einem Android-/HyperOS-Update eines Xiaomi-Tablets meldete der Management-Agent, der SCEP-Server sei nicht erreichbar. Der Registrierungsendpunkt antwortete weiterhin; ein zweites Xiaomi-Telefon mit demselben Profil erhielt ein neues Zertifikat und verband sich. Deshalb untersuchte ich zunächst das verwaltete Arbeitsprofil, bevor ich NDES oder CA änderte.</p>

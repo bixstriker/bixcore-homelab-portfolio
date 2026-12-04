@@ -37,11 +37,11 @@
 <h2>Wie die Komponenten zusammenarbeiten</h2>
 <p>Windows Server stellt Active Directory und eine Enterprise-CA bereit. NDES übernimmt SCEP für unterstützte Android-Geräte. FreeRADIUS läuft auf OPNsense und prüft das Clientzertifikat, bevor die entsprechende Zugangsrichtlinie am Switch oder Access Point angewendet wird.</p>
 <h2>Auch den RADIUS-Transport schützen</h2>
-<p>Später setzte ich RadSecProxy vor FreeRADIUS für beide UniFi-APs und den kabelgebundenen Omada-Switch. <strong>Transport-mTLS und Client-EAP-TLS sind zwei verschiedene Zertifikatsprüfungen.</strong> Die Netzwerkgeräte erreichen das Gateway per TLS 1.3. Die EAP-TLS-Identitäten der Endgeräte, die Verzeichnisautorisierung und die CRL-Prüfungen bleiben jedoch Aufgaben von FreeRADIUS.</p>
+<p>Später setzte ich RadSecProxy vor FreeRADIUS für beide UniFi-APs und den kabelgebundenen Omada-Switch. <strong>Transport-mTLS und Client-EAP-TLS sind zwei verschiedene Zertifikatsprüfungen.</strong> Die Netzwerkgeräte erreichen das Gateway per TLS 1.3. Die EAP-TLS-Identitäten der Endgeräte, die Autorisierung über den Verzeichnisdienst und die CRL-Prüfungen bleiben jedoch Aufgaben von FreeRADIUS.</p>
 <p>Der Switch benötigte eine Let's-Encrypt-Vertrauenskette für den Server und eine separate lokale CA für sein eigenes Clientzertifikat. Die Serverzertifikatsprüfung blieb aktiv; ich testete neue Authentifizierungen und Accounting. <a href="/de/pages/radsec-mtls.html">Zur RadSec-Zertifikats- und Migrationsgeschichte →</a></p>
 <h2>Was ich getestet habe</h2>
 <ul>
-<li>Zertifikatsregistrierung und LAN-EAP-TLS für ausgewählte Windows-Rechner.</li>
+<li>Zertifikatsbeantragung und LAN-EAP-TLS für ausgewählte Windows-Rechner.</li>
 <li>Zertifikatsauthentifizierung über LAN und WLAN unter Kubuntu.</li>
 <li>Android-MDM-Profile, die SCEP-Identitäten ausstellen und für Enterprise-WLAN nutzen.</li>
 <li>Veröffentlichung der Sperrliste und ausgewählte Zertifikatsvalidierungen.</li>
